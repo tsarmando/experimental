@@ -11,3 +11,4 @@ Layout
 - `PLAN.md` — the paths, their rationale, and the director's decisions.
 - `paths/<id>/` — each path's report. Each path is developed on its own branch `path/<id>`.
 - `notes/` — director reviews.
+- `SURVEY.md` — consolidated survey of rounds 1–2 (start here). `STATUS.md` — short status.
