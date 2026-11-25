@@ -196,23 +196,16 @@ not check whether the paper preconditions them.
 
 **Asymptotic only.** My crude relation-count check first succeeds for ln N ≳ 10^{45}.
 
-## 3. Gemini second opinion — weighed
+## 3. Gemini second opinion — weighed (`gemini/q1_L13.txt`, `gemini/q2_L34.txt`)
 
-Files: `gemini/q1_L13.txt`, `gemini/q2_L34.txt`.
+- **L[1/3] paper.** Gemini judged (B)'s conditioning, (C) and (D) correct and saw no barrier
+  to the paradigm. Its "fatal" close-angle gap and its "serious" uniformity gap are already
+  handled in the paper (Lemma 4.4(iii); Q_exc; the AlgNode wedge checks). It only saw my
+  summary. Its claimed Brun-sieve gap misreads Lemma 3.3.
+- **L[3/4] paper.** Gemini says "reject, ~90%". As explained in §2, the paper addresses both
+  of its obstructions at least on paper. What remains are checkpoints, not confirmed errors.
 
-**L[1/3] paper.**
-- Gemini calls (C) and (D) correct and (B)'s conditioning valid, and says there is no known
-  barrier to this paradigm.
-- Its claimed fatal gap (close-angle pairs) and serious gap (uniformity over path values) are
-  both **already addressed in the paper**: Lemma 4.4(iii), Q_exc, and the wedge checks in
-  AlgNode. Gemini only saw my summary.
-- Its "Brun sieve gap" misreads Lemma 3.3, whose error term is 2ω(m′)/z, not 2^{ω}.
-
-**L[3/4] paper.** Gemini says "reject, ~90%", based on two obstructions. Per §2, the paper
-addresses both at least on paper. What remains are concrete checkpoints, not confirmed
-fatal errors.
-
-I do not adopt Gemini's rejections. I do adopt its checklist.
+I do not adopt Gemini's rejections, but I keep its checklist of what to verify.
 
 ## 4. Implications for building toward P
 - **No α-reduction is available.** Both papers are smoothness/index-calculus methods whose α
