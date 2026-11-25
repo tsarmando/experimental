@@ -1,0 +1,86 @@
+### Referee Report: Objections
+
+1. **[FATAL] Tiny-$A$ / large-$t$ collapse in Claims A, B, and C ($\ln A \ne e/t$).**  
+   With $E \sim (2A)^t$ (or $(2A+1)^t$ for $[-A,A]^t \cap \mathbb{Z}^t$), $\ln A = e/t - \ln 2$ (not $e/t$). Within the stated axioms (N1)–(N3), take $A = 1$ ($a_j \in \{-1,0,1\}$, $E = 3^t$, $\ln A = 0$) and $f_1(x) = x - 2$, $f_2(x)$ an irreducible base-2 polynomial for $N$ ($d_2 \approx n/\ln 2$, $h_1 = O(1)$, $h_2 \approx \frac12\ln n$). Then (N1) gives only $\ln|N_1 N_2| \ge (t-1)(h_1+h_2) = O(e\ln n)$ with **no $n$ factor**; setting $\beta = e$ gives $u = O(\ln n)$ and quasipolynomial cost $e = O((\ln n)^2)$. Even for fixed $A = 2$, $\ln A = \frac{\ln 2}{\ln 5}\frac{e}{t} \approx 0.43\,e/t$, invalidating the constants $(32/9)^{1/3}$ and $(64/9)^{1/3}$.  
+   *Reality check:* this is a bug in (N1) and the proof, not an algorithmic escape. In reality, for any $f$ with $c_0 c_d \ne 0$ and random $a_j \in [-A,A]$, using $\frac{\sinh c}{c} \ge 1$ gives $|c_d|^{t-1}\prod_k(\sum_{j=0}^{t-1}|\alpha_k|^{2j})^{1/2} \ge M(f)^{(t-1)/2}(t/2)^{d/2}$, supplying a $\frac{\Sigma}{2}\ln t$ term that makes large-$t$/tiny-$A$ *worse* by $\sqrt{\ln t}$. Fix: require $A \to \infty$ (i.e., $t = o(e)$) or strengthen (N1) to $\ln(A\sqrt{t})$.
+
+2. **[FATAL] Axiom (N1) is false as stated: $\ell_2$-norm $h_i$ vs. Mahler measure $\ln M(f_i)$.**  
+   Generic norms for $a \in [-A,A]^t$ scale as $A^{d_i} M(f_i)^{t-1}$, not $A^{d_i}\|f_i\|_2^{t-1}$.  
+   *Counterexample:* $f_2(x) = (x+1)^d + 2$ (irreducible by Eisenstein in $y=x+1$; optimal skew $s=1$). Here $h_2 = \ln\|f_2\|_2 = d\ln 2 - O(\ln d) \approx 0.693d$, while $\ln M(f_2) \approx 0.323d$. Every $a \in [-A,A]^t$ undershoots (N1) by $\approx 0.37(t-1)d \ne o(\cdot)$.  
+   *Fix:* replace $h_i$ with $\ln M(\hat f_{i,s})$ and Hadamard with Mahler's bound $|\operatorname{Res}(f_1,f_2)| \le 2^{d_1 d_2} M(\hat f_{1,s})^{d_2} M(\hat f_{2,s})^{d_1}$, and separately handle $d_1 d_2 = \Omega(n)$ (harmless once $\Sigma \ln A$ forces $\Sigma = o(\sqrt n)$).
+
+3. **[FATAL] Claim C's column-count heuristic does not force $E \ge B^{1-o(1)}$.**  
+   Two distinct breaks:  
+   - In $r$ rings, a single $a(x)$ smooth in $k$ rings yields $k-1$ (up to $\binom{k}{2}$) relations, so $\#\text{rows}$ can be up to $rE$, not $E$; `#rows > #distinct primes` therefore does **not** imply $E \ge B^{1-o(1)}$.  
+   - Even for $r=2$, `#rows > #distinct primes appearing` does not force $E \ge B^{1-o(1)}$, because a dependency can live entirely on primes $\le Y \ll B$. Ruling out the $L[1/4]$ artifact requires (a) proving no dependency exists when active rings have $O(1)$ smooth elements (otherwise primes are singletons or must collide mod squares with prob $\ll \rho(u)$), and (b) replacing $B$ by the effective smoothness bound $Y$ of the dependency (a Croot–Granville–Pemantle–Tetali-type threshold step).  
+   - Claim C also inherits Objection 1. *(Note: given $e \ge \beta$ and $e + 2\ln r \ge \beta + u\ln u$ with $e,\ln r \le c$, the boundary optimization at $\beta=e=c$ does algebraically give $18^{-1/3}$, since the unconstrained $\beta^* = \sqrt{2}\,c > c$. The huge looseness $18^{-1/3} \approx 0.382$ vs. Coppersmith's $1.902$ comes from not charging $\sum_i \pi(B_i)$ total unknowns across active rings.)*
+
+4. **[SERIOUS] Skew inconsistencies (independent skews, sign convention, degenerate boxes).**  
+   - If $h_i$ means each $f_i$'s *own* skew-balanced norm ($s_1 \ne s_2$), Hadamard fails: take $f_1(x)=x-M$, $f_2(x)=Mx-1$ ($s_1=M, s_2=M^{-1}$), giving $\|\hat f_{1,s_1}\|_2\|\hat f_{2,s_2}\|_2 = 2M \ll M^2-1 = |\operatorname{Res}|$. Both Hadamard and (N1) require the **same** skew $s$ as the sieving box (and $|a_j|\le A s^{j-(t-1)/2}$ matches $f_i(x/s)$, not $f_i(sx)$).  
+   - When $A s^{j-(t-1)/2} < 1/2$ for some $j$, those coordinates collapse to $0$ (1 choice, not $2A s^{j-(t-1)/2} \ll 1$), so $E = \prod_j (2\lfloor A s^{j-(t-1)/2}\rfloor+1) \gg (2A)^t$.
+
+5. **[SERIOUS] Remark (Bean's theorem for $t=2$): primitivity, $\Sigma \ge 3$, and the cusp error term is $\Theta(E)$.**  
+   - *Missing primitivity:* without $\gcd(a_0,a_1)=1$, for monic $f_1,f_2$ the $E$ elements $(k,0)$ ($1\le k\le E$) have $|F(k,0)| = k^\Sigma$, giving $\max\ln|F| = \Sigma e$ with **no $n/(\Sigma-1)$ term**.  
+   - *Missing $\Sigma \ge 3$:* Bean's theorem fails for $\Sigma = 2$ ($A_F = \infty$).  
+   - *Cusp gap is critical, not cosmetic:* in Mahler/Thunder-type bounds $\#\{\text{primitive }|F|\le X\} = A_F X^{2/\Sigma} + O_\Sigma(X^{1/(\Sigma-1)})$, evaluate the error term at optimal SNFS parameters ($\ln X = \sqrt{2en}$, $\Sigma = \sqrt{2n/e}$): $\ln(X^{1/(\Sigma-1)}) \approx \sqrt{2en}/\sqrt{2n/e} = e = \ln E$. The cusp term matches the main term at optimal $\Sigma$ and *dominates* it for smaller $\Sigma$ (since $X \approx e^{n^{2/3}} \ll N \le |D_F|^{1/2}$). Moreover, lattice-point constants depend on $\Sigma$ (unlike Bean's uniform $15.9$), threatening $-O(\Sigma)$. Closing this requires Stewart (1991)/Thunder (2001) small-$X$ bounds (showing $O(\Sigma)$ primitive solutions when $X \ll |D_F|^{c/\Sigma^2}$), which are nontrivial for reducible $F = F_1 F_2$ with a linear factor.
+
+6. **[SERIOUS] Claim B counting lemma: $+O(\Sigma)$, missing union bound, divisor cutoff, and weak $o(X)$ exceptional set.**  
+   - The $+O(\Sigma)$ error in $\#\text{pairs}$ is not $o(n)$ when $\Sigma = \Omega(n)$ (must first rule out $\Sigma = \Omega(n)$ or tighten the low-radius $\ell_2$-ball lattice count).  
+   - The proof omits the union bound over $(d_1,d_2,h_1,h_2,s)$ chosen adaptively from $N$ (fixable: for $c_{i,0}c_{i,d_i}\ne 0$, $|\ln s|\le 2h_i/d_i$ and every skewed coefficient interval has length $\ge 1$, so a net costs $e^{o(n)}$).  
+   - For the divisor bound $\tau(|\operatorname{Res}|) \le e^{o(n)}$, Wigert's bound $\ln\tau(R) = O(\ln R/\ln\ln R)$ requires $g = o(\ln n)$, not arbitrary $g \to \infty$ (simpler: split at $\ln|\operatorname{Res}| \le 2n$ vs. $>2n$; the latter already yields $h_1+h_2 > 2n/(\Sigma-1)$).  
+   - *Factoring relevance:* RSA semiprimes have density $\Theta((\ln X)^{-2}) = o(1)$, and integers with no prime factor $\le L_N[1/3]$ have density $o(1)$—all fit inside an $o(X)$ exceptional set! As stated, Claim B does not rule out beating $(64/9)^{1/3}$ on **all** RSA moduli. (For any constant $\varepsilon > 0$ below $(64/9)^{1/3}$, the proof actually gives exceptional set $\le X^{1-\delta+o(1)} \ll X/(\ln X)^2$, which should be stated explicitly.)
+
+7. **[SERIOUS] Model misses key NFS mechanisms (special-$q$, free relations, MNFS).**  
+   - **Special-$q$ lattice sieving** violates both box enumeration and (N2) ($q \mid N_2(a)$ with prob $1$).  
+   - **Free relations** ($a(x)=p$ for rational primes $p \le B$ splitting completely in $K_1, K_2$) violate (N2) and produce $\Theta(B/\ln B) = B^{1-o(1)}$ relations—technically satisfying (N3)! They fail only because each free relation uses $d_1+d_2 \ge 2$ prime-ideal columns, so `#relations` never exceeds `#unknowns` $\approx 2\pi(B)$; thus (N3) needs the exact constant (`> #unknowns`), not $B^{1-o(1)}$.  
+   - **Multiple rings beat Claim B:** Coppersmith (1993) achieves $\left(\frac{92+26\sqrt{13}}{27}\right)^{1/3} \approx 1.90188 < (64/9)^{1/3} \approx 1.923$ for all $N$, so Claim B is tight only for $r=2$, not for the NFS family.
+
+8. **[MINOR] Local proof slips in Claim A & model generality.**  
+   - Deducing $h_1+h_2 \ge n/\max(d)$ from $d_2 h_1 + d_1 h_2 \ge n$ assumes $h_1,h_2 \ge 0$; for $f_1(x)=x$ (irreducible of degree $1$) and $s<1$, $h_1(s) = \frac12\ln s < 0$ (the conclusion still holds since $h_2 \ge n - d_2 h_1$, but the step is unproved).  
+   - Dropping $\Sigma \ln A$ to $(\Sigma-1)\ln A$ requires $A \ge 1$.  
+   - Restricting to an affine common root $m \bmod N$ excludes projective roots $(m_1:m_2)\bmod N$ (non-monic $f_1$, standard in Kleinjung/SNFS), though $N\mid\operatorname{Res}(f_1,f_2)$ still holds.  
+   - Asymmetric smoothness bounds $(B_1,B_2)$ and $k$-large-prime variations are omitted from the model (asymmetric $B_i$ immediately reduce to $B=\max(B_1,B_2)$; $k$-LP does not change the $L(1/3)$ constant since the cycle threshold $\sqrt{BL}$ dominates the $u^{c-1}$ smoothness gain).
+
+---
+
+### Answers to Questions (1)–(4)
+
+**(1) Validity of Claims A/B and regime check:**  
+Not correct as stated within the axioms because of **Objection 1** (and **Objections 4, 6**). Regime-by-regime:
+- **$t$ large / $A$ tiny / $d$ large:** *Escapes the stated axioms* (Objection 1), but does *not* beat $L(1/3)$ in reality (loses $\sqrt{\ln t}$ once the true $\frac{\Sigma}{2}\ln t$ term is included).
+- **Skew:** Breaks Hadamard if $s_1 \ne s_2$ and breaks $E \sim (2A)^t$ when $A s^{j-(t-1)/2} < 1/2$ (Objection 4); harmless once $s$ is shared and discretized.
+- **Lattice / special-$q$ sieving:** Outside the box+(N2) model, but does not beat $L(1/3)$: single $q \le B$ shifts $u$ by $\le 1$; composite $B$-smooth $q$ increases covolume by $q$, inflating $|N_1 N_2|/q$ by $q^{\Sigma/t - 1} > 1$ (since $a \notin (f_i)$ forces $t$ below $\Sigma$, or non-multiple successive minima scale as $q^{1/d}$).
+- **Free relations:** Escape the sloppy $B^{1-o(1)}$ in (N3) and violate (N2), but cannot beat $L(1/3)$ once `#relations > #unknowns` is enforced (Objection 7).
+- **Schirokauer maps / character columns:** Only add $O(\log N)$ unknowns; never help beat the lower bound.
+- **Many rings:** Beats Claim B's constant $(64/9)^{1/3}$ via Coppersmith's MNFS ($\approx 1.90188$); Claim C's lower-bound proof is broken (Objection 3).
+
+**(2) Is (N1) genuinely needed, or implied for $t > 2$?**  
+- **Literal (N1) is false** even for boxes and $t=2$ (Objection 2: $h_i$ must be replaced by $\ln M(\hat f_{i,s})$).  
+- **For boxes, the Mahler-measure version of (N1) IS implied for ALL $t \ge 2$ whenever $A \gg \Sigma$ ($d_1+d_2 = o(A)$, $\ln A \to \infty$):**  
+  *Proof sketch (10 lines):* Work at box skew $s=1$. For each root $\alpha_k$ of $f_i$, condition on all coefficients of $a$ except $a_{t-1}$ (if $|\alpha_k| \ge 1$) or $a_0$ (if $|\alpha_k| < 1$). Varying that single integer coordinate over $[-A,A]$ spaces $a(\alpha_k)$ by $\max(1,|\alpha_k|)^{t-1}$, so $Y_k := \max\big(0, -\ln\frac{|a(\alpha_k)|}{A\max(1,|\alpha_k|)^{t-1}}\big)$ satisfies $\mathbb{P}(Y_k > u) \le e^{-u} + \frac{1}{2A+1}$. Thus $\mathbb{P}(\exists k: Y_k > \ln(2A)) \le \frac{d_i}{2A+1} = o(1)$, and for $\tilde Y_k = \min(Y_k,\ln(2A))$, $\mathbb{E}[\sum_k \tilde Y_k] \le 2d_i$. By Markov, for $\omega \to \infty$ slowly, $\ln|N_i(a)| \ge d_i\ln A + (t-1)\ln M(f_i) - 2\omega d_i$ for all but $O(1/\omega + d_i/A) = o(1)$ of the box. Combined with Mahler's resultant bound (when $d_1 d_2 = o(n)$), (N1) is **not** needed for boxes with $A \gg \Sigma$.  
+- **For non-box sets with $t > 2$, (N1) is genuinely needed:** $\{|F(a)| \le 1\} \subset \mathbb{R}^t$ can have infinite volume (e.g., $\Sigma \le t$, or subspaces annihilated by too many linear forms), and Bean–Thunder (1996) / Thunder (2001) give no uniform volume bound in terms of $|\operatorname{Res}|$ alone for $t > 2$.
+
+**(3) Prior literature (verified citations):**  
+No published paper, to my knowledge, formalizes an $L(1/3)$ lower bound in a black-box two-ring model with Bean's theorem + polynomial counting as in Claims A–C (the resultant/degree tradeoff is folklore in NFS polynomial selection). Closest rigorous and algorithmic benchmarks:
+- **Single-ring $L(1/2)$ / random-squares thresholds:**  
+  - C. Pomerance (1982), *"Analysis and comparison of some integer factoring algorithms"*, Math. Centre Tracts 154, pp. 89–139; and Pomerance (1994), ICM, *"The role of smooth numbers in number theoretic algorithms"*.  
+  - E. Croot, A. Granville, R. Pemantle, P. Tetali (2012), *"On sharp transitions in making squares"*, *Ann. of Math.* 175(2), 509–542.
+- **NFS $L(1/3)$ constants and multi-ring improvement:**  
+  - J. P. Buhler, H. W. Lenstra Jr., C. Pomerance (1993), *"Factoring integers with the number field sieve"*, LNM 1554, pp. 50–94 (and A. K. Lenstra, H. W. Lenstra Jr., M. S. Manasse, J. M. Pollard in the same volume for SNFS).  
+  - D. Coppersmith (1993), *"Modifications to the number field sieve"*, *J. Cryptology* 6(3), 169–180 (beats $(64/9)^{1/3}$ using multiple number fields).
+- **Binary/decomposable form areas and lattice points (Remark & Q2):**  
+  - K. Mahler (1933), *"Zur Approximation algebraischer Zahlen. III"*, *Acta Math.* 62, 91–166.  
+  - C. L. Stewart (1991), *"On the number of solutions of polynomial congruences and Thue equations"*, *J. Amer. Math. Soc.* 4(4), 793–835.  
+  - M. A. Bean (1994), *"An isoperimetric inequality for the area of plane regions defined by binary forms"*, *Compositio Math.* 92(2), 115–131.  
+  - M. A. Bean and J. L. Thunder (1996), *"Isoperimetric inequalities for volumes associated with decomposable forms"*, *J. London Math. Soc.* 54(1), 39–49.  
+  - J. L. Thunder (2001), *"Decomposable form inequalities"*, *Ann. of Math.* 153(3), 767–804 (and C. L. Stewart & S. Y. Xiao, *Math. Ann.* 375 (2019), 133–163).
+- **Small-characteristic breakthrough:**  
+  - A. Joux (2014, ePrint 2013/095), *"A new index calculus algorithm with complexity $L(1/4+o(1))$ in small characteristic"*, SAC 2013 / LNCS 8282.  
+  - R. Barbulescu, P. Gaudry, A. Joux, E. Thomé (2014), *"A heuristic quasi-polynomial algorithm for discrete logarithm in finite fields of small characteristic"*, Eurocrypt 2014.
+
+**(4) Is "beating $1/3$ requires (N2) failure" the right moral?**  
+Only **inside** the fixed two-ring, box/Thue, monolithic-matrix framework—and even there, only modulo closing the $t=2$ cusp gap and the $t>2$ non-box norm-size problem (for $t=2$, Bean's area bound itself rules out $\alpha < 1/3$ for all $\Sigma$, since $4\alpha - 1 < \alpha$; for $t>2$, natural non-box ideas like small-$a(m)$ lattices or units of $K_1$ still fail—units get killed by $(t-1)h_2 \approx n$—but no theorem rules out arbitrary $S \subset \mathbb{Z}^t$).
+
+As a broader moral about the $1/3$ barrier, blaming only (N2) is **too narrow**; the exponent $1/3$ rests equally on **two other pillars** that can be broken with (N2) completely intact:
+1. **The bilinear norm-splitting geometry ($\gamma = 1/2$):** Balancing $e \ge \beta + \frac{e^{1-\gamma} n^\gamma}{\beta}\ln u$ gives $\alpha = \frac{\gamma}{1+\gamma}$ ($\gamma=1 \Rightarrow 1/2$ for QS; $\gamma=1/2 \Rightarrow 1/3$ for NFS). Any genuinely **multilinear ($k$-level)** algebraic relation mechanism yielding $\ln(\text{norm}) \approx e^{1-\gamma} n^\gamma$ with $\gamma < 1/2$ beats $1/3$ with Dickman smoothness (N2) intact.
+2. **Monolithic $B$-column linear algebra (N3):** If $O(1)$ relations sufficed (or a recursive descent avoided a global $B$-column matrix) and $B$-smoothness were detected in $L_B[1/2]$ time (via ECM) rather than $B$ time, setting $\beta \sim c^2/\ln c$ would drop $L[1/3]$ to $L[1/5]$ with (N2) intact. Indeed, BGJT's quasi-polynomial algorithm breaks **both** (N2) (via $x^q - x$ splitting) **and** (N3) (via recursive degree descent over a tiny $O(q^2)$ factor base).

@@ -1,0 +1,9 @@
+Bean constant 3B(1/3,1/3) = 15.8997
+GNFS base-m bits=40 d=2 Sigma=3: |Res|/N=1  log|D|/logN=2.705  A_F=4.426e-05  A_F*|D|^(1/S(S-1))=9.1738 <= 15.900?  Bean->A_F<=0.001861
+GNFS base-m bits=60 d=3 Sigma=4: |Res|/N=1  log|D|/logN=3.053  A_F=0.0002299  A_F*|D|^(1/S(S-1))=8.5692 <= 15.900?  Bean->A_F<=0.01611
+GNFS base-m bits=80 d=3 Sigma=4: |Res|/N=1  log|D|/logN=3.030  A_F=7.732e-06  A_F*|D|^(1/S(S-1))=8.6932 <= 15.900?  Bean->A_F<=0.001614
+GNFS base-m bits=100 d=4 Sigma=5: |Res|/N=1  log|D|/logN=3.259  A_F=7.887e-05  A_F*|D|^(1/S(S-1))=6.3151 <= 15.900?  Bean->A_F<=0.01555
+GNFS base-m bits=200 d=5 Sigma=6: |Res|/N=1  log|D|/logN=3.362  A_F=1.204e-06  A_F*|D|^(1/S(S-1))=6.7166 <= 15.900?  Bean->A_F<=0.001542
+SNFS bits=60 d=3: A_F=0.00476  A_F*|D|^(1/S(S-1))=8.6667  Bean->A_F<=0.0159
+SNFS bits=80 d=4: A_F=0.01845  A_F*|D|^(1/S(S-1))=8.1878  Bean->A_F<=0.0633
+SNFS bits=100 d=5: A_F=0.03997  A_F*|D|^(1/S(S-1))=6.7756  Bean->A_F<=0.159
