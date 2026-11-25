@@ -1,0 +1,5 @@
+F_3^4: #B splitting X^4+BX+B = 3/80  frac=3.750e-02  p^-3=3.704e-02  1/(p+1)!=4.167e-02  ratio frac*(p+1)!=0.9
+F_5^4: #B splitting X^6+BX+B = 5/624  frac=8.013e-03  p^-3=8.000e-03  1/(p+1)!=1.389e-03  ratio frac*(p+1)!=5.8
+F_3^5: #B splitting X^4+BX+B = 10/242  frac=4.132e-02  p^-3=3.704e-02  1/(p+1)!=4.167e-02  ratio frac*(p+1)!=1.0
+F_7^4: #B splitting X^8+BX+B = 7/2400  frac=2.917e-03  p^-3=2.915e-03  1/(p+1)!=2.480e-05  ratio frac*(p+1)!=117.6
+Q: B in [1,100000] with X^3+BX+B split over Q: 0 ; B=8 gives X^3+8X+8 = (X+2)(X^2-2X+4) (not split)
