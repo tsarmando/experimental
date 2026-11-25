@@ -1,0 +1,96 @@
+### Executive Summary / Audit of (a)–(c)
+
+I tried hard to refute all three of your audit conclusions **(a)**, **(b)**, and **(c)**, and **all three withstand adversarial scrutiny**. Within the quoted excerpts, **no fatal error was found** in Lemma 5.1, Proposition 6.2, Lemma 6.3, or Lemma 6.4.
+
+---
+
+### Task (1): Line-by-Line Adversarial Check of Lemmas 5.1, 6.3, and 6.4
+
+#### Lemma 5.1 — **No fatal error found**
+Every step checks out:
+- **Part (1) (ideal-group character $\chi_F^*$):**
+  - Well-definedness on principal ideals follows from $\chi(\varphi_{F,q}(u)) = +1$ for all $u \in \mathcal{O}_F^*$ (note this automatically covers $-1$ and units of norm $-1$, so ordinary class group $\operatorname{Cl}(F)$ suffices without needing the narrow class group).
+  - Complete multiplicativity on $I_F(\mathfrak{q}_F)$ via the auxiliary principal-ideal identity $(\mathfrak{a}_{F,c_1}\mathfrak{c}_1)(\mathfrak{a}_{F,c_2}\mathfrak{c}_2)(\mathfrak{a}_{F,c_1 c_2}\mathfrak{e}) = (\mathfrak{a}_{F,c_1 c_2}\mathfrak{c}_1\mathfrak{c}_2)(\mathfrak{a}_{F,c_1}\mathfrak{a}_{F,c_2}\mathfrak{e})$ is exact: both auxiliary factors have norm $\le M_F^3$, and $M_{F_\ell}^3 = D_\ell M_{F_\ell} \le 4 P_K M_{F_\ell} \le M_{F_\ell} Y$ (since $Y \ge 4 P_K$), while $M_E^3 \le (16 P_K^{3/2})^3 = 4096 P_K^{9/2} \le Z_E^*$.
+  - Compatibility $\chi_E^*(\mathfrak{c}\mathcal{O}_E) = \chi_{\ell_i}^*(\mathfrak{c})$ for $\mathfrak{c} \in I_{F_{\ell_i}}(q)$ is exact: $N_{E/\mathbb{Q}}(\mathfrak{a}_{E,[\mathfrak{b}\mathcal{O}_E]}(\mathfrak{b}\mathcal{O}_E)) \le M_E N_{F/\mathbb{Q}}(\mathfrak{b})^2 \le M_E D_{\ell_i} \le 64 P_K^{5/2} \le Z_E^*$.
+- **Part (2) (Walsh–Hadamard positivity):**
+  - For $r > Y$ with $r \nmid P_K q$ and $\chi(r) = +1$, the splitting sign $\chi_\ell^*(\mathfrak{p}_\ell) = \chi_\ell^*(\overline{\mathfrak{p}_\ell})$ is independent of the choice of prime above $r$, and the biquadratic factorization $r\mathcal{O}_E = \mathfrak{Q}_{++}\mathfrak{Q}_{+-}\mathfrak{Q}_{-+}\mathfrak{Q}_{--}$ gives the canonical Galois identity $(\mathfrak{p}_{\ell_1}\mathcal{O}_E)(\mathfrak{p}_{\ell_2}\mathcal{O}_E)(\mathfrak{p}_{\ell_3}\mathcal{O}_E) = \mathfrak{Q}_{++}^2 (r\mathcal{O}_E)$, forcing $\chi_{\ell_1}^*(\mathfrak{p}_{\ell_1})\chi_{\ell_2}^*(\mathfrak{p}_{\ell_2})\chi_{\ell_3}^*(\mathfrak{p}_{\ell_3}) = u_{++}^2 \chi(r) = +1$ (since $r \nmid q \implies u_{++} \in \{\pm 1\}$). Hence $f_r : V_r \to \mathbb{F}_2$ is $\mathbb{F}_2$-linear and extends to $v_1(r) \in \mathbb{F}_2^K$.
+  - All four prime-power cases ($r \le Y$; $r > Y, \chi(r)=+1, 2 \mid e$; $r > Y, \chi(r)=+1, 2 \nmid e$; $r > Y, \chi(r)=-1$ odd/even $e$) were verified exhaustively for both $\ell \in V_r \setminus \{0\}$ and $\ell \notin V_r$, including the degenerate case $g(r) = 0$ and $n = 1$: in all cases $\hat{b}_w(r^e) \in \mathbb{Z}_{\ge 0}$, $\sum_w \hat{b}_w(r^e) \le e+1$, and $\hat{b}_0(r^e) \ge 1$ for $r \le Y$.
+- **Part (3):** $\sum_{n \le X} b_0(n) \le \sum_{n \le X} \tau(n) \le X(\ln X + 1)$ and dividing $(2^K - 1)\max_{\ell \ne 0} S_\ell^{\mathrm{cop}}(X) \ge 2^K \Psi_{P_K q}(X, Y) - X(\ln X + 1)$ by $2^K - 1 \ge 1$ is exact.
+
+**Minor phrasing / unshown-dependency notes in Lemma 5.1 (non-fatal):**
+1. *Implicit $2 \mid P_K$:* The proof of (2) writes:
+   > `Fix a rational prime r ∤ P_K q (so r is odd and coprime to 2 P_K).`
+   This is not stated inside Lemma 5.1 itself, but matches Section 6.3 where $P_{K_m} = \prod_{j=1}^{K_m} q_j$ is the product of the first $K_m$ primes ($q_1 = 2$).
+2. *Sign convention for $\eta_{12}$:* In (2), the proof writes:
+   > `set t_3 := η_{12}^{-1} t_1 t_2 ∈ F_r^* ... The four tuples (ε_1 t_1, ε_2 t_2, ε_1 ε_2 t_3) ... are compatible for (d_{ℓ_1}, d_{ℓ_2}, d_{ℓ_3}) modulo r, inducing four surjective ring homomorphisms ψ_{ε_1, ε_2} : O_E → F_r`
+   If both $d_{\ell_1}, d_{\ell_2} < 0$, then in $E$ one has $\sqrt{d_{\ell_1}}\sqrt{d_{\ell_2}} = \pm \eta_{12} \sqrt{d_{\ell_3}}$ depending on whether $\eta_{12}$ carries the sign. This is harmless: either $\eta_{12}$ is defined with sign in Lemma 3.1(3), or replacing $t_3$ by $-t_3$ leaves the four kernels $\mathfrak{Q}_{\epsilon_1,\epsilon_2}$ and the identity $(\mathfrak{p}_{\ell_1}\mathcal{O}_E)(\mathfrak{p}_{\ell_2}\mathcal{O}_E)(\mathfrak{p}_{\ell_3}\mathcal{O}_E) = \mathfrak{Q}_{++}^2(r\mathcal{O}_E)$ unchanged. (Also $\mathcal{O}_E \subset \frac{1}{4}\mathbb{Z}[\sqrt{d_{\ell_1}},\sqrt{d_{\ell_2}},\sqrt{d_{\ell_3}}]$ always, so $r$ odd makes $\psi_{\epsilon_1,\epsilon_2}$ well-defined on all of $\mathcal{O}_E$.)
+
+#### Proposition 6.2 & Lemma 6.3 — **No fatal error found**
+- **Proposition 6.2:** Standard Weil–Schmidt bound $(m-1)p^{1/2}$; correctly applied only to monic polynomials $\prod_{r=1}^{16}(X+c_r) \in \mathbb{F}_p[X]$ having at least one root of odd multiplicity (hence never of the form $c g(X)^2$ over $\overline{\mathbb{F}_p}$).
+- **Lemma 6.3(1) arithmetic and geometry:** Every inequality was verified explicitly:
+  - Small $q < 2^{8000}$: $W(\ln W + 1) q^{1/4000} < 4(3200\ln 2 + 1)W < 8880 W < 32004 W$.
+  - $A \in [\frac{1}{8} q^{0.11825}, \frac{1}{4} q^{0.16825}]$ with $A > 2^{943}$ at $q \ge 2^{8000}$; $2\rho/\ell_{\mathrm{grid}} \le 8 q^{-589/4000} < \varepsilon_1 = q^{-1/4000}$.
+  - Boundary squares: any 1-Lipschitz graph varies by $\le \ell_{\mathrm{grid}}$ per grid strip, meeting closures of at most $3 \cdot 2 M_{\mathrm{grid}} = 6 M_{\mathrm{grid}}$ squares; $\partial\Omega_0$ ($\le 24 M_{\mathrm{grid}} + 4$) and $\partial\Omega_k$ ($\le 40 M_{\mathrm{grid}}$, with hyperbola slope $|v_2'| = R_*^2/v_1^2 \le 1$ on $v_1 \in [R_*, e^{\delta_k/2} R_*]$) give $< 960 W q^{-1/4000}$.
+  - Shift error on interior $Q$: $Q \triangle (Q + \iota_k(\beta\omega)) \subseteq Q_{\mathrm{out}} \setminus Q_{\mathrm{in}}$, and $((\ell_{\mathrm{grid}} + 2h + 2\rho)^2 - (\ell_{\mathrm{grid}} - 2h - 2\rho)^2)/V = 4\ell_{\mathrm{grid}}(2h+2\rho)/V < 16\varepsilon_1\ell_{\mathrm{grid}}^2/(\sqrt{D}N_{\mathfrak{b}})$.
+  - Collision bound: $16 N_{\mathfrak{b}} W A^2 \le N_{\mathfrak{b}} q^{0.7365} < N_{\mathfrak{b}} q = N(\mathfrak{b}\mathfrak{q}_F)$ forces $\gamma_1\beta_2 = \gamma_2\beta_1$; ideal divisors $\le \tau(M_{\mu_0})^2 < C_*^2 q^{1/200}$; unit multiplicity in $\mathcal{A}$ is $\le 6\ln q$ (using $\ln\sigma_{F,1}(\varepsilon_d) \ge \ln\frac{1+\sqrt{5}}{2} > \frac{2}{5}$ for $d > 0$).
+  - Hölder with $(\frac{7}{8}, \frac{1}{16}, \frac{1}{16})$: constants $64 \cdot 2^{1/4} \cdot 4^{1/8} = 64\sqrt{2} < 128$, and exact $q$-exponent:
+    $$\frac{1}{3200} + \frac{1}{16000} - \frac{3}{80} + \frac{1}{32000} - \frac{15}{256} + \frac{3}{32} + \frac{3}{8000} = -\frac{50}{32000} = -\frac{1}{640} < -\frac{1}{4000}.$$
+  - Summing $(2 M_{\mathrm{grid}})^2 = 16 N_{\mathfrak{b}} W / \ell_{\mathrm{grid}}^2$ interior squares plus boundary squares gives $(16 C_3 + 256 + 960) W q^{-1/4000} = (16 C_3 + 1216) W q^{-1/4000}$ per slice, times $K_\varepsilon \le D^2$.
+- **Lemma 6.3(2):**
+  - $|\operatorname{Cl}(F)| \le \sum_{1 \le n \le \sqrt{D}} n \le D$ is exact.
+  - Inclusion–exclusion over $\mathcal{Q}_\ell$ ($|\mathcal{Q}_\ell| \le 2K$): $Z/N(\mathfrak{t}_J) \in [q^{47/150 - 1/100}, q^{1/3}] = [q^{91/300}, q^{1/3}] \subset [q^{3/10}, q^{2/5}]$.
+  - Removing $p_1$ when $q = p_1 p_2$: $p_1$ splits as $\mathfrak{p}_{F,1}\overline{\mathfrak{p}_1}$ (unramified since $p_1 > D$, degree-1 factor $\mathfrak{p}_{F,1} = \ker\varphi_{F,p_1}$); ideals divisible by $\mathfrak{p}_{F,1}$ have $\chi_\ell^* = 0$, so $T_\ell(X) - S_\ell^{\mathrm{cop}}(X) = \chi_\ell^*(\overline{\mathfrak{p}_1}) T_\ell(X/p_1)$ holds cleanly (including for ideals divisible by higher powers $\overline{\mathfrak{p}_1}^e$), and splitting at $p_1 \le q^{1/50}$ vs $p_1 > q^{1/50}$ closes with $C_B' = 2 C_B + 52$.
+
+**Minor phrasing imprecision in Lemma 6.3(1) (non-fatal):**
+> `giving ℓ_∞-minimum μ = (1/√2) N_c^{1/2}` (and `μ = N_c^{1/2}` for $d > 0$).
+Strictly speaking, $\mu$ is a *lower bound* on the true $\ell_\infty$-minimum $\lambda_1(\iota_k(\mathfrak{c}))$, not necessarily equal to it. Every invocation of Lemma 6.1 ($\rho = 2V/\mu$ via Minkowski's second theorem $\lambda_1\lambda_2 \le V$ for $[-1,1]^2$, and the packing bound $(2S/\mu + 1)^2$) is monotone in $\mu$, so using a lower bound is completely valid.
+
+#### Section 6.3 & Lemma 6.4 — **No fatal error found**
+All explicit inequalities were verified for all $m \ge 40$ (both even and odd $m$):
+- $L_m^{1/2}/(7m) < u_m \le L_m^{1/2}/(6m)$, $K_m + 2 \le \frac{1}{4} L_m^{1/2}$, $\ln(4 P_{K_m}) < \frac{1}{2} L_m^{1/2} \ln L_m < \frac{0.99}{200} L_m$.
+- $Y = \lfloor X^{1/u_m} \rfloor < e^{x_m} < Z_m$ (since $0.67 < \frac{17}{24}$), and $Y > \exp(2.7 L_m^{1/2} \ln L_m) > \max(4096, 4 P_K, L_m^2)$.
+- Smooth-number hypotheses: $y/\ln y$ is increasing for $y > e$, so $Y/(24\ln Y) > L_m^2/(48\ln L_m) > L_m^{1/2} \ge u_m$, and all primes dividing $P_K$ are $< Y/2$ while $P^-(q) > Z_m > Y$. (The unquoted Lemma 2.3(3) bound $\Psi_{P_K q}(X, Y) > X(25\ln X)^{-u_m}$ is standard and elementary via counting products of $u_m$ distinct primes in $(Y/2, Y]$.)
+- Final contradiction: $\frac{1}{2} X \exp(-L_m^{1/2}) < C_B' X \exp(2 L_m^{1/2} \ln L_m - L_m/4100)$ yields $\exp(L_m/8200) < 2 C_B'$ for $m \ge 40$, contradicting $L_m \ge 8200 \ln(2 C_B' + 2)$ for $m \ge m_{\mathrm{thr}}$. Your estimate in **(c)** that $\ln q \gtrsim 2^{800}$ (from $\ln C_* \asymp 2^{800}/800$ and $\ln C_B' \asymp \frac{1}{8}\ln C_*$) is spot-on; it makes $m_{\mathrm{thr}}$ astronomical, but mathematically finite and effective.
+
+---
+
+### Task (2): Specific Stress-Test of Conclusion (a) on Lemma 6.3
+
+Your conclusion **(a)** is **correct**: Lemma 6.3 stays strictly inside known Burgess technology and does not overclaim on any of the three stress points:
+
+1. **Why the 2D range matches 1D Burgess ($W > q^{9/32}$ at $r = 8$):**
+   The crucial fact is that $\mathfrak{q}_F = \prod_{p_j \mid q} \mathfrak{p}_{F,j}$ is a **degree-1** ideal of norm $q$ (not $q\mathcal{O}_F$ of norm $q^2$). Thus the lattice region of norm $\le N_{\mathfrak{b}} W$ has $\asymp W$ points, $|\mathcal{A}| \asymp A^2/\sqrt{D}$ and $|\mathcal{B}_k| \asymp B^2/\sqrt{D}$ satisfy $|\mathcal{A}||\mathcal{B}_k| \approx W/D$, the collision norm $16 N_{\mathfrak{b}} W A^2 < N_{\mathfrak{b}} q = N(\mathfrak{b}\mathfrak{q}_F)$ matches the 1D collision condition, and $B = q^{1/32}$ ($\tilde{B} := B^2 = q^{1/16}$) gives $W_{16} \ll q^{3/2}$ just as in 1D Burgess at $r = 8$. The raw saving at $W = q^{3/10}$ is $W^{-1/8} q^{9/256} = q^{-3/1280}$, comfortably absorbing $D^{1/16}$, $\varepsilon_0, \varepsilon_1$, and $\tau^2$ to leave $q^{-1/640} < q^{-1/4000}$.
+
+2. **Semiprime case $q = p_1 p_2$ with small $p_1$:**
+   This is handled cleanly at every stage:
+   - *Count of $|\mathcal{A}|$:* Since $2 A^2 \le \frac{1}{8} q^{0.3365} < q^{1/2} < p_2$, $\mathfrak{p}_2 \cap A_0 = \{0\}$. For $\mathfrak{p}_1$, $p_1 \le A$ uses the covolume bound with $p_1 > D \ge 3 \implies p_1 \ge 5$ (giving $\frac{81}{80} < \frac{49}{16}$), while $p_1 > A$ uses the packing bound $< 16 A < A^2 / V(\mathcal{O}_F)$.
+   - *Type III in $W_{16}$:* Because $p_2 > q^{1/2} > 8 B^2$, $\psi_2 : \mathcal{B}_k \to \mathbb{F}_{p_2}$ is **always injective**, so Weil–Schmidt always saves $p_2^{1/2}$ outside Type I. When $p_1 \le 8 B^2$, the fiber bound $\#\{\omega \in \mathcal{B}_k : \psi_1(\omega) = c\} \le 32 B^2 / p_1$ uses **only the packing bound** from $\mu(\mathfrak{b}\mathfrak{p}_1) \ge \frac{1}{\sqrt{2}}(N_{\mathfrak{b}} p_1)^{1/2}$ (no covering-radius restriction on $p_1$ vs $D$!), so the even-multiplicity pairing mod $p_1$ saves $p_1^{-8}$ against the $p_1^{1/2}$ loss in $|\Sigma_1\Sigma_2| < 16 p_1 p_2^{1/2} = 16 q^{1/2} p_1^{1/2}$, leaving $q^{3/2} p_1^{-15/2} < q^{3/2}$ uniformly for all $p_1 > D$.
+   - *Transition from $T_\ell(X)$ to $S_\ell^{\mathrm{cop}}(X)$:* Splitting at $p_1 \le q^{1/50}$ vs $p_1 > q^{1/50}$ works for all $p_1 > D$.
+
+3. **Real-quadratic unit-domain decomposition:**
+   Rescaling the $k$-th logarithmic slice $[k, k+\delta_k)$ via the determinant-1 diagonal map $\iota_k(x) = (e^{-k/2}\sigma_1(x), e^{k/2}\sigma_2(x))$ keeps covolume, norms, and the bounding box $(-2R_*, 2R_*)^2$ completely independent of $k$. Crucially, $\mathcal{A}$ is defined using unscaled $\iota$ while $\mathcal{B}_k$ uses scaled $\iota_k$, so $\|\iota_k(\beta\omega)\|_\infty \le \|\iota(\beta)\|_\infty \|\iota_k(\omega)\|_\infty \le A N_{\mathfrak{b}}^{1/2} B$ is uniform in $k$. The $K_\varepsilon \le D^2$ slices cost only a factor of $D^2$.
+
+4. **$D$-uniformity:**
+   The bound $C_B' 4^K D^3 X q^{-1/4000}$ is valid for all $D \le q^{1/200}$. Note that near the top of that range ($D \approx q^{1/200}$), $D^3 q^{-1/4000} > 1$ makes the bound trivial, *not* false; in Lemma 6.4, $D \le 4 P_K = \exp(O(\sqrt{\ln q}\ln\ln q)) = q^{o(1)}$, so $4^K D^3$ is subexponential and completely overwhelmed by $q^{-1/4000}$.
+
+---
+
+### Task (3): Does the Overall Argument Contradict Any Known Theorem or Heuristic Barrier?
+
+**No.** In fact, once you see what Lemma 6.4 actually proves, it does not clash with any known barrier in analytic number theory:
+
+1. **No contradiction with the $p^{1/(4\sqrt{e})+\varepsilon}$ barrier for the *least* quadratic nonresidue $n_p$:**
+   The classical Vinogradov + Burgess barrier is for bounding $n_p = \min\{a \ge 1 : (\frac{a}{p}) = -1\}$, where one only probes small integers $a \le Y$. On $\mathbb{Z}$ alone, a pretentious multiplicative function $f(r) = +1$ for $r \le Y$ can have complete cancellation $\sum_{n \le X} f(n) = 0$ as soon as $\Psi(X, Y) \le \frac{1}{2} X$ ($u \ge \sqrt{e}$), because $\frac{1+f}{2}$ gives the trivial character weight $\frac{1}{2}$.
+   Lemma 6.4 does **not** improve the bound on $n_p$: it allows $n_p$ to be as large as $p^{1/(4\sqrt{e})-\delta}$, because it checks not only $1 \le a \le Z_m$ but also $\varphi_{F_\ell, p}(\gamma)$ and $\varphi_{E, p}(\beta)$—which are *large* residues $a + b s_\ell \bmod p$, not small integers! Algebraically, replacing the single character $\chi$ with $2^K - 1$ quadratic-field lifts $\chi_\ell^*$ reduces the trivial-term weight in the Walsh–Hadamard positivity inequality from $\frac{1}{2}$ to $\frac{1}{2^K}$, allowing $u \asymp \frac{\sqrt{\ln q}}{\ln\ln q}$ (i.e. $Y = L_q[1/2]$) using only standard $X = q^{1/3}$ Burgess bounds.
+2. **No contradiction with GRH / random-character heuristics or Siegel zeros:**
+   GRH predicts $n_p = O((\ln p)^2)$ (hence deterministic $\operatorname{poly}(\ln p)$ construction of a QNR), far stronger than $L_p[1/2]$. A Siegel zero of $\chi$ pushes $\chi(r) = -1$ on almost all small primes, making QNRs *easier* to find, not harder.
+3. **Where a referee MUST scrutinize the unshown parts of the paper (outside these excerpts):**
+   - *For deterministic QNRs mod a prime $p$:* Whether the unshown sections actually construct $(d_\ell, s_\ell)$ (Lemma 3.1(3)) deterministically in $L_p[1/2]$ time (note that for $p \equiv 1 \pmod 4$, Pohlig–Hellman in the cyclic $2$-Sylow subgroup on $\{-1, q_1, \dots, q_K\}$ genuinely yields $K$ independent square roots mod $p$!) AND deterministically compute generators of $\mathcal{O}_{F_\ell}^*$, $\mathcal{O}_E^*$ and all short-norm principal elements up to $Z_{F,m}, Z_{E,m} = L_p[1/2]$ in time $L_p[1/2]$ (plausible, since $|\Delta_E| = L_p[1/2]$ and degree is $\le 4$).
+   - *For the "FACTORING" claim in the running header:* Lemma 6.4 is valid for semiprimes $q = p_1 p_2$ *assuming* compatible square roots $s_\ell \bmod q$ of small $d_\ell$ are already in hand; how a deterministic factoring algorithm could obtain such $s_\ell \bmod p_1 p_2$ without already factoring $q$ is the primary place where a fatal gap could live in the rest of the paper.
+
+---
+
+### Task (4): Final Verdict
+
+- **Verdict:** **NO ERROR FOUND** (in Lemma 5.1, Proposition 6.2, Lemma 6.3, Section 6.3, and Lemma 6.4 as written, conditional on the standard unquoted helper results Proposition 2.1(2), Lemma 2.2(2), Lemma 2.3(1)–(3), Lemma 3.1(3), Lemma 4.2(1b), and Lemma 6.1).
+- **Confidence:** **High (≈ 90–95%)** for the three quoted lemmas themselves. The residual uncertainty is purely in the unquoted statements they invoke (especially Lemma 3.1(3)'s exact sign/divisibility guarantees and Lemma 6.1's exact constants) and in the unshown algorithmic sections of the paper.

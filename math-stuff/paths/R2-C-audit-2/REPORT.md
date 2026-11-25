@@ -175,7 +175,16 @@ There is nothing to install yet.
   Lemma 6.4. It asked Gemini to refute (a) "6.3 lies within Burgess's range" and (b) "5.1(2) has no
   error". Output is in `gemini/qnr_lemma51_63_64.txt`.
 - The first run was cut off by a quota reset, and I re-ran it.
-- Verdict: GEMINI_VERDICT_PLACEHOLDER
+- Verdict: **NO ERROR FOUND**, with confidence ≈ 90–95%. Gemini independently confirms that
+  Lemma 6.3 stays inside Burgess technology. It also confirms the semiprime case, the real-quadratic
+  unit-domain decomposition, and D-uniformity (near D ≈ q^{1/200} the bound becomes trivial, not
+  false).
+- Gemini agrees that the method does not bound the least nonresidue n_p. It finds QNRs among
+  residues a + b·s_ℓ that are *large* mod p, so no known barrier is contradicted.
+- It points to the same remaining risk I found: Lemma 3.1(3), which produces compatible square roots
+  mod N from M̃ through the 2-Sylow subgroup, and Lemma 4.2 (enumeration).
+- My view after this round: deterministic QNR in L[1/2] is the most likely of these claims to be
+  **correct and new**. It deserves expert attention.
 
 ## Summary table
 | item | verdict | location |
