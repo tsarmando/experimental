@@ -117,7 +117,7 @@ assumption there.
 Σ ≥ 3, cusp gap critical; (6) explicit exceptional set; (7) MNFS beats Thm B's constant ⇒ two-ring
 only, and (N3) needs "> #unknowns" (free relations); Q4 pillars (i), (ii).
 **Rejected/qualified:** "breaking N3 alone gives L[1/5]" assumes O(1) relations suffice — false for
-factoring (a square congruence needs a full dependency). Neither of us knows a prior theorem of this form.
+factoring (a square congruence needs a full dependency).
 
 ## 6. Literature (no novelty claimed for the analysis)
 
