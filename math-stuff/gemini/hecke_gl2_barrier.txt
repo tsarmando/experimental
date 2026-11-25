@@ -1,0 +1,47 @@
+### Claim 1
+
+**Verdict:** Correct for $N=pq$ only after adding omitted hypotheses; **false as stated for general $\omega(N)$**.
+
+**References.** For $\sigma(N)$ (weight-2 Eisenstein series), factoring reduces to $\sigma$ via Miller (1976) for $N=pq$ and Bach–Miller–Shallit (1986) in random polynomial time for general $N$. For cusp eigenforms ($\Delta$, elliptic curves), the $N=pq$ quadratic trick is folklore; the prime-vs-composite complexity gap is emphasized in Edixhoven–Couveignes et al. (2011).
+
+**Gaps for $N=pq$:**
+1. **Weight $k \ge 2$ is required.** For $k=1$, $p^{k-1}=q^{k-1}=1$, so $u=a_p^2, v=a_q^2$ carry no factor of $p$ or $q$.
+2. **Nebentypus $\chi$ and Hecke field $K_f$.** For $f \in S_k(\Gamma_0(M),\chi)$, the identities are $u+v = a_N^2 + \chi(N)N^{k-1} - a_{N^2}$ and $uv = a_N^2\chi(N)N^{k-1}$ over $\mathcal{O}_{K_f(\chi)}$, not $\mathbb{Z}$ (fixable for fixed $f$ by inserting $\chi(N)$ and taking norms).
+3. **Squarefree $N$.** Prime-power factors ($N=p^2q$) break $a_N = \prod a_{p_i}$ and are not caught by perfect-power tests.
+4. **Failure locus.** The algorithm fails iff *both* $p \mid a_p$ and $q \mid a_q$ (if only $p \mid a_p$, $\gcd(v,N)=p$ still succeeds). For CM forms (e.g., CM elliptic curves), $a_p=0$ for density $1/2$ of primes, so $1/4$ of semiprimes fail completely. For non-CM forms ($\Delta$), even $a_p \neq 0$ (Lehmer) is open, though $p \mid a_p$ is conjecturally sparse.
+
+**Fatal error for general $r = \omega(N)$.** Let $w_p = p^{k-1}/a_p^2$. By the Hecke recursion, $a_{p^j}/a_p^j = P_j(w_p) = \sum_{s=0}^{\lfloor j/2\rfloor} (-1)^s \binom{j-s}{s} w_p^s$, whose roots are $(4\cos^2\frac{s\pi}{j+1})^{-1}$. Hence
+$$\frac{a_{N^j}}{a_N^j} = \prod_{s=1}^{\lfloor j/2\rfloor} F\!\left(4\cos^2\frac{s\pi}{j+1}\right), \qquad F(t) = \prod_{i=1}^r (1 - t w_i) = \sum_{m=0}^r (-t)^m e_m.$$
+By **Niven's theorem**, the only rational values of $4\cos^2\frac{s\pi}{j+1} \in (0,4)$ are $1, 2, 3$ (from $j=2,3,5$). Thus you obtain only three linear equations $F(1), F(2), F(3)$ (plus $e_r = N^{k-1}/a_N^2$), which solves $r \le 4$ linearly (needing $j=5$ for $r=4$, not $j \le 4$) and $r=5$ via one quadratic ($j=4$). For $r \ge 6$, every additional $j$ yields a **nonlinear** norm equation of degree $\phi(d)/2$ in $(e_1,\dots,e_{r-1})$. Solving a growing-degree multivariate system in $r = \Theta(\log N/\log\log N)$ variables is not polynomial-time.
+
+---
+
+### Claim 2
+
+**Flaws in the dichotomy and mod-$\ell$ question:**
+- **$\mathrm{GL}_1$ is not uniformly easy:** higher power-residue symbols in number fields with nontrivial class group lack poly-time reciprocity; class numbers $h(-D)$ are $\mathrm{GL}_1$ (via $L(1,\chi_{-D})$) yet believed hard; CM forms ($r_2(N)$) are $\mathrm{GL}_1$ over $\mathbb{Q}(i)$ induced to $\mathrm{GL}_2/\mathbb{Q}$.
+- **Counterexample at $\ell=2$:** $\sigma(N) \bmod 2$ is **trivial** ($\sigma(N)$ is odd $\iff N = m^2$ or $2m^2$, testable in $\mathrm{poly}(\log N)$). Likewise $\tau(N) \bmod 2$ is odd $\iff N$ is an odd square.
+- **Hardness for odd $\ell$ and all small $\ell$:** Computing $\sigma(N) \bmod \ell$ or $a_N(f) \bmod \ell$ for all $\ell \le O(\log N)$ recovers the exact integer via CRT, factoring $N$ by BMS / Claim 1. Even for a **single** prime $\ell=3$, when $N=pq \equiv 1 \pmod 3$, $\sigma(N) \equiv 1 \pmod 3 \iff p,q \equiv 1 \pmod 3 \iff \left(\frac{-3}{p}\right)=\left(\frac{-3}{q}\right)=1$, and $0$ otherwise. Via $\tau(N) \equiv N^2\sigma(N) \pmod 9$, **both $\sigma(N) \bmod 3$ and $\tau(N) \bmod 3$ decide Quadratic Residuosity of $-3 \bmod N$** (hard under standard QRP heuristics).
+
+**Assessment of the five routes:**
+1. **$x \mapsto x^N$ on $(\mathbb{Z}/N\mathbb{Z})[x]/(P_\ell)$:** **Algebraically invalid.** On the $\mathbb{F}_p$-CRT factor, $\mathrm{Frob}_p(x)=x^p$, so $\mathrm{Frob}_p^q(x) = x^{p^q} \neq x^{pq}$. Raising $x \mapsto x^{pq} = (\mathrm{Frob}_p(x))^q$ is neither a ring homomorphism ($(a+b)^{pq} \neq a^{pq}+b^{pq}$ in char $p$) nor preserves the ideal $(P_\ell)$ (unlike cyclotomic $\mathrm{GL}_1$, where $\mu_\ell$ is multiplicatively closed). Scalar multiplication $[N]$ on $E[\ell](\mathbb{Z}/N\mathbb{Z})$ is well-defined, but only detects $\det\rho(\mathrm{Frob}_N) = N \bmod \ell$, not $a_N$.
+2. **Modular symbols:** Doubly blocked—$T_N$ has $\sigma_1(N) > N$ cosets (exponential in $\log N$), and standard cosets require divisors of $N$; Merel's Heilbronn matrices avoid divisors but still require $\Theta(N\log N)$ terms.
+3. **Evaluating $f(\tau)$ at special points:** Extracting the $N$-th Fourier mode requires $\Omega(N)$ samples by Nyquist/aliasing; modularity accelerates single evaluations near $\mathbb{R}$, not Fourier projection.
+4. **Rademacher / circle method:** Holomorphic cusp forms ($k \ge 2$) have no principal-part Rademacher expansion. Petersson's formula sums $S(m,N;c)\,J_{k-1}(4\pi\sqrt{mN}/c)$, which oscillates until $c \asymp \sqrt{N}$ (even with Weil's bound, error $< 1/2$ requires $C \gg N^{(k-1)/(2k-3)} > \sqrt{N}$ terms). Even true Rademacher series ($p(n)$) need $\Omega(\sqrt{N})$ terms.
+5. **Eichler–Selberg:** Triply blocked—$\approx 4\sqrt{N}$ terms, hard Hurwitz class numbers $H(4N-t^2)$ ($L_{1/2}$ best known), and the boundary term $\sum_{d\mid N}\min(d,N/d)^{k-1}$ explicitly requires factoring $N$.
+
+**Unblocked routes?** Only degenerate mod-$\ell$ cases collapsing to square-support tests (e.g., $\ell=2$). Any poly-time route to exact $a_N(f)$ (non-CM, $k \ge 2$) or $\sigma(N)$ would factor $N$ in poly-time.
+
+---
+
+### Claim 3
+
+**Verdict:** The "Hence" conclusion is a **non-sequitur** and factually wrong.
+
+**What the theorems actually prove.** In the Generic Ring Model (GRM) over $\mathbb{Z}_N$, $N$ is public in the clear while target elements $x \in \mathbb{Z}_N$ are opaque handles manipulated only via $+,-,\times,/$ (where dividing by a non-unit detects a zero-divisor—so **$\gcd$ with $N$ is already inside the GRM**) and equality tests.
+- **Aggarwal–Maurer (Eurocrypt 2009):** Any poly-time GRM algorithm breaking RSA yields a poly-time (standard-model) factoring algorithm.
+- **Jager–Schwenk (Eurocrypt 2009 / J. Cryptol. 2012):** Computing $\left(\frac{x}{N}\right)$ in the GRM is computationally equivalent to factoring $N$. (Knowing $p,q$, testing $q(x^{(p-1)/2}-1)=0$ computes $\left(\frac{x}{p}\right)$ in $O(\log N)$ ring ops, so no unconditional query lower bound holds when $N$ is public.) Their paper explicitly *critiques* the GRM as unrealistically weak because Jacobi symbols are easy in reality.
+
+**Why "Hence..." fails:**
+1. **No factoring lower bound in the GRM.** Both papers reduce generic RSA/Jacobi *to* factoring; neither excludes a fast generic-ring factoring algorithm. Indeed, Pollard $p-1$, Williams $p+1$, and **Lenstra's ECM** ($L_p(1/2)$) run purely via $+,-,\times,/$ in $\mathbb{Z}_N$—without integer size, lifting to $\mathbb{Z}$, or reciprocity.
+2. **Silent on non-generic algorithms.** GRM results say strictly nothing about algorithms using lifting/smoothness (QS, NFS) or Jacobi/reciprocity; Jager–Schwenk shows the GRM breaks down the moment Jacobi symbols are available.
