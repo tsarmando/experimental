@@ -1,0 +1,3 @@
+depth 4: 16 integer roots, s=67405, nreps=8, witness=(1762899048, [(631114884, 1131784164), (818074404, 944824644)], None)
+histogram depth->count of s: {3: 590064, 4: 40}
+max depth up to s<=20000000: 4
