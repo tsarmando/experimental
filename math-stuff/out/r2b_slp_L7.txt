@@ -1,0 +1,181 @@
+# length 1: states 5, distinct polys so far 5
+# length 2: states 37, distinct polys so far 25
+# length 3: states 397, distinct polys so far 129
+# length 4: states 5960, distinct polys so far 845
+# length 5: states 118735, distinct polys so far 7254
+# length 6: states 3002429, distinct polys so far 81529
+# length 7: states 0, distinct polys so far 1173859
+# primes: 20 in [1009,1123]
+
+## exact length 1: 5 polys; max r=1, max Z=1, max nonconst dens=0.0009, max nonconst avg#roots=1.00
+  top-r: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1+x)
+  top-r: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1-x)
+  top-r: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+x)
+  top-r: r=1 Z=1 dens=0.0009 avgn=1.00 deg=2 f=(x*x)
+  top-r: r=0 Z=0 dens=0.0000 avgn=0.00 deg=0 f=(1+1)
+  top-Z: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1+x)
+  top-Z: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1-x)
+  top-Z: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+x)
+  top-Z: r=1 Z=1 dens=0.0009 avgn=1.00 deg=2 f=(x*x)
+  top-Z: r=0 Z=0 dens=0.0000 avgn=0.00 deg=0 f=(1+1)
+  top-dens(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1+x)
+  top-dens(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1-x)
+  top-dens(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+x)
+  top-dens(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=2 f=(x*x)
+  top-avgroots(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1+x)
+  top-avgroots(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(1-x)
+  top-avgroots(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+x)
+  top-avgroots(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=2 f=(x*x)
+  best constant: dens=0.0000 f=(1+1)
+
+## exact length 2: 20 polys; max r=2, max Z=2, max nonconst dens=0.0019, max nonconst avg#roots=2.00
+  top-r: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1+x))
+  top-r: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1-x))
+  top-r: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(1-(x*x))
+  top-r: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+(1+1))
+  top-r: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x-(1+1))
+  top-Z: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1+x))
+  top-Z: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1-x))
+  top-Z: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(1-(x*x))
+  top-Z: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+(1+1))
+  top-Z: r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x-(1+1))
+  top-dens(nonconst): r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1+x))
+  top-dens(nonconst): r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1-x))
+  top-dens(nonconst): r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(1-(x*x))
+  top-dens(nonconst): r=1 Z=0 dens=0.0010 avgn=1.10 deg=2 f=(1+(x*x))
+  top-dens(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+(1+1))
+  top-avgroots(nonconst): r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1+x))
+  top-avgroots(nonconst): r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(1-x))
+  top-avgroots(nonconst): r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(1-(x*x))
+  top-avgroots(nonconst): r=1 Z=0 dens=0.0010 avgn=1.10 deg=2 f=(1+(x*x))
+  top-avgroots(nonconst): r=1 Z=1 dens=0.0009 avgn=1.00 deg=1 f=(x+(1+1))
+  best constant: dens=0.0000 f=(1+(1+1))
+
+## exact length 3: 104 polys; max r=3, max Z=3, max nonconst dens=0.0029, max nonconst avg#roots=3.10
+  top-r: r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=(x*(1-(x*x)))
+  top-r: r=3 Z=3 dens=0.0028 avgn=3.00 deg=4 f=((x*x)*(1-(x*x)))
+  top-r: r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(1-((x*x)*(x*x)))
+  top-r: r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(x+((x*x)*(x*x)))
+  top-r: r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(x-((x*x)*(x*x)))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=(x*(1-(x*x)))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=4 f=((x*x)*(1-(x*x)))
+  top-Z: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(x+(1+1)))
+  top-Z: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=(x*(x-(1+1)))
+  top-Z: r=2 Z=2 dens=0.0019 avgn=2.00 deg=2 f=((1+x)*(1+(1+x)))
+  top-dens(nonconst): r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(1-((x*x)*(x*x)))
+  top-dens(nonconst): r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(x+((x*x)*(x*x)))
+  top-dens(nonconst): r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(x-((x*x)*(x*x)))
+  top-dens(nonconst): r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=(x*(1-(x*x)))
+  top-dens(nonconst): r=3 Z=3 dens=0.0028 avgn=3.00 deg=4 f=((x*x)*(1-(x*x)))
+  top-avgroots(nonconst): r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(1-((x*x)*(x*x)))
+  top-avgroots(nonconst): r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(x+((x*x)*(x*x)))
+  top-avgroots(nonconst): r=3 Z=2 dens=0.0029 avgn=3.10 deg=4 f=(x-((x*x)*(x*x)))
+  top-avgroots(nonconst): r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=(x*(1-(x*x)))
+  top-avgroots(nonconst): r=3 Z=3 dens=0.0028 avgn=3.00 deg=4 f=((x*x)*(1-(x*x)))
+  best constant: dens=0.0000 f=((1+1)+(1+(1+1)))
+
+## exact length 4: 716 polys; max r=5, max Z=3, max nonconst dens=0.0049, max nonconst avg#roots=5.20
+  top-r: r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=((x*x)-(((x*x)*(x*x))*((x*x)*(x*x))))
+  top-r: r=4 Z=3 dens=0.0039 avgn=4.10 deg=5 f=(x-((x*x)*(x*(x*x))))
+  top-r: r=4 Z=2 dens=0.0040 avgn=4.20 deg=6 f=(1-((x*(x*x))*(x*(x*x))))
+  top-r: r=4 Z=3 dens=0.0039 avgn=4.10 deg=6 f=((x*x)-((x*(x*x))*(x*(x*x))))
+  top-r: r=4 Z=3 dens=0.0039 avgn=4.10 deg=8 f=(((x*x)*(x*x))*(1-((x*x)*(x*x))))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=((1+(1+x))*(x*(1+x)))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=((1+(1-x))*(x*(1-x)))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=3 f=((x+x)*(1-(x*x)))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=4 f=((x*(1+x))*(x+(x*(1+x))))
+  top-Z: r=3 Z=3 dens=0.0028 avgn=3.00 deg=4 f=((x*(1+x))*((1+x)-(x*(1+x))))
+  top-dens(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=((x*x)-(((x*x)*(x*x))*((x*x)*(x*x))))
+  top-dens(nonconst): r=4 Z=2 dens=0.0040 avgn=4.20 deg=6 f=(1-((x*(x*x))*(x*(x*x))))
+  top-dens(nonconst): r=4 Z=3 dens=0.0039 avgn=4.10 deg=5 f=(x-((x*x)*(x*(x*x))))
+  top-dens(nonconst): r=4 Z=3 dens=0.0039 avgn=4.10 deg=6 f=((x*x)-((x*(x*x))*(x*(x*x))))
+  top-dens(nonconst): r=4 Z=3 dens=0.0039 avgn=4.10 deg=8 f=(((x*x)*(x*x))*(1-((x*x)*(x*x))))
+  top-avgroots(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=((x*x)-(((x*x)*(x*x))*((x*x)*(x*x))))
+  top-avgroots(nonconst): r=4 Z=2 dens=0.0040 avgn=4.20 deg=6 f=(1-((x*(x*x))*(x*(x*x))))
+  top-avgroots(nonconst): r=4 Z=3 dens=0.0039 avgn=4.10 deg=5 f=(x-((x*x)*(x*(x*x))))
+  top-avgroots(nonconst): r=4 Z=3 dens=0.0039 avgn=4.10 deg=6 f=((x*x)-((x*(x*x))*(x*(x*x))))
+  top-avgroots(nonconst): r=4 Z=3 dens=0.0039 avgn=4.10 deg=8 f=(((x*x)*(x*x))*(1-((x*x)*(x*x))))
+  best constant: dens=0.0000 f=((1+(1+1))+(1+(1+(1+1))))
+
+## exact length 5: 6409 polys; max r=7, max Z=4, max nonconst dens=0.0071, max nonconst avg#roots=7.50
+  top-r: r=7 Z=3 dens=0.0071 avgn=7.50 deg=16 f=(((x*x)*(x*x))-((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))
+  top-r: r=6 Z=2 dens=0.0061 avgn=6.50 deg=12 f=(1-(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))
+  top-r: r=5 Z=3 dens=0.0049 avgn=5.20 deg=7 f=(x-((x*(x*x))*(x*(x*(x*x)))))
+  top-r: r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=(((1+x)*(1+x))-((((1+x)*(1+x))*((1+x)*(1+x)))*(((1+x)*(1+x))*((1+x)*(1+x)))))
+  top-r: r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=(((1-x)*(1-x))-((((1-x)*(1-x))*((1-x)*(1-x)))*(((1-x)*(1-x))*((1-x)*(1-x)))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=((x*(1+x))*((1+1)-(x*(1+x))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=((x*(1-x))*((1+1)+(x*(1-x))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=((x*x)-(((1+1)-(x*x))*((1+1)-(x*x))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=(1-((x+((1+x)*(1+x)))*(x+((1+x)*(1+x)))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=(1-((x-((1-x)*(1-x)))*(x-((1-x)*(1-x)))))
+  top-dens(nonconst): r=7 Z=3 dens=0.0071 avgn=7.50 deg=16 f=(((x*x)*(x*x))-((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))
+  top-dens(nonconst): r=6 Z=2 dens=0.0061 avgn=6.50 deg=12 f=(1-(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))
+  top-dens(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=((1-((x*x)*(x*x)))*(x+((x*x)*(x*x))))
+  top-dens(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=((1-((x*x)*(x*x)))*(x-((x*x)*(x*x))))
+  top-dens(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=7 f=(x-((x*(x*x))*(x*(x*(x*x)))))
+  top-avgroots(nonconst): r=7 Z=3 dens=0.0071 avgn=7.50 deg=16 f=(((x*x)*(x*x))-((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))
+  top-avgroots(nonconst): r=6 Z=2 dens=0.0061 avgn=6.50 deg=12 f=(1-(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))
+  top-avgroots(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=7 f=(x-((x*(x*x))*(x*(x*(x*x)))))
+  top-avgroots(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=(((1+x)*(1+x))-((((1+x)*(1+x))*((1+x)*(1+x)))*(((1+x)*(1+x))*((1+x)*(1+x)))))
+  top-avgroots(nonconst): r=5 Z=3 dens=0.0049 avgn=5.20 deg=8 f=(((1-x)*(1-x))-((((1-x)*(1-x))*((1-x)*(1-x)))*(((1-x)*(1-x))*((1-x)*(1-x)))))
+  best constant: dens=0.0000 f=((1+(1+(1+1)))+((1+(1+1))*(1+(1+1))))
+
+## exact length 6: 74275 polys; max r=9, max Z=5, max nonconst dens=0.0086, max nonconst avg#roots=9.10
+  top-r: r=9 Z=3 dens=0.0083 avgn=8.80 deg=32 f=((x*x)-(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))))
+  top-r: r=9 Z=3 dens=0.0086 avgn=9.10 deg=32 f=((((x*x)*(x*x))*((x*x)*(x*x)))-(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))))
+  top-r: r=8 Z=2 dens=0.0077 avgn=8.10 deg=24 f=(1-((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))))
+  top-r: r=7 Z=3 dens=0.0071 avgn=7.50 deg=13 f=(x-(((x*x)*(x*(x*x)))*((x*(x*x))*((x*x)*(x*(x*x))))))
+  top-r: r=7 Z=3 dens=0.0071 avgn=7.50 deg=14 f=((x*x)-(((x*(x*x))*(x*(x*(x*x))))*((x*(x*x))*(x*(x*(x*x))))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=5 f=(x*((x*x)-(((1+1)-(x*x))*((1+1)-(x*x)))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=6 f=((x*x)*((x*x)-(((1+1)-(x*x))*((1+1)-(x*x)))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=(((1+1)-(x*(1+x)))*((1+1)*(x*(1+x))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=(((1+x)*(1+x))-(((1+1)-((1+x)*(1+x)))*((1+1)-((1+x)*(1+x)))))
+  top-Z: r=4 Z=4 dens=0.0038 avgn=4.00 deg=4 f=(((1+1)+(x*(1-x)))*((1+1)*(x*(1-x))))
+  top-dens(nonconst): r=9 Z=3 dens=0.0086 avgn=9.10 deg=32 f=((((x*x)*(x*x))*((x*x)*(x*x)))-(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))))
+  top-dens(nonconst): r=9 Z=3 dens=0.0083 avgn=8.80 deg=32 f=((x*x)-(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))))
+  top-dens(nonconst): r=8 Z=2 dens=0.0077 avgn=8.10 deg=24 f=(1-((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))))
+  top-dens(nonconst): r=7 Z=3 dens=0.0071 avgn=7.50 deg=13 f=(x-(((x*x)*(x*(x*x)))*((x*(x*x))*((x*x)*(x*(x*x))))))
+  top-dens(nonconst): r=7 Z=3 dens=0.0071 avgn=7.50 deg=14 f=((x*x)-(((x*(x*x))*(x*(x*(x*x))))*((x*(x*x))*(x*(x*(x*x))))))
+  top-avgroots(nonconst): r=9 Z=3 dens=0.0086 avgn=9.10 deg=32 f=((((x*x)*(x*x))*((x*x)*(x*x)))-(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))))
+  top-avgroots(nonconst): r=9 Z=3 dens=0.0083 avgn=8.80 deg=32 f=((x*x)-(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))))
+  top-avgroots(nonconst): r=8 Z=2 dens=0.0077 avgn=8.10 deg=24 f=(1-((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))))
+  top-avgroots(nonconst): r=7 Z=3 dens=0.0071 avgn=7.50 deg=13 f=(x-(((x*x)*(x*(x*x)))*((x*(x*x))*((x*x)*(x*(x*x))))))
+  top-avgroots(nonconst): r=7 Z=3 dens=0.0071 avgn=7.50 deg=14 f=((x*x)-(((x*(x*x))*(x*(x*(x*x))))*((x*(x*x))*(x*(x*(x*x))))))
+  best constant: dens=0.0500 f=((1+(1+1))-((((1+(1+1))*(1+(1+1)))*((1+(1+1))*(1+(1+1))))*(((1+(1+1))*(1+(1+1)))*((1+(1+1))*(1+(1+1))))))
+
+## exact length 7: 1092330 polys; max r=13, max Z=5, max nonconst dens=0.0509, max nonconst avg#roots=55.60
+  top-r: r=13 Z=3 dens=0.0121 avgn=12.70 deg=64 f=(((x*x)*(x*x))-((((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))*(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))))
+  top-r: r=11 Z=3 dens=0.0098 avgn=10.30 deg=64 f=(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))-((((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))*(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))))
+  top-r: r=10 Z=3 dens=0.0099 avgn=10.50 deg=40 f=(((x*x)*(x*x))-((((x*((x*x)*(x*x)))*(x*((x*x)*(x*x))))*((x*((x*x)*(x*x)))*(x*((x*x)*(x*x)))))*(((x*((x*x)*(x*x)))*(x*((x*x)*(x*x))))*((x*((x*x)*(x*x)))*(x*((x*x)*(x*x)))))))
+  top-r: r=10 Z=2 dens=0.0089 avgn=9.30 deg=48 f=(1-(((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))*((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))))
+  top-r: r=10 Z=3 dens=0.0099 avgn=10.50 deg=48 f=((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))-(((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))*((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=5 f=(((1+1)-(x*(1+x)))*((x*(1+x))*((1+1)+(1+x))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=5 f=(((1+1)+(x*(1-x)))*((x*(1-x))*((1+1)+(1-x))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=5 f=((x+x)*((x*x)-(((1+1)-(x*x))*((1+1)-(x*x)))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=5 f=((x*((x+(1+1))*(1+(x+(1+1)))))*((1+1)-((x+(1+1))*(1+(x+(1+1))))))
+  top-Z: r=5 Z=5 dens=0.0047 avgn=5.00 deg=5 f=((x*((x-(1+1))*(1-(x-(1+1)))))*((1+1)+((x-(1+1))*(1-(x-(1+1))))))
+  top-dens(nonconst): r=1 Z=1 dens=0.0509 avgn=55.60 deg=1 f=(x*((1+(1+1))-((((1+(1+1))*(1+(1+1)))*((1+(1+1))*(1+(1+1))))*(((1+(1+1))*(1+(1+1)))*((1+(1+1))*(1+(1+1)))))))
+  top-dens(nonconst): r=13 Z=3 dens=0.0121 avgn=12.70 deg=64 f=(((x*x)*(x*x))-((((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))*(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))))
+  top-dens(nonconst): r=9 Z=3 dens=0.0100 avgn=10.60 deg=48 f=(((x*(x*x))*(x*(x*x)))-(((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))*((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))))
+  top-dens(nonconst): r=10 Z=3 dens=0.0099 avgn=10.50 deg=40 f=(((x*x)*(x*x))-((((x*((x*x)*(x*x)))*(x*((x*x)*(x*x))))*((x*((x*x)*(x*x)))*(x*((x*x)*(x*x)))))*(((x*((x*x)*(x*x)))*(x*((x*x)*(x*x))))*((x*((x*x)*(x*x)))*(x*((x*x)*(x*x)))))))
+  top-dens(nonconst): r=10 Z=3 dens=0.0099 avgn=10.50 deg=48 f=((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))-(((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))*((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))))
+  top-avgroots(nonconst): r=1 Z=1 dens=0.0509 avgn=55.60 deg=1 f=(x*((1+(1+1))-((((1+(1+1))*(1+(1+1)))*((1+(1+1))*(1+(1+1))))*(((1+(1+1))*(1+(1+1)))*((1+(1+1))*(1+(1+1)))))))
+  top-avgroots(nonconst): r=13 Z=3 dens=0.0121 avgn=12.70 deg=64 f=(((x*x)*(x*x))-((((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))*(((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x))))*((((x*x)*(x*x))*((x*x)*(x*x)))*(((x*x)*(x*x))*((x*x)*(x*x)))))))
+  top-avgroots(nonconst): r=9 Z=3 dens=0.0100 avgn=10.60 deg=48 f=(((x*(x*x))*(x*(x*x)))-(((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))*((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))))
+  top-avgroots(nonconst): r=10 Z=3 dens=0.0099 avgn=10.50 deg=40 f=(((x*x)*(x*x))-((((x*((x*x)*(x*x)))*(x*((x*x)*(x*x))))*((x*((x*x)*(x*x)))*(x*((x*x)*(x*x)))))*(((x*((x*x)*(x*x)))*(x*((x*x)*(x*x))))*((x*((x*x)*(x*x)))*(x*((x*x)*(x*x)))))))
+  top-avgroots(nonconst): r=10 Z=3 dens=0.0099 avgn=10.50 deg=48 f=((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))-(((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))*((((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x))))*(((x*(x*x))*(x*(x*x)))*((x*(x*x))*(x*(x*x)))))))
+  best constant: dens=0.0500 f=((1+(1+1))-(((1+(1+(1+1)))*((1+1)*(1+(1+(1+1)))))*((1+(1+(1+1)))*((1+1)*(1+(1+(1+1)))))))
+
+# mean avg#roots by r (nonconstant, all lengths); Burnside limit predicts avg#roots -> r
+  r=1: n=290661 mean avgn=0.984
+  r=2: n=488643 mean avgn=1.988
+  r=3: n=286714 mean avgn=3.000
+  r=4: n=86717 mean avgn=4.025
+  r=5: n=14445 mean avgn=5.062
+  r=6: n=1888 mean avgn=6.054
+  r=7: n=331 mean avgn=7.194
+  r=8: n=52 mean avgn=8.187
+  r=9: n=41 mean avgn=8.995
+  r=10: n=3 mean avgn=10.100
+  r=11: n=1 mean avgn=10.300
+  r=13: n=1 mean avgn=12.700
