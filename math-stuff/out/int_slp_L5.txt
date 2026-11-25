@@ -1,0 +1,10 @@
+# L=1: states=1 distinct values so far=2
+# L=2: states=2 distinct values so far=4
+# L=3: states=8 distinct values so far=9
+# L=4: states=59 distinct values so far=26
+# L=5: states=663 distinct values so far=102
+B  any  clean  exact(tau(B#))  fact(mult of B!)
+2 1 1 1 1
+3 3 3 3 3
+5 5 5 5 5
+witnesses for B=6 (step, value): [(5, 30), (5, 60), (5, 90), (5, 240)]
