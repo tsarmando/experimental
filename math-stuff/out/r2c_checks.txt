@@ -1,0 +1,43 @@
+== A. Lemma 6.3 exponent bookkeeping
+paper's sum = -1/640 (paper: -1/640) True
+r= 2: nontrivial iff W > q^0.3750;  saving at W=q^0.3: q^+0.03750; at W=q^{91/300}: q^+0.03583
+r= 3: nontrivial iff W > q^0.3333;  saving at W=q^0.3: q^+0.01111; at W=q^{91/300}: q^+0.01000
+r= 4: nontrivial iff W > q^0.3125;  saving at W=q^0.3: q^+0.00313; at W=q^{91/300}: q^+0.00229
+r= 8: nontrivial iff W > q^0.2812;  saving at W=q^0.3: q^-0.00234; at W=q^{91/300}: q^-0.00276
+r=16: nontrivial iff W > q^0.2656;  saving at W=q^0.3: q^-0.00215; at W=q^{91/300}: q^-0.00236
+paper uses r=8 (16th moment), W in [q^0.3, q^0.4]; claims saving q^{-1/4000}=q^-0.00025 (conservative).
+=> Lemma 6.3 lies INSIDE the classical Burgess range (count-threshold 1/4); it is not the barrier-breaking step.
+
+== B. Lemma 5.1(2) Walsh-Hadamard positivity, brute force
+K=3 linear signs (as forced by compositum identity): min sum_l b_l(n) = 0, negatives = 0/4000
+K=3 arbitrary signs (no compositum identity):       min sum_l b_l(n) = -160, negatives = 116/4000
+K=4 linear signs (as forced by compositum identity): min sum_l b_l(n) = 0, negatives = 0/4000
+K=4 arbitrary signs (no compositum identity):       min sum_l b_l(n) = -224, negatives = 212/4000
+(chi(r)=+1 cases only matter for linearity; chi(r)=-1 cases are sign-independent.)
+
+== C. Effective thresholds
+Lemma 6.3: ln C_* ~ 10^235.2; C_B' ~ C_*^(1/8) so ln(2C_B'+2) ~ 10^234.3
+Lemma 6.4: m_thr ~ 792, so the contradiction needs ln q >= 0.99*2^m_thr ~ 10^238
+  (effective but astronomically large; Theorem 1.2 is an O()-statement so this is not a gap)
+L[3/4] Lemma 9.2(1)/Prop 9.3: e^(-0.17 L^0.005) beats L^5.4 only for ln N >~ 10^970
+L[3/4] Sec 10 arch diagonal dominance kappa L^0.31 vs L^0.30 ln L (const~10): ln N >~ 10^396
+L[3/4] Sec 10(d) E_hi pair bound B^-2 e^(30L^0.35): ln N >~ 10^134
+L[1/3] Lemma 3.6(4): lnlnN=  17.4: V^omega exponent c = 3.505 (needs << 2.49)
+L[1/3] Lemma 3.6(4): lnlnN=    50: V^omega exponent c = 1.769 (needs << 2.49)
+L[1/3] Lemma 3.6(4): lnlnN=   200: V^omega exponent c = 0.622 (needs << 2.49)
+L[1/3] Lemma 3.6(4): lnlnN=  1000: V^omega exponent c = 0.166 (needs << 2.49)
+L[1/3] Lemma 3.6(4): lnlnN=  5000: V^omega exponent c = 0.042 (needs << 2.49)
+  At the ParamsValid threshold (lnN~3.7e7, lnlnN~17.4) the L(1/3,o(1)) is L(1/3,~4.3): Lemma 3.6(4)(a)'s
+  'L(1/3,1.50)' only holds for lnlnN >~ 100; harmless asymptotically (N0 is 'enlarged' in Thm 1.1 proof).
+
+== D. Empirical 2-D sums  S = sum_{0<a^2+b^2<=W} chi(a+b s mod p), s^2=-1
+p=1000033 W=p^0.250=     31: points=    96 |S|/points=0.2500  1/sqrt(points)=0.1021
+p=1000033 W=p^0.300=     63: points=   192 |S|/points=0.0417  1/sqrt(points)=0.0722
+p=1000033 W=p^0.333=    100: points=   316 |S|/points=0.0380  1/sqrt(points)=0.0563
+p=10000141 W=p^0.250=     56: points=   176 |S|/points=0.0000  1/sqrt(points)=0.0754
+p=10000141 W=p^0.300=    125: points=   400 |S|/points=0.0000  1/sqrt(points)=0.0500
+p=10000141 W=p^0.333=    215: points=   672 |S|/points=0.0000  1/sqrt(points)=0.0386
+p=100000037 W=p^0.250=    100: points=   316 |S|/points=0.0000  1/sqrt(points)=0.0563
+p=100000037 W=p^0.300=    251: points=   792 |S|/points=0.0000  1/sqrt(points)=0.0355
+p=100000037 W=p^0.333=    464: points=  1464 |S|/points=0.0000  1/sqrt(points)=0.0261
+(square-root cancellation at these toy sizes; consistent with, not evidence for, the asymptotic bound)
