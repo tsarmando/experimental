@@ -1,0 +1,56 @@
+=== L[1/3] paper ===
+recursion fixed point c* = 21.15/(1-2^-1/3) = 102.521  (claimed 104 used, 105 stated)
+21.15 + 104*2^(-1/3) = 103.695 < 104 ? True
+  lnN=1e+03: Lambda(sqrt(N)/2)/Lambda(N) = 0.73922 (< 0.7938? True)
+  lnN=1e+05: Lambda(sqrt(N)/2)/Lambda(N) = 0.76151 (< 0.7938? True)
+  lnN=1e+08: Lambda(sqrt(N)/2)/Lambda(N) = 0.77366 (< 0.7938? True)
+  lnN=1e+12: Lambda(sqrt(N)/2)/Lambda(N) = 0.78037 (< 0.7938? True)
+  lnN=1e+20: Lambda(sqrt(N)/2)/Lambda(N) = 0.78572 (< 0.7938? True)
+acceptance exponent (both cofactors), units of Lambda_{1/3}; Mcap budget allows 3.1:
+  lnN=1e+04: -2 ln(nu)/Lambda = 2.585
+  lnN=1e+06: -2 ln(nu)/Lambda = 2.711
+  lnN=1e+09: -2 ln(nu)/Lambda = 2.810
+  lnN=1e+15: -2 ln(nu)/Lambda = 2.885
+  lnN=1e+30: -2 ln(nu)/Lambda = 2.942
+  lnN=1e+60: -2 ln(nu)/Lambda = 2.971
+ParamsValid first holds near ln N ~ 3.682e+07 (d=65, J=4); i.e. N has ~1.60e+07 digits
+Lemma 5.1 ranges (log of ln x_ch vs required lower bounds):
+  lnN=1e+04: ln(ln x)=     50.1  need LO>   41.4 [True]  Stark>     37.9 [True]  LP>  23.7 [True]
+  lnN=1e+06: ln(ln x)=    306.7  need LO>   61.3 [True]  Stark>    149.8 [True]  LP>  32.9 [True]
+  lnN=1e+08: ln(ln x)=   1726.3  need LO>   81.1 [True]  Stark>    768.4 [True]  LP>  42.1 [True]
+  lnN=1e+10: ln(ln x)=   9299.5  need LO>  101.0 [True]  Stark>   4322.7 [True]  LP>  51.4 [True]
+  lnN=1e+15: ln(ln x)= 565635.2  need LO>  150.8 [True]  Stark> 286634.5 [True]  LP>  74.4 [True]
+  lnN=1e+20: ln(ln x)=31805032.7  need LO>  200.6 [True]  Stark>16930202.0 [True]  LP>  97.4 [True]
+  lnN=1e+06: ln((2d)!)/Lambda = 0.205 (must stay < 8/15=0.533)
+  lnN=1e+12: ln((2d)!)/Lambda = 0.257 (must stay < 8/15=0.533)
+  lnN=1e+30: ln((2d)!)/Lambda = 0.298 (must stay < 8/15=0.533)
+  lnN=1e+100: ln((2d)!)/Lambda = 0.321 (must stay < 8/15=0.533)
+Lemma 3.5: admissible u0 window [Ups/30, u_max] where (8 u0 ln y1)^u0 <= L(1/3,0.25):
+  lnN=1e+06 ln y1=1.025e+04: Ups/30=1.4  u_max=10.5 (= 0.253 Ups)  (window nonempty: True)
+  lnN=1e+06 ln y1=7.998e+03: Ups/30=1.4  u_max=10.7 (= 0.257 Ups)  (window nonempty: True)
+  lnN=1e+12 ln y1=1.627e+06: Ups/30=110.3  u_max=981.9 (= 0.297 Ups)  (window nonempty: True)
+  lnN=1e+12 ln y1=1.008e+08: Ups/30=110.3  u_max=838.8 (= 0.254 Ups)  (window nonempty: True)
+  lnN=1e+30 ln y1=2.997e+12: Ups/30=81239348.3  u_max=819918321.2 (= 0.336 Ups)  (window nonempty: True)
+  lnN=1e+30 ln y1=1.368e+20: Ups/30=81239348.3  u_max=612840830.7 (= 0.251 Ups)  (window nonempty: True)
+X2 relative-error exponent: -3/5 + 1/5 + 0.25 + 0.01 = -0.14 (claimed -0.14)
+F_bad exponent: theta^-2 * (adm) = 1.20 + 0.25 = 1.45 (+o(1)) vs claimed 1.46
+theta^(-1/u0) at u0 = Ups/30: exp(0.6*30 lnlnN) = (ln N)^18 (claimed <= (ln N)^18): tight equality
+descent-node density nu1*nu2 exponent (heuristic leading order, claimed nu >= L(1/3,-0.97) each):
+  ln q = 18*Lambda: -ln nu/Lambda ~ 0.500
+  ln q = 24*Lambda: -ln nu/Lambda ~ 0.556
+  ln q = 32*Lambda: -ln nu/Lambda ~ 0.630
+  ln q = 64*Lambda: -ln nu/Lambda ~ 0.463
+  ln q = 256*Lambda: -ln nu/Lambda ~ 0.338
+  ln q = 1000.0*Lambda: -ln nu/Lambda ~ 0.307
+
+=== L[3/4] paper ===
+4 ln 2 = 2.7726 < 3 : enumeration of U^4 perturbations dominates
+  lnN=1e+10: ln(A*rho^2)=-1.253e+05  ln(#ideals)=2.754e+03  enough=False
+  lnN=1e+20: ln(A*rho^2)=-1.831e+09  ln(#ideals)=1.094e+07  enough=False
+  lnN=1e+30: ln(A*rho^2)=-1.607e+13  ln(#ideals)=4.354e+10  enough=False
+  lnN=1e+40: ln(A*rho^2)=-1.131e+16  ln(#ideals)=1.733e+14  enough=False
+  lnN=1e+50: ln(A*rho^2)=4.060e+21  ln(#ideals)=6.900e+17  enough=True
+  lnN=1e+80: ln(A*rho^2)=1.071e+35  ln(#ideals)=4.354e+28  enough=True
+  lnN=1e+10: ln(Qmax)/ln(B) = 1.092e+04;  log_{lnB}(lnQmax) = 2.174
+  lnN=1e+30: ln(Qmax)/ln(B) = 6.891e+10;  log_{lnB}(lnQmax) = 2.019
+  lnN=1e+80: ln(Qmax)/ln(B) = 6.891e+27;  log_{lnB}(lnQmax) = 1.972
