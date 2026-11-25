@@ -1,0 +1,8 @@
+nb=256  theoretical limit k < nb/4 = 64 unknown bits (= half of p's 128 bits)
+m=1 t=1 dim=2: max unknown bits recovered k=None  (det-bound predicts ~0.0); fraction of p's bits needed known = 1.000
+m=2 t=2 dim=4: max unknown bits recovered k=42  (det-bound predicts ~42.7); fraction of p's bits needed known = 0.672
+m=3 t=3 dim=6: max unknown bits recovered k=50  (det-bound predicts ~51.2); fraction of p's bits needed known = 0.609
+m=4 t=4 dim=8: max unknown bits recovered k=54  (det-bound predicts ~54.9); fraction of p's bits needed known = 0.578
+m=6 t=6 dim=12: max unknown bits recovered k=58  (det-bound predicts ~58.2); fraction of p's bits needed known = 0.547
+m=8 t=8 dim=16: max unknown bits recovered k=58  (det-bound predicts ~59.7); fraction of p's bits needed known = 0.547
+m=10 t=10 dim=20: max unknown bits recovered k=60  (det-bound predicts ~60.6); fraction of p's bits needed known = 0.531

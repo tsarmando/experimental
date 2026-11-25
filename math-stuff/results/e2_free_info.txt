@@ -1,0 +1,6 @@
+nb=64: need 16 bits of p mod s; s=primorial-ish of 6 primes; free info = 6.6 bits => residual enumeration 2^11.3 (vs N^(1/4)=2^16); saving factor 2^6.6
+nb=128: need 32 bits of p mod s; s=primorial-ish of 10 primes; free info = 9.9 bits => residual enumeration 2^26.7 (vs N^(1/4)=2^32); saving factor 2^9.9
+nb=256: need 64 bits of p mod s; s=primorial-ish of 16 primes; free info = 15.8 bits => residual enumeration 2^53.9 (vs N^(1/4)=2^64); saving factor 2^15.8
+nb=512: need 128 bits of p mod s; s=primorial-ish of 26 primes; free info = 25.8 bits => residual enumeration 2^107.4 (vs N^(1/4)=2^128); saving factor 2^25.8
+nb=1024: need 256 bits of p mod s; s=primorial-ish of 44 primes; free info = 45.2 bits => residual enumeration 2^218.2 (vs N^(1/4)=2^256); saving factor 2^45.2
+nb=2048: need 512 bits of p mod s; s=primorial-ish of 75 primes; free info = 74.6 bits => residual enumeration 2^442.0 (vs N^(1/4)=2^512); saving factor 2^74.6

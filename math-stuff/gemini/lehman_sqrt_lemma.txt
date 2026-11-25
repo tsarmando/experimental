@@ -1,0 +1,123 @@
+Here is an adversarial, point-by-point audit of your setup and observations, followed by answers to **(A)–(D)**.
+
+---
+
+### (A) Technical Errors, Subtle Bugs, and Missing Pieces
+
+#### 1. Harvey (2021) summary: trivial-gcd failure mode, missing $\log r$, and semiprime reduction
+Your summary of Harvey's algorithm has one genuine algorithmic bug and two minor omissions:
+
+* **Bug in step (4) — $\gcd(f(\alpha^i), N)$ fails (returns $N$) on an infinite family of semiprimes if handled naively:**
+  For $N = pq$ ($p, q$ prime) and $d = aN + b - (aq + bp)$,
+  $$d = (p-1)(aq - b) \equiv 0 \pmod{p-1}, \qquad d \equiv (a-b)(p-1) \pmod{q-1}.$$
+  So for $a \neq b$, the collision holds modulo $p$ and *generically* not modulo $q$ (which is why Harvey needs multipoint evaluation rather than sorting mod $N$). **However**, $\alpha^d \equiv 1 \pmod N$ holds—making $f(\alpha^i) \equiv 0 \pmod N$ and $\gcd(f(\alpha^i), N) = N$ (trivial!)—whenever:
+  1. $a = b = 1$ (always), OR
+  2. $\operatorname{ord}_q(\alpha) \mid (a-b)(p-1)$. In particular, if $\operatorname{ord}_q(\alpha) \mid (p-1)$ (e.g., $q = 2p-1$ and $\left(\frac{\alpha}{q}\right)=1$), then **every** pair $(a,b)$ gives $\gcd(f(\alpha^i), N) = N$.
+  3. Accidentally, $p \mid (\alpha^i - v_{h_1})$ and $q \mid (\alpha^i - v_{h_2})$ for two different giant steps $h_1 \neq h_2$.
+
+  Therefore, a rigorous algorithm cannot discard $\gcd = N$: when $f(\alpha^i) \equiv 0 \pmod N$, it must descend the product tree to isolate the matching $v_h$ (separating case 3, and in cases 1–2 recovering the exact candidate $k = aq+bp$ and solving $k^2 - 4abN = \square$). This is also the exact reason $\operatorname{ord}_N(\alpha) > D$ is needed: to bound false exact collisions mod $N$ (whereas checking $\gcd(\alpha^i - 1, N)$ for $1 \le i < m$ already handles $\operatorname{ord}_p(\alpha) < m$).
+* **Omitted preprocessing:** Lehman's bound $(N/r)^{1/2} \le p < N^{1/2}$ at $r = N^{1/5}$ only covers $p \ge N^{2/5}$. Harvey first runs Pollard–Strassen (Bostan–Gaudry–Schost) up to $N^{2/5}$ in $\tilde{O}(N^{1/5})$ time; once prime factors $< N^{2/5}$ and squares are eliminated, $N$ is *guaranteed* to be a semiprime $N = pq$.
+* **Missing $\log r$ in the third cost term:**
+  $$\sum_{ab \le r} \frac{1}{\sqrt{ab}} = \sum_{a=1}^r \frac{1}{\sqrt{a}} \sum_{b=1}^{\lfloor r/a \rfloor} \frac{1}{\sqrt{b}} \sim 2 r^{1/2} \ln r,$$
+  so the giant-step count is $\Theta\!\left(r \log r + \frac{N^{1/2} \log r}{r^{1/2} m}\right)$, not $r \log r + \frac{N^{1/2}}{r^{1/2} m}$ (which shifts the optimal $\log N$ powers in $r$ and $m$, though not the exponent $1/5$).
+
+#### 2. Observation (i): the minimum gap of $c_{a,b}$ is $\Theta(\sqrt{N/r})$, NOT $\Theta(r)$
+Your identity $c_{a,b} = \lfloor (\sqrt{aN} - \sqrt{b})^2 \rfloor$ is exact (up to $\pm 1$). However, your claim that the minimum pairwise gap is $\sim r$ is **false except at the single crossover $r = N^{1/3}$**:
+* For $a_1 \neq a_2$: since $2\sqrt{abN} \le 2\sqrt{rN} \ll N$, $|c_{a_1, b_1} - c_{a_2, b_2}| = |a_1 - a_2|N - O(\sqrt{rN}) = \Theta(N)$.
+* For $a_1 = a_2 = a$ and $1 \le b_1 < b_2 \le r/a$:
+  $$|c_{a, b_1} - c_{a, b_2}| = 2\sqrt{aN}(\sqrt{b_2} - \sqrt{b_1}) - (b_2 - b_1) + O(1) \ge \sqrt{\frac{aN}{b_2}} - r + O(1).$$
+  This is minimized at $a = 1, b_1 = r-1, b_2 = r$, where the gap is **$\sqrt{N/r} - 1$**.
+* At $r = N^{1/3}$ this happens to equal $N^{1/3} = r$ (explaining your numerical check). At Harvey's $r = N^{1/5}$, the minimum gap is $\sim N^{2/5} = r^2 \gg r$; for $r > N^{1/3}$ it is smaller than $r$.
+
+Also note a secondary misconception about non-interval $B$: **multipoint evaluation is not what forces $B$ to be an interval**. Bluestein requires a geometric progression $\alpha^0, \dots, \alpha^{m-1}$, but standard remainder-tree multipoint evaluation evaluates $f(x) = \prod_{g \in G}(x - \alpha^g)$ at an *arbitrary* set $\{\alpha^b : b \in B\}$ in $\tilde{O}(|B| + |G|)$ time (costing only extra $\log$ factors). The real obstruction is purely additive-combinatorial (proved in **(B)** below).
+
+#### 3. Observation (ii): valid identity, two caveats
+* $P(p,q) \equiv P(1,N) \pmod{p-1}$ is correct for any $P \in \mathbb{Z}[x,y]$ (assuming $\gcd(\alpha, N)=1$ if $P$ takes negative values, and $\deg_y(P)$ bounded so $\alpha^{P(1,N)} \bmod N$ is computable in polynomial time).
+* **Caveat 1:** If $P$ is symmetric ($P(p,q) = P(q,p)$), the congruence holds mod $N$ (so you use sorting mod $N$, not gcd, and need $P(p,q) = k$ plus $pq=N$ to determine $p$).
+* **Caveat 2:** *"with BSGS-compatible structure"* does all the work and is essentially tautological. Lehman already gives a Fermat-testable candidate space of size $N^{1/3 + o(1)}$, yet fails to yield $N^{1/6}$.
+
+#### 4. Observation (iii): the 1-bit-per-prime saving gives **0 bits** for Coppersmith's hint $p \bmod s$
+This is a genuine conceptual error in how you connected the two halves of (iii):
+* For any odd prime $\ell \nmid N$, the map $p \mapsto p + N p^{-1} \pmod \ell$ on $\mathbb{F}_\ell^\times$ is $2$-to-$1$ (pairing $p$ with $q = N/p$), with image size $\frac{\ell + \left(\frac{N}{\ell}\right)}{2} \approx \ell/2$.
+* Thus the quadratic constraint $(p+q)^2 - 4N = \square \pmod \ell$ saves $\sim 1$ bit per prime **only when searching over the symmetric sum $p + q$** (or $aq + bp$ in Fermat/Lehman/Harvey-type searches), giving at most $\exp(-\Theta(\log N / \log\log N)) = N^{o(1)}$ over primes $\ell \le O(\log N)$.
+* **For Coppersmith's hint $p \bmod s$, it gives ZERO bits:** every $p \in \mathbb{F}_\ell^\times$ is equally valid (uniquely determining $q \equiv N p^{-1} \pmod \ell$). You cannot feed a $p+q \bmod \ell$ restriction into univariate Coppersmith without branching by a factor of $2$ per prime $\ell$ to recover $p \bmod \ell$, which cancels the $1$ bit/prime saving completely.
+* Also, Coppersmith's $\frac{1}{4}\log_2 N$ bound (for $\beta = 1/2$) applies specifically to a *single* contiguous block (MSBs, or LSBs / $p \bmod s$); a middle block leaves 2 unknown chunks and falls under Herrmann–May, requiring $\approx (0.5 - 0.207)\log_2 N \approx 0.293\log_2 N$ known bits.
+
+#### 5. Observation (iv): Herrmann–May bound is right, but your reason why Coppersmith+Fermat fails is slightly off
+* **Exact check:** Herrmann–May (ASIACRYPT 2008) for $k$ unknown linear blocks modulo $p \ge N^\beta$ has product bound
+  $$\sum_{i=1}^k \gamma_i < 1 - (k+1)(1-\beta) + k(1-\beta)^{1+1/k}.$$
+  For $k = 2, \beta = 1/2$, this is $3\beta - 2 + 2(1-\beta)^{3/2} = \frac{\sqrt{2}-1}{2} \approx 0.207107$. Your `~0.207` is exact. (Worth adding: for $k \ge 2$, Herrmann–May is also **heuristic**, relying on algebraic independence of LLL's short polynomials, so it isn't even a rigorous deterministic primitive; and as $k \to \infty$ it degrades further to $\frac{1-\ln 2}{2} \approx 0.1534$.)
+* **Refinement of your obstruction:** Saying Coppersmith and Fermat cannot be combined because $\alpha^x$ is not polynomial in $x$ is **too strong**—you *can* combine Coppersmith's lattice with Fermat/BSGS when $X > N^{1/4}$, and doing so **provably hits a hard wall at $N^{1/5}$** (details below).
+
+---
+
+### (B) Known Obstructions & Post-2021/2022 Deterministic Results
+
+#### 1. Rigorous obstruction to Harvey's $N^{1/6}$ question (and any integer difference-set covering $D \subset G - B$)
+Even without invoking any heuristics, there is an **unconditional combinatorial obstruction** showing that no non-interval sets $B, G \subset \mathbb{Z}$ with $D \subset G - B$ can achieve $N^{1/6}$—in fact, they cannot even beat **$N^{2/9}$** at $r = N^{1/3}$:
+
+> **Proposition.** Let $r = \lfloor N^{1/3} \rfloor$ and let $T \subset D$ be the $b = 1$ slice $T = \{c_{a,1} : r/2 \le a \le r, \; \{\sqrt{4aN}\} > 1 - \frac{\sqrt{2}}{4}\}$ (so $|T| = \Theta(r)$, and each window width satisfies $W_{a,1} = \frac{N^{1/2}}{4r\sqrt{a}} \le \frac{\sqrt{2}}{4} < 1$, forcing $c_{a,1} \in D$). Then **any** $G, B \subset \mathbb{Z}$ (or union $\bigcup_j (G_j - B_j)$) covering $T$ must satisfy
+> $$\max(|G|, |B|) = \Omega(r^{2/3}) = \Omega(N^{2/9}).$$
+
+**Proof sketch:**
+1. *Near-minimal additive energy of $T$:* Consider any non-trivial additive quadruple $c_{a_1,1} + c_{a_4,1} = c_{a_2,1} + c_{a_3,1}$ with $\{a_1, a_4\} \neq \{a_2, a_3\}$. Since $c_{a,1} = aN + 1 - 2\sqrt{aN} + O(1)$ and $2\sqrt{rN} = o(N)$, this forces exact equality $a_1 + a_4 = a_2 + a_3 = 2\mu$. Writing $a_{1,4} = \mu \mp u$ and $a_{2,3} = \mu \mp v$ with $0 \le u < v$, the function $h(t) = \sqrt{\mu - t} + \sqrt{\mu + t}$ satisfies $-h'(t) \ge \frac{t}{2\mu^{3/2}}$, so
+   $$h(u) - h(v) \ge \frac{v^2 - u^2}{4\mu^{3/2}} \ge \frac{v^2 - u^2}{4r^{3/2}}.$$
+   Because $2\sqrt{N}(h(u) - h(v)) = O(1)$, we get $v^2 - u^2 = O(r^{3/2}/N^{1/2}) = O(1)$. There are $O(1)$ pairs $(u,v)$ per $\mu$, so $T$ has only $Q(T) = O(r)$ non-trivial additive quadruples. (For $r \le c N^{1/3}$ with small constant $c$, $v^2 - u^2 < 1$ is impossible, so $T$ is literally a **Sidon set** with $Q(T) = 0$.)
+2. *Kővári–Sós–Turán lower bound:* Pick one representation $(g, b) \in G \times B$ with $g - b = x$ for each $x \in T$, forming a bipartite graph $H \subset G \times B$ with $|E(H)| = |T| = t = \Theta(r)$ edges. Distinct $4$-cycles in $H$ produce **distinct** non-trivial additive quadruples in $T$ (since each $x \in T$ uniquely determines its edge). Letting $M = \max(|G|, |B|)$, if $M = o(t^{2/3})$ then double Cauchy–Schwarz yields
+   $$C_4(H) \ge \Omega\!\left(\frac{t^4}{M^4}\right) \gg t,$$
+   contradicting $C_4(H) \le Q(T) = O(t)$. Hence $M = \Omega(r^{2/3}) = \Omega(N^{2/9})$. $\blacksquare$
+
+* **What about covering $D \subset G - B \pmod{\operatorname{ord}_p(\alpha)}$?** Because $B, G$ must be constructed deterministically from $N$ alone *without knowing $p$ or any large divisor of $p-1$*, any $x \in T \setminus (G - B)$ only hits $G - B \pmod{\operatorname{ord}_p(\alpha)}$ if $\operatorname{ord}_p(\alpha)$ divides one of the $|G||B|$ nonzero integers $x - (g-b)$, which has at most $O(\log N)$ large prime divisors. You cannot enforce this deterministically for an unknown prime $p \in [N^{1/3}, N^{1/2}]$.
+* **What if you optimize $r \le N^{1/3}$?** Balancing just the $b=1$ Sidon bound $M \ge \Omega(r^{2/3})$ against the volume bound $M \ge |D|^{1/2} = \Omega(N^{1/4} r^{-1/4})$ already gives a rigorous floor of $\Omega(N^{2/11})$—and that doesn't even use the fact that generic convex Sidon sets have covering number $\Theta(r)$ rather than the projective-plane extremal $r^{2/3}$, nor the interval-filling constraint across $W_{a,b}$.
+
+#### 2. Exact obstruction for the Coppersmith–Fermat hybrid (iv)
+Suppose we try to beat $N^{1/4}$ by taking Coppersmith windows of width $X = N^{1/4 + \delta}$ ($\delta > 0$, so $K = N^{1/2}/X = N^{1/4 - \delta}$ windows) and running Fermat/BSGS on the Coppersmith lattice $L_{m,t}$ at each center $p_0 \approx N^{1/2}$.
+* $L_{m,t}$ (spanned by $N^{t-j}(p_0+x)^j$ for $0 \le j < t$ and $x^i(p_0+x)^t$ for $0 \le i \le m-t$) has dimension $m+1$ and $\det(L_{m,t}) = N^{t(t+1)/2} X^{m(m+1)/2}$.
+* Crucially, whenever $X > N^{1/4}$, the **trivial** vector $(p_0 + x)^t$ (which gives $h(p-p_0)/p^t = 1$) has norm $\approx N^{t/2} < \det(L_{m,t})^{1/(m+1)}$. Quotienting it out leaves dimension $m$ and determinant $N^{t^2/2} X^{m(m+1)/2}$.
+* The shortest non-trivial vector $h_{p_0}(x)$ satisfies $h_{p_0}(p - p_0) = k \cdot p^t$ where **$k = P_{p_0}(p, q) \in \mathbb{Z}[p, q]$ IS Fermat-testable**, with bound:
+  $$|k| \approx \frac{N^{\frac{t^2}{2m}} X^{\frac{m+1}{2}}}{N^{t/2}} = X^{1/2} \left(N^{\frac{(\tau - 1/2)^2}{2}} \cdot \frac{X^{1/2}}{N^{1/8}}\right)^m \qquad (\tau = t/m).$$
+* **Here is the exact wall:**
+  * When $X < N^{1/4}$, $\frac{X^{1/2}}{N^{1/8}} < 1$, so sending $m \to \infty$ (with $\tau = 1/2$) drives $|k| \to 0$ (Coppersmith's $N^{1/4}$).
+  * When $X > N^{1/4}$, $\frac{X^{1/2}}{N^{1/8}} > 1$, so **increasing $m$ makes $|k|$ strictly worse**!
+* Balancing BSGS cost $K + \sqrt{K|k|}$ (note each window $p_0$ has a different polynomial $P_{p_0}$, so cost is $\ge K$) over all integers $m \ge 1, 1 \le t \le m$ yields optimal exponent:
+  $$E(m, t) = \frac{m^2 + m - 2mt + 2t^2}{2m(m+3)} \ge \frac{m+2}{4(m+3)}.$$
+  * $(m,t) = (1,1)$: $1/4$ (Pollard–Strassen).
+  * **$(m,t) = (2,1)$: $1/5$** (unique global minimum — literally collapses back to Lehman/Harvey!).
+  * $(m,t) = (3,1)$: $2/9$; $(4,2)$: $3/14$; as $m \to \infty$: $1/4$ (Coppersmith).
+
+Meanwhile, achieving a square-root speedup *across* the $N^{1/4}$ hints at fixed $X = N^{1/4}$ classically fails because LLL is a branching, non-homomorphic procedure on $p_0$ with no meet-in-the-middle decomposition $F(a) = G(b)$ (whereas quantum Grover over the $N^{1/4}$ hints trivially gives $\tilde{O}(N^{1/8})$).
+
+#### 3. Post-2021/2022 deterministic factoring literature (status as of late 2026)
+* **Within the Harvey–Hittmeir / Lehman / BSGS / Coppersmith paradigm: NO improvement below exponent $1/5$.**
+  * **Harvey & Hittmeir (2022, *Math. Comp.*):** *"A log-log speedup for exponent one-fifth deterministic integer factorisation"* — sharpened the rigorous deterministic complexity to $O\!\left(\frac{N^{1/5} \log^{16/5} N}{(\log\log N)^{3/5}}\right)$.
+  * **Harvey & Hittmeir (2026, arXiv:2601.11131):** *"Deterministic methods for finding elements of large multiplicative order"* — completely removed the lower-bound constraint on $D$ (previously $D \ge N^{2/5}$, later $D \ge N^{1/6}$) in the large-order subroutine. Useful if a future algorithm needs smaller $D$, but does not reduce the factoring exponent $1/5$.
+  * **Stănică (2026, arXiv):** *"Improved deterministic integer factorization by quadratic-image sieving"* — exploits quadratic-residue sieving (essentially the $\sim 1$-bit-per-prime effect on quadratic images from your Observation (iii)) to improve the secondary factor to $N^{1/5}\exp\!\left(-c \frac{\log N}{\log\log N}\right)$, beating every fixed power of $\log N$, while leaving the exponent $1/5$ untouched.
+* **Outside this paradigm — October–November 2026 complexity-theory developments (with strong caveats):**
+  * In late October 2026, AI-generated preprints accompanied by Lean 4 formalizations (from OpenAI and Anthropic) claimed a refutation of the Exponential Time Hypothesis via deterministic subexponential-time $k$-SAT / Boolean tensor-contraction algorithms running in $2^{O(n/\sqrt{\log n})}$, followed by a Lean-checked repository (`SubexponentialDeterministicFactoring`, Rudich & Rousseau) reducing deterministic factoring to prefix-divisor counting over multiplier networks in $N^{o(1)}$ time (with follow-up preprints sharpening the bound to $2^{O(n/\sqrt{\log n})}$).
+  * **Skeptical status check:** These methods are completely disjoint from Harvey–Hittmeir/Coppersmith (galactic constants; pure circuit/tensor contraction), and **have not yet achieved peer-reviewed human consensus**. The review group (Impagliazzo, Paturi, Ryan Williams) explicitly stated that organizing review does *not* certify the proofs, and community audits of LLM-generated Lean proofs are actively checking for specification loopholes (e.g., whether `Challenge.lean` matches standard TM complexity definitions) and subtle issues in modular zero-testing. In the **peer-reviewed, consensus-accepted** literature, Harvey–Hittmeir's $N^{1/5+o(1)}$ remains the standing record.
+
+---
+
+### (C) Plausible Structured $(B, G)$ or Smaller Fermat-Testable Candidate Space?
+
+1. **Structured $(B, G)$ exploiting $c_{a,b} \approx (\sqrt{aN} - \sqrt{b})^2$:** **No.**
+   * Structurally, $aN + b - 2\sqrt{abN}$ has $aN$ and $b$ additively separated, but the dominant cross-term $-2\sqrt{abN}$ is **multiplicatively** separable ($\sqrt{a}\cdot\sqrt{b}$), not additively separable.
+   * Rigorously, the Proposition in **(B)** already rules out any $(B, G)$ in $\mathbb{Z}$ of size $o(N^{2/9})$ at $r = N^{1/3}$ using only the 1D slice $b = 1$, completely independent of how $a$ and $b$ interact.
+
+2. **A different Diophantine lemma with a Fermat-testable candidate space $< N^{1/3}$:** **Not via higher-degree polynomials $P(p,q)$ over $pq = N$, for two quantitative reasons:**
+   * **Chebyshev/Pólya sublevel-set invariance:** Any degree-$m$ polynomial $P(p,q) = \sum_{j=1}^m (b_j p^j + a_j q^j)$ (modulo $pq = N$) satisfies $|P(p, N/p) - c| \le W \iff |g(p)| \le W p^m$ where $g(p) = b_m p^{2m} + \dots + a_m N^m$ has degree $2m$ and integer leading coefficient $|b_m| \ge 1$. By Pólya's inequality, for $p \in [P/2, P]$ ($P \approx N^{1/2}$), the measure of $\{p : |g(p)| \le W P^m\}$ is at most
+     $$\Delta p \le 4 \left(\frac{W P^m}{|b_m|}\right)^{1/(2m)} = 4 \left(\frac{W}{|b_m|}\right)^{1/(2m)} P^{1/2}.$$
+     Notice that the $P^{1/2} = N^{1/4}$ scale is **completely invariant of the degree $m$**, while the $W$-leverage worsens from $W^{1/2}$ to $W^{1/(2m)}$ and approximating multiple coefficients ($a_m N^m, \dots, a_1 N$) simultaneously creates a higher-dimensional Diophantine approximation problem.
+   * **Exact Coppersmith–Fermat optimality:** As proved in **(B.2)**, optimizing the Coppersmith lattice $L_{m,t}$ over all degrees $m$ and multiplicities $t$ strictly degrades the BSGS exponent for every $(m,t) \neq (2,1)$.
+   * *(Note on candidate space size alone:)* Coppersmith's method *does* have a smaller total search space than Lehman ($N^{1/4}$ windows of width $W = 1$, vs. Lehman's $N^{1/3}$), precisely because it pushes $m \to \infty$ at $X < N^{1/4}$—but at $W = 1$ there is nothing left for Fermat BSGS to speed up within a window, and the $N^{1/4}$ windows cannot be merged.
+
+---
+
+### (D) Verdict: Any Credible Path to Polynomial-Time Factoring?
+
+**Verdict: No. This entire line (Lehman / Hittmeir / Harvey / Coppersmith) is inherently exponential in $\log N$ ($N^{\Omega(1)}$), with no credible path even to classical subexponential time $L_N[\alpha, c]$, let alone polynomial time.**
+
+Three independent structural barriers lock it into $N^{\Omega(1)}$:
+1. **The BSGS square-root floor:** Collision/BSGS search over a space of size $S$ is information-theoretically $\Omega(S^{1/2})$. Reaching $(\log N)^{O(1)}$ via BSGS would require *already* reducing the candidate space to $(\log N)^{O(1)}$, which is already polynomial-time factoring without BSGS.
+2. **The Coppersmith Minkowski volume wall:** Univariate Howgrave–Graham lattices hit a sharp, exact boundary at $X = N^{\beta^2}$ ($N^{1/4}$ for balanced semiprimes). Crossing it into $X > N^{1/4}$ causes higher-degree lattices to blow up and collapses the best polynomial-Fermat hybrid straight back to $m=2, t=1$ ($N^{1/5}$).
+3. **Local divisor search vs. global smoothness:** Every classical subexponential factoring algorithm (QS, MPQS, ECM, GNFS) escapes $N^{\Omega(1)}$ by abandoning local search over $p$ or linear/polynomial forms in $(p,q)$ and instead exploiting the **global smoothness distribution** of integers / algebraic norms to assemble $\mathbb{F}_2$-linear dependencies ($x^2 \equiv y^2 \pmod N$). Derandomizing QS/GNFS runs into deep open analytic number theory problems (deterministic generation of smooth polynomial values without character-sum/GRH breakthroughs)—and even if solved, would yield $L_N[1/3]$ or $L_N[1/2]$, still super-polynomial. Likewise, even if the late-2026 Boolean tensor-contraction claims survive full peer audit, they are still super-polynomial ($2^{O(n/\sqrt{\log n})}$) and come from generic circuit/tensor algebra rather than anything in the Harvey–Hittmeir/Coppersmith lineage.
