@@ -1,0 +1,130 @@
+### Overall Verdict
+
+The note contains a genuine core insight—that $N$-independent single-evaluation SLP factoring reduces to short integers with many prime divisors in $[X, 2X]$, and that raw total factor count $r(f)$ is misaligned with that problem—but the technical execution has multiple concrete errors, a self-contradiction between Claims A and C, a false algebraic number theory argument in Claim B, and an overclaimed conclusion.
+
+---
+
+### Audit of Claim A and Question (1)
+
+#### 1. Uniformity of $a \bmod p$ for $a < X^3$: **valid (and sharper than stated)**
+For $A = X^3$ and $p \in [X, 2X]$, writing $A = q_p p + r_p$ ($0 \le r_p < p$) gives
+$$\Pr_{a < A}[p \mid f(a)] \ge \frac{q_p n_f(p)}{A} = \frac{n_f(p)}{p}\left(1 - \frac{r_p}{A}\right) > \frac{n_f(p)}{p}\left(1 - \frac{p}{A}\right) \ge \frac{n_f(p)}{p}\left(1 - \frac{2}{X^2}\right).$$
+The uniformity loss mod $p$ is $O(1/X^2)$, not $O(1/X)$. The $O(1/X)$ loss comes solely from excising $|Z \cap [0, X^3)| \le X^2$ zeros (since $Z/A \le 1/X$). In fact, $A = X^3$ is already large enough to make $a \bmod pq$ uniform on $\mathbb{Z}/pq\mathbb{Z}$ up to total variation distance $\le pq/A < 4/X$ for every $p \neq q \in [X, 2X]$. And $\tau(a) \le 2\log_2(X^3) = 6\log_2 X$, so $\tau(f(a)) \le L + O(\log X)$ holds.
+
+#### 2. Treatment of integer roots ("$> X^2$ roots $\implies$ Lipton-style factoring"): **FALSE as stated, and completely unnecessary**
+* **False implication / counterexample.** Having $> X^2$ integer roots in $[0, X^3)$ for a *single* SLP $f$ does **not** give Lipton-style factoring of $N = pq$ ($p, q \in [X, 2X]$). Take $f(x) = \prod_{j=0}^{X^2-1}(x - j)$. It has $X^2$ integer roots in $[0, X^3)$ (and $X^2+1$ if you include $X^2$), yet $f(a) \equiv 0 \pmod{pq}$ for **every** $a \in \mathbb{Z}$, so $\gcd(f(a), N) = N$ with probability $1$. Even all derivatives $f^{(k)}(a)$ vanish identically mod $N$ for $k < X/2$, and rational evaluations $b^{\deg f} f(a/b) \bmod N$ vanish for all $\gcd(b, N) = 1$. You cannot scale down the root count of a single black-box SLP: while a multiplication gate at most doubles $|Z|$, an addition/subtraction gate can jump $|Z|$ from $0$ to $X^2$ in one step, so intermediate gates need not have $\Theta(X)$ roots. Lipton (1994) requires a *parameterized family* (or consecutive roots at the right scale $\ll p$), not an arbitrary polynomial with $> X^2$ roots.
+* **Unnecessary caveat (two unconditional fixes).**
+  1. **Average the actual factoring event, not $p \mid f(a)$.** Let $E(a, p, q) = \mathbf{1}[\gcd(f(a), pq) \in \{p, q\}]$. For every integer root $a \in Z$, $f(a) = 0 \implies \gcd(f(a), pq) = pq$, so **$E(a, p, q) = 0$ identically on $Z$**. Since $a \bmod pq$ is uniform up to $4/X$ on $[0, X^3)$, if the random-evaluation algorithm succeeds with average probability $\eta$ over distinct $p, q \in [X, 2X]$, then
+     $$\mathbb{E}_{a < X^3}\big[\Pr_{p \neq q}[E(a, p, q)]\big] \ge \eta - \frac{4}{X}.$$
+     Picking $a^* \in [0, X^3)$ maximizing $\Pr_{p \neq q}[E(a, p, q)]$ **automatically** yields $f(a^*) \neq 0$ with zero $\tau$-conjecture caveat.
+  2. **Even starting only from $D_f(X) \ge \delta$ plus non-degeneracy** ($n_f(q)/q \le 1 - \epsilon$ for a $\gamma$-fraction of $q \in [X, 2X]$): every integer root $a \in Z$ misses $\omega(q) = q - n_f(q) \ge \epsilon q$ residue classes mod $q$. By the **Large Sieve** with moduli $q \le 2X$,
+     $$|Z \cap [0, A)| \le \frac{A + 4X^2}{\sum_{q \in [X, 2X], \, \omega(q) \ge \epsilon q} \frac{\omega(q)}{q - \omega(q)}} = O\!\left(\frac{A \log X}{\epsilon \gamma X}\right)$$
+     for any $A \ge 4X^2$, so $|Z|/A = O\big(\frac{\log X}{\epsilon \gamma X}\big) = o(1)$ unconditionally.
+
+#### 3. Loss of $\delta$ and $p$-vs-$q$ separation: **CRITICAL ERROR breaking the claimed equivalence**
+* **Exact identity (fixing the Setting's sloppy "Markov" remark).** Let $\rho_p = n_f(p)/p$ and $P = \text{primes in } [X, 2X]$. For distinct $p, q \in P$, the factoring probability is $\eta(pq) = \rho_p(1 - \rho_q) + \rho_q(1 - \rho_p)$. Averaging over $p \neq q \in P$:
+  $$\mathbb{E}_{p \neq q}[\eta(pq)] = 2 D_f(X)\big(1 - D_f(X)\big) + O\!\left(\frac{\log X}{X}\right).$$
+  No Markov inequality is needed for average-case factoring; it is an exact identity up to $O(\log X / X)$.
+* **$W(L, X)$ is the wrong target and the converse is FALSE.** Claim A reduces to maximizing $W(L, X) = \max_{\tau(M) \le L} \#\{p \in [X, 2X] : p \mid M\}$, discarding the $q \nmid M$ requirement. Counterexample: any $M$ divisible by all primes in $[X, 2X]$ (such as $m \cdot (2X)!$) achieves the **maximum possible** $W(L, X) = |P| \sim X/\log X$, yet $\gcd(M, pq) = pq$ for every balanced $N = pq$ (**$0\%$ factoring probability**). Likewise, in Claim A's forward proof, picking the $a$ maximizing $\#\{p \in P : p \mid f(a)\}$ can destroy $p$-vs-$q$ separation by landing on an $a$ where $f(a)$ is divisible by almost all primes in $P$.
+  Using the factoring-event averaging above instead produces a nonzero $M = f(a^*)$ with prime-divisor fraction $\alpha_M = \#\{p \in P : p \mid M\}/|P|$ satisfying $2\alpha_M(1 - \alpha_M) \ge \eta - O(1/X)$, i.e., **both** $\alpha_M$ and $1 - \alpha_M$ are $\ge \eta/2 - O(1/X)$. The true integer target is therefore the two-sided **splitting** objective
+  $$W_{\mathrm{split}}(L, X) = \max_{\substack{M \neq 0 \\ \tau(M) \le L}} \alpha_M (1 - \alpha_M).$$
+* **Average-case vs. worst-case failure (non-amplifiability of constants).** Even with $W_{\mathrm{split}}$, a single constant $f = M$ is **deterministic**: at the optimal $\alpha_M = 1/2$, it factors $50\%$ of balanced semiprimes and fails with probability **$1$** on the other $50\%$; resampling $a$ does nothing. By contrast, a non-constant $f$ with $\rho_p \in [\delta, 1-\delta]$ for every $p \in P$ amplifies to $1 - \mathrm{negl}$ on **every** balanced $N$. Worst-case factoring by random evaluation of $f$ is equivalent to a **separating family** of $O(\eta^{-1} \log X)$ short integers (obtained by sampling $O(\eta^{-1}\log X)$ independent $a_i \in [0, X^3)$ and union-bounding over $\binom{|P|}{2} < X^2$ pairs), **not** a single integer $M$.
+* **Hidden $N$-independence assumption.** Claim A fails completely if $f = f_N$ is allowed to depend on $N$ (you can no longer average over $p, q \in [X, 2X]$ with a fixed $f$).
+
+---
+
+### Audit of Claim B
+
+1. **Galois-closure blunder in effective Chebotarev.**
+   Claim B asserts that *"effective Chebotarev (Lagarias–Odlyzko under GRH) is vacuous as the Galois closure can have degree $(2^L)!$."* You **never** need the Galois closure of $f$ to average $n_f(p)$! Factoring $f = c \prod_{i=1}^r g_i^{e_i}$ into $\mathbb{Q}$-irreducibles, $\sum_{p \le Y} n_f(p) = \sum_{i=1}^r \sum_{p \le Y} n_{g_i}(p) + O(\text{primes dividing } c \cdot \mathrm{disc}(\mathrm{rad}(f)))$. Each inner sum counts degree-$1$ prime ideals of $K_i = \mathbb{Q}[x]/(g_i)$, which is just the **Landau Prime Ideal Theorem** on a field of degree $d_i = \deg g_i$ (not $d_i!$, and not $(\deg f)!$). Under GRH for $\zeta_{K_i}$, the error summed over $i$ is
+   $$O\!\left(Y^{1/2} \sum_{i=1}^r \log\big(|\Delta_{K_i}| Y^{d_i}\big)\right) \ll Y^{1/2} \cdot 4^L$$
+   (since $\deg f \le 2^L$ and $\log\|f\|_\infty \le 2^L$). The bound is still vacuous when $2^L \gg X$, but because of $2^L$ (degree and log-height), not a factorial $(2^L)!$.
+2. **"Rigorous, non-effective" and "squarefree" are both sloppy.**
+   Chebotarev and the Prime Ideal Theorem *are* unconditionally effective (Lagarias–Odlyzko 1977; Thorner–Zaman 2018), just with poor dependence on degree and discriminant. And squarefreeness is unnecessary: $n_f(p)$ counts distinct roots, so repeated factors only change $n_f(p)$ at finitely many primes.
+3. **Analytic number theory errors in the $x^E - 1$ calculation.**
+   * **Missing hypothesis $A > 1$.** When $B = (\log X)^A$ with $A < 1$, $E = \mathrm{lcm}(1..B) = e^{(1+o(1))B} \ll X$ and $d(E) = X^{o(1)}$, so $D_f(X) \approx d(E)/X = X^{-1+o(1)}$, **not** $X^{-1/A + o(1)}$.
+   * **Conflating an unconditional upper bound with an unproven conjecture.** Writing $D_f(X) \sim \Pr[p - 1 \text{ is roughly } B\text{-smooth}] = X^{-1/A + o(1)}$ is false as an asymptotic ($\sim$) and misrepresents what is known. Expanding $\gcd(E, p-1) = \sum_{d \mid \gcd(E, p-1)} \varphi(d)$ gives
+     $$D_f(X) = \frac{1}{|P|} \sum_{\substack{d \mid E \\ d \le 2X}} \varphi(d) \sum_{\substack{p \in [X, 2X] \\ p \equiv 1 \pmod d}} \frac{1}{p}.$$
+     By Brun–Titchmarsh + de Bruijn's smooth-number estimate $\Psi(2X, (\log X)^A) = X^{1 - 1/A + o(1)}$ ($A > 1$), the **upper bound** $D_f(X) \le X^{-1/A + o(1)}$ is completely unconditional. By contrast, $\Pr[p - 1 \text{ is } (\log X)^A\text{-smooth}] = X^{-1/A + o(1)}$ is **wide open** (unconditionally, shifted-prime smoothness is only known down to $y = X^{0.2961}$, Baker–Harman 1998 / Lichtman 2022). Moreover, $D_f(X)$ receives main contributions from $p-1$ that are *not* $B$-smooth (only divisible by a large $d \mid E$), and $E = \mathrm{lcm}(1..B)$ truncates prime powers at $q^e \le B$.
+   * **Confusion between $\deg f > X$ and $r > 2X$.** Claim B writes *"mean $n_f(p) \le p < r$ so Chebotarev averaging cannot even begin when $\deg f > X$."* The inequality $p < r$ requires $r > 2X$, not $\deg f > X$; an irreducible polynomial of degree $2^L \gg X$ has $r = 1 \ll X$.
+4. **Claim B(ii) cheats via non-primitive content.**
+   Both examples ($f = M$ with $r = 0$, $f = Mx$ with $r = 1$) only produce large $D_f(X)$ because $p \mid \mathrm{cont}(f)$, forcing the degenerate dichotomy $n_f(p)/p \in \{0, 1\}$. If you require $f$ to be primitive—or to factor *every* balanced $N$, which forces $n_f(p)/p \in [\delta, 1 - \delta]$—then $f = M$ and $f = Mx$ fail completely. (Over all polynomials without the $\tau$-constraint, CRT + Eisenstein easily gives primitive irreducible $f$ with $n_f(p)/p \approx 1/2$ for all $p \in [X, 2X]$, so $r = 1$ is still not a topological obstruction—but constructing one with $\tau(f) = \mathrm{polylog}(X)$ is open.)
+
+---
+
+### Audit of Claim C
+
+1. **Direct self-contradiction on arXiv:2610.28338 (Zhang–Xuan, 2026).**
+   Claim C writes: *"since $m$ can contain any primes, this does not give $W(L, X) \ge X/\mathrm{polylog}$ and does not separate $p, q$ in the same range."*
+   This directly contradicts Claim A's definition $W(L, X) = \max_{\tau(M) \le L} \#\{p \in [X, 2X] : p \mid M\}$! Setting $k = 2X$, $M = m \cdot (2X)!$ is nonzero and divisible by **every** prime in $[X, 2X]$ regardless of what primes $m$ contains, so Zhang–Xuan unconditionally achieves the **maximum possible**
+   $$W(L, X) = \pi(2X) - \pi(X) = (1 + o(1)) \frac{X}{\ln X} \quad \text{at } L = \exp\!\left(O\!\left((\log X)^{2/3}(\log\log X)^{1/3}\right)\right).$$
+   The *only* reason it misses Claim A's $W \ge X/\mathrm{polylog}$ at $L = \mathrm{polylog}\, X$ is the **subexponential circuit length** $L_X[2/3]$, not the uncharacterized factor $m$. Conversely, the uncontrolled primes in $m$ *do* prevent $p$-vs-$q$ separation (even if you pick $k = \frac{3}{2}X$, $m$ could still be divisible by all primes in $(\frac{3}{2}X, 2X]$)—which is yet another proof that $W(L, X)$ in Claim A is the wrong target. (Minor citation errors: the paper is by Liang Zhang **and Xiaohua Xuan**, and their SLP basis is $\{1, 2\}$, differing from $\{1\}$ by at most $1$ step.)
+2. **Glaring missed predecessor to Zhang–Xuan.**
+   Claim C cites arXiv:2610.28338 in isolation while completely missing **Qi Cheng (2004)** (*On the ultimate complexity of factorials*, Theor. Comput. Sci. 326, 419–429), who already proved $\min_{m \ge 1} \tau(m k!) \le \exp(O(\sqrt{\log k \log\log k}))$ ($L_k[1/2]$) *conditionally* on smooth numbers in short intervals using elliptic curves, as well as **Bürgisser (2009)** on ultimate complexity $u(k!)$, **Strassen (1976)** ($\tau(k!) = O(\sqrt{k}\log^2 k)$ via FFT multipoint evaluation), and **Moreira (1997)**. Zhang–Xuan (2026) is the unconditional genus-2 Jacobian upgrade of Cheng's program via Lenstra–Pila–Pomerance (1993).
+3. **Small-$L$ search claim is incomplete and asymptotically meaningless.**
+   Claim C reports *"length $\le 6$ shows max $r = 1, 2, 3, 5, 7, \dots$"*—listing only 5 values ($L = 1..5$: $x-1$, $x^2-x$, $x^4-x$, $x^8-x^2 = x^2(x^6-1)$, $x^{16}-x^4 = x^4(x^{12}-1)$) and omitting $L = 6$, where $x^{32} - x^8 = x^8(x^{24}-1)$ and $x^{32} - x^2 = x^2(x^{30}-1)$ both give $r = 9$. More importantly, $L \le 6$ is zero evidence for asymptotics: $x^{2^{L-1}} - x^{2^j}$ hasn't even needed non-squaring multiplications yet at $L = 6$, and $2^{cL/\log L}$ vs. $2^{\Omega(L)}$ are indistinguishable at $L = 6$.
+4. **Bürgisser's $L$-conjecture bound.**
+   The split at $D = 2^{L/(c+1)}$ giving $R(L) \le 2^{(1 - 1/(c+1))L + o(L)}$ is algebraically valid (and Bürgisser's $L$-conjecture for $L_{\mathbb{Q}}(f)$ with arbitrary rational constants is even stronger than the constant-free $\tau$ version since $L_{\mathbb{Q}}(f) \le \tau(f)$). Note that $x^E - 1$ satisfies $N_d(x^E - 1) \le O(d \log\log d)$ automatically because $\varphi(m) \le d \implies m = O(d \log\log d)$, so Bürgisser's conjecture needs no cyclotomic exclusion.
+
+---
+
+### Question (2): Can we beat $R(L) \ge 2^{c L / \log L}$ unconditionally?
+
+**No known construction beats $2^{(1+o(1)) \frac{L \ln 2}{\ln L}}$ (in fact, none even beats the constant $\ln 2$ of $x^E - 1$).** All the suggested non-cyclotomic families hit the exact same $2^{\Theta(L/\log L)}$ barrier—and for a single structural reason:
+
+* **Cyclotomic binomials $x^E - 1$:** Optimal addition chains (Brauer's theorem) or sequential prime powering $x \mapsto x^p$ achieve $L = (1 + o(1)) \log_2 E$. By Wigert's theorem, $\max_{E \le 2^L} d(E) = 2^{(1+o(1)) \frac{L \ln 2}{\ln L}}$, attained by primorial/$E = \mathrm{lcm}(1..B)$ with $B \sim L \ln 2$. No binomial can beat this.
+* **Products of binomials with different bases:** $r(\prod_{i=1}^k g_i) \le \sum_{i=1}^k r(g_i)$. Since $t \mapsto 2^{c t / \log t}$ is convex/superadditive, splitting budget $L = \sum L_i$ across $k$ factors is strictly worse than putting all $L$ into one factor; reusing intermediate gates multiplies $r$ by at most $L$, which is absorbed in $o(1)$ of the exponent.
+* **Chebyshev polynomials $T_E(x) - 1$ and $T_E(x) - x$:** Writing $x = \frac{1}{2}(t + t^{-1})$, the irreducible factors of $T_E(x) - 1$ correspond 1-to-1 with divisors $d \mid E$ (minimal polynomials of $\cos(2\pi/d)$), giving $r = d(E)$ at a *larger* SLP constant than $x^E - 1$. Similarly $r(T_E(x) - x) \le d(E-1) + d(E+1) \le 2^{(1+o(1)) \frac{L \ln 2}{\ln L}}$.
+* **Elliptic division polynomials $\psi_E(x)$:** By the division-polynomial recurrences, $\tau(\psi_E) = O(\log E)$ (Cheng 2003). For non-CM $E/\mathbb{Q}$, **Serre's Open Image Theorem** gives finite index in $\mathrm{GL}_2(\hat{\mathbb{Z}})$, so the number of Galois orbits on $E[n]$ is $O_E(d(n)) = 2^{O(L/\log L)}$. For a CM curve (e.g. CM by $\mathbb{Z}[i]$) with $n = \prod_{i=1}^k p_i$ (split primes $p_i \equiv 1 \pmod 4$), each $E[p_i]$ splits into $4$ orbits instead of $2$, giving $r(\psi_n) \asymp 4^k = 2^{2k}$—but computing $\psi_n$ costs $\ge 10\text{--}15$ operations per bit of $n$, giving a *strictly worse* constant in $2^{cL/\log L}$ than $x^E - 1$. The same applies to higher-dimensional CM abelian varieties ($2^{2gk}$ orbits, worse SLP constant, still $2^{\Theta(L/\log L)}$).
+* **Dynatomic / iterated polynomials $g^{\circ k}(x) - c$ or $g^{\circ k}(x) - x$:** Iterating a fixed degree-$d$ map $g$ takes $L = \Theta(k)$ steps. The periodic-divisor count in $g^{\circ k}(x) - x$ is only $d(k) = L^{o(1)}$ (vastly worse than $2^{cL/\log L}$). For fixed $g$ and $c$, arboreal Galois theory (Odoni, Stoll, Jones 2013, Pink 2013) shows that both generic and quadratic post-critically finite polynomials have only $O(k)$ (at most $\mathrm{poly}(k)$) irreducible factors in $g^{\circ k}(x) - c$.
+* **Non-autonomous compositions $g_k \circ \dots \circ g_1(x)$:** To double $r$ at each constant-cost step $h_i(x) = h_{i-1}(g_i(x))$ (say $g_i(x) = x^2 - c_i$), a single integer $c_i$ would have to satisfy $\alpha_j + c_i \in (\mathbb{Q}(\alpha_j)^\times)^2$ simultaneously for exponentially many distinct Galois orbits $\alpha_j$. In the reverse direction $h_i = g_i(h_{i-1})$, every step requires $h_{i-1}$ to have two distinct fibers both splitting into exponentially many Galois orbits.
+
+**Structural reason for the barrier:** Every known superpolynomial construction comes from an endomorphism $[m]$ of a commutative algebraic group $G/\mathbb{Q}$ ($\mathbb{G}_m$, $\mathbb{G}_m/\pm 1$, elliptic curve, abelian variety). Because $G[m] = \prod_{p^e \| m} G[p^e]$ has $O_G(1)$ Galois orbits per prime $p \mid m$, multiplying the factor count by $O_G(1)$ requires introducing a *new distinct prime* $p_i$, which costs $\Omega(\log p_i) = \Omega(\log i)$ steps—forcing $k$ multiplications of $r$ to cost $L = \Omega(k \log k)$, hence $r \le 2^{O(L/\log L)}$. Breaking $2^{\Theta(L/\log L)}$ unconditionally—even to $2^{\Omega(L)}$—remains completely open.
+
+---
+
+### Question (3): Unconditional upper bounds on $R(L)$ below $2^L$, and relevant literature
+
+#### 1. Unconditional upper bounds
+* **Constant-factor improvement on $R(L) \le 2^L$ (easy):** Let $a$ be the number of addition/subtraction gates in an SLP of length $L$, so $\deg(f) \le 2^{L - a}$.
+  * $a = 0 \implies f = x^d \implies r(f) = 1$.
+  * $a = 1 \implies f$ is a product of powers of $x$ and one binomial $x^u \pm x^v \implies r(f) \le 1 + d(2 \cdot 2^{L-1}) = 2^{(1+o(1))L\ln 2/\ln L}$.
+  * $a \ge 2 \implies \deg(f) \le 2^{L-2}$, immediately giving $R(L) \le 2^{L-2}$ for $L \ge 6$.
+  * Combining $\deg(f) \ge N_1(f) + 2(r(f) - N_1(f)) = 2r(f) - N_1(f)$ with **Risler's theorem (1985)** ($N_1(f) \le Z_{\mathbb{R}}(f) \le 2^{O(a^2)}$ via Khovanskii's fewnomial bound), at $a = 2$ we have $N_1(f) = O(1)$ and hence $r(f) \le \frac{2^{L-2} + O(1)}{2} = 2^{L-3} + O(1)$. Together with $a \ge 3 \implies r(f) \le 2^{L-3}$, this gives **$R(L) \le 2^{L-3} + O(1)$** unconditionally.
+* **Superpolynomial improvement for $Z(L)$, NOT known for $R(L)$:** Balancing $\deg(f) \le 2^{L-a}$ against Risler's $Z_{\mathbb{R}}(f) \le 2^{c a^2}$ at $a = \Theta(\sqrt{L})$ unconditionally gives
+  $$Z(L) \le Z_{\mathbb{R}}(L) \le 2^{L - \Omega(\sqrt{L})}.$$
+  However, **no unconditional bound $R(L) = o(2^L)$ (let alone $2^{(1-\epsilon)L}$) is known.** The obstruction is already $a = 2$ with non-real irreducible factors of degree $d = 2$: Khovanskii/Risler only bounds *real* roots, and Mahler-measure bounds (Dobrowolski 1979) fail for general SLPs because $\log M(f)$ can be $\Theta(2^L)$ (e.g., $(x^2 - 3x + 1)^{2^{L-O(1)}}$).
+
+#### 2. Relevant literature (including what the note missed)
+* **Risler (1985)** (*Additive complexity and zeros of real polynomials*, SIAM J. Comput. 14), building on **Borodin–Cook (1976)**, **Khovanskii (1980)**, and **Grigoriev (1982)**: $Z_{\mathbb{R}}(f) \le 2^{O(a^2)}$ independent of the number of multiplications.
+* **Lipton (1994)** (*Straight-line complexity and integer factorization*, ANTS I) and **Shub–Smale (1995)** (*On the intractability of Hilbert's Nullstellensatz and an algebraic version of NP $\neq$ P*, Duke Math. J. 81): original $\tau$-conjecture and factoring/$\mathrm{VP}\neq\mathrm{VNP}$ links.
+* **Bürgisser (2009)** (*On defining integers and proving arithmetic circuit lower bounds*, Comput. Complexity 18) and **Cheng (2003)** (*Straight-line programs and torsion points on elliptic curves*, Comput. Complexity 12): formulate the $L$-conjecture on $N_d(f)$ and show it implies polynomial uniform boundedness of torsion on elliptic curves over number fields.
+* **Cheng (2004)** (*On the ultimate complexity of factorials*, TCS 326), **Strassen (1976)**, **Moreira (1997)**, **Zhang–Xuan (2026, arXiv:2610.28338)**: upper bounds on $\tau(k!)$ and ultimate complexity $u(k!) = \min_{m \ge 1} \tau(mk!)$.
+* **Lenstra (1999)** (*Finding small degree factors of lacunary polynomials*) and **Filaseta–Granville–Schinzel (2008)** / **Schinzel (2000)** / **Cucker–Koiran–Smale (1999)** / **Kaltofen–Koiran (2005, 2006)**: polynomial bounds on non-cyclotomic small-degree factors of **$t$-sparse** (lacunary) polynomials (depth-2 $\Sigma\Pi$ circuits), using gap theorems and Mahler measure; these do **not** extend to general SLPs.
+* **Kaltofen (1988, 1989)** and **Bürgisser (2004)**: circuit-size bounds for factors of SLP polynomials—crucially **polynomial in $\deg f$**, hence vacuous when $\deg f = 2^L$.
+* **Koiran (2011)** (*Shallow circuits with high-powered inputs*), **Grenet–Koiran–Portier–Strozecki (2013)**, **Hrubeš (2013)**, and **Rojas / Phillipson–Rojas (2013)** (*Fewnomial systems with many roots, and an adelic $\tau$-conjecture*): real and $p$-adic/adelic $\tau$-conjectures and unconditional root bounds for restricted depth-3/depth-4 circuits.
+
+---
+
+### Question (4): Is *"the factor-count $\tau$ question is off the critical path for factoring; the only target is $W(L, X)$"* an overclaim?
+
+**Yes—it is a major overclaim on four independent grounds.**
+
+1. **$W(L, X)$ is not even the right target inside Claim A's own model.**
+   As shown above, $W(L, X)$ ignores $p$-vs-$q$ separation (so $m \cdot (2X)!$ maximizes $W(L, X)$ while factoring $0\%$ of semiprimes), and a single constant $M$ cannot even achieve worst-case factoring ($> 50\%$ of balanced $N$, let alone $1 - \mathrm{negl}$). The actual equivalent object for worst-case factoring in the $N$-independent single-evaluation model is a **separating family** of $\mathrm{polylog}(X)$ short integers with balanced densities $\alpha_M(1-\alpha_M) \ge 1/\mathrm{polylog}(X)$.
+
+2. **Conflating unrestricted $r(f)$ with small-degree factor count $N_d(f)$ (Bürgisser's $L$-conjecture) misses a direct factoring path with *zero* integer roots.**
+   Claim B only kills *unrestricted* $r(f)$ (where factors have huge degree $\gg X$, like $x^E - 1$). It fails completely against a structured violation of **Bürgisser's $L$-conjecture at $d = 2$**.
+   *Concrete construction:* Suppose a family $f_k(x) = \prod_{i=1}^k (x^2 - a_i)$ has $\tau(f_k) = \mathrm{polylog}(k)$, where $a_1, \dots, a_k \in [1, 2k]$ are distinct non-squares. Then:
+   * $Z(f_k) = 0$ (no integer roots at all—does **not** touch the Shub–Smale $\tau$-conjecture!), while $r(f_k) = N_2(f_k) = k$.
+   * Set $k = \lfloor X/4 \rfloor$. For **every** prime $p \in [X, 2X]$, the $a_i$ are distinct mod $p$. By Pólya–Vinogradov (since $k \gg X^{1/2}\log X$), $(1/2 + o(1))k$ of the $a_i$ are quadratic residues mod $p$, each contributing $2$ disjoint roots $\pm\sqrt{a_i} \bmod p$. Thus $n_{f_k}(p) = (1 + o(1))k \in [X/5, X/3]$, so $n_{f_k}(p)/p \in [1/10, 1/3]$ for **every** $p \in [X, 2X]$.
+   * Random evaluation $\gcd(f_k(a) \bmod N, N)$ factors **every** balanced semiprime $N = pq$ with probability $\ge 2/15$ (amplifiable to $1 - 2^{-t}$), and tuning $k$ via binary search handles unbalanced semiprimes too.
+   Here the Landau Prime Ideal Theorem / character-sum averaging *does* work at scale $X$, because each factor has degree $d = 2$ and height $O(X)$. So the **low-degree** factor-count $\tau$-question ($N_d(f)$) is squarely on a direct factoring path.
+
+3. **Claim A's model excludes $N$-dependent and adaptive/binary-search algorithms.**
+   The claim that "$W(L, X)$ is the only target" assumes a single $N$-independent SLP evaluated once at a random $a \bmod N$. That excludes:
+   * **Binary search on parameterized families** (e.g., $\tau(k!) = \mathrm{polylog}(k)$ or $f_k = \prod_{i=1}^k (x-i)$): binary searching $k \in [1, \sqrt{N}]$ with $\gcd(k!, N)$ automatically separates *every* $p < q$ in $O(\log N)$ evaluations without ever needing a fixed-scale separating integer in $[X, 2X]$.
+   * **$N$-dependent polynomials** (quadratic sieve, NFS, Shor post-processing $x^{r/2} - 1$) and **multi-point/baby-step-giant-step evaluations** (Pollard–Strassen).
+
+4. **Existential equivalence for lower bounds $\neq$ algorithmic roadmap for upper bounds.**
+   Even for the corrected target $W_{\mathrm{split}}(L, X)$ (or $W(L, X)$), reducing a polynomial $f$ to $M = f(a^*)$ is only useful for **proving impossibility/lower bounds** against single-evaluation factoring. For **constructing** short integers with dense prime divisors, **every** nontrivial result in the entire literature—Pollard's $2^E - 1$ (cyclotomic), Strassen's $k!$ (linear factors $\prod(x+j)$), Cheng (2004) (elliptic division polynomials), and Zhang–Xuan (2026) (genus-2 Jacobian divisor circuits)—works by evaluating a polynomial/group-law circuit with a rich algebraic factorization at integer points. Treating $W(L, X)$ as a pure integer problem divorced from polynomial factor structure throws away the only known engine for generating such integers, while also ignoring that the factor-count $\tau$-conjecture ($N_d(f)$) simultaneously gates $\mathrm{VP} \neq \mathrm{VNP}$ (Bürgisser 2009) and quantitative uniform torsion bounds (Cheng 2003).
