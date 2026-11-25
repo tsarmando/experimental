@@ -1,0 +1,28 @@
+(1) Upper estimate of fraction of n/2-bit primes p on which some x^E-1 with SLP length s
+    succeeds w.p. >= 1/C (C=n^2):   C*rho(u), u = ln(2^(n/2))/ln(y_s)
+n     s       y_s        u      log2(C*rho(u))
+  128 n^2     1.96e+05    3.64       7.6
+  128 n^3     3.61e+07    2.55      10.9
+  128 n^4     6.01e+09    1.97      12.4
+  256 n^2     8.85e+05    6.48      -1.7
+  256 n^3     3.26e+08    4.53       6.4
+  256 n^4     1.09e+11    3.49      10.1
+  512 n^2     3.93e+06   11.69     -26.2
+  512 n^3     2.91e+09    8.14      -7.6
+  512 n^4     1.94e+12    6.27       1.2
+ 1024 n^2     1.73e+07   21.29     -83.6
+ 1024 n^3     2.56e+10   14.81     -42.4
+ 1024 n^4     3.41e+13   11.39     -22.6
+ 2048 n^2     7.54e+07   39.13    -211.0
+ 2048 n^3     2.23e+11   27.16    -122.0
+ 2048 n^4     5.97e+14   20.86     -78.7
+
+(2) Empirical: random 40-bit primes, E = lcm(1..y), success prob gcd(E,p-1)/(p-1)
+y=   40 (SLP len ~79), C=    1: frac primes with success>=1/C = 0.0000; mean success = 1.23e-08
+y=   40 (SLP len ~79), C= 1600: frac primes with success>=1/C = 0.0000; mean success = 1.23e-08
+y=  400 (SLP len ~861), C=    1: frac primes with success>=1/C = 0.0027; mean success = 2.70e-03
+y=  400 (SLP len ~861), C= 1600: frac primes with success>=1/C = 0.0070; mean success = 2.70e-03
+y= 1600 (SLP len ~3457), C=    1: frac primes with success>=1/C = 0.0123; mean success = 1.25e-02
+y= 1600 (SLP len ~3457), C= 1600: frac primes with success>=1/C = 0.0137; mean success = 1.25e-02
+y= 6400 (SLP len ~13932), C=    1: frac primes with success>=1/C = 0.0437; mean success = 4.37e-02
+y= 6400 (SLP len ~13932), C= 1600: frac primes with success>=1/C = 0.0450; mean success = 4.37e-02

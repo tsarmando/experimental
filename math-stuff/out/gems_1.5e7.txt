@@ -1,0 +1,10 @@
+# s <= 15000000: 1686228 values with >=2 reps (each gives a 3-gem, degree 8)
+# smallest 3-gem: s=65 reps=[(1, 8), (4, 7)]
+# values with >=4 reps: 434202; with >=8 reps: 42590
+# 4-gems of this shape (degree 16): 33
+  s=67405 roots=+-[106, 126, 141, 178, 189, 218, 227, 237]
+  s=134810 roots=+-[11, 77, 101, 131, 343, 353, 359, 367]
+  s=269620 roots=+-[212, 252, 282, 356, 378, 436, 454, 474]
+  s=539240 roots=+-[22, 154, 202, 262, 686, 706, 718, 734]
+  s=600445 roots=+-[54, 206, 366, 474, 613, 683, 747, 773]
+# 5-gems of this shape (degree 32): 0
