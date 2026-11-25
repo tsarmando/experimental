@@ -1,0 +1,6 @@
+Q=50: truncated sums identical across N=[10403, 10807, 11227, 1005973]: True
+Q=100: truncated sums identical across N=[10403, 10807, 11227, 1005973]: True
+Q=102: truncated sums identical across N=[10403, 10807, 11227, 1005973]: False
+Q=104: truncated sums identical across N=[10403, 10807, 11227, 1005973]: False
+Q=110: truncated sums identical across N=[10403, 10807, 11227, 1005973]: False
+identity check N=10403, Q=150: True
