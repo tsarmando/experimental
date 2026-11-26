@@ -1,0 +1,3 @@
+[{"id":"D1","claim":"Prove T1 (ECM averaged over p in [X,2X] and random curves) with explicit c(A) > 0."},
+ {"id":"D2","claim":"Prove T2 for a fixed non-CM elliptic curve over Q (unconditionally, or under GRH clearly labelled)."},
+ {"id":"D3","claim":"Search for a counterexample to T1: an integer K < 2^{(log X)^A} with a short addition chain whose divisors cover a non-negligible share of elliptic group orders in Hasse intervals; or prove the covering impossible via counts of S-smooth-times-small integers in short intervals."}]

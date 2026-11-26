@@ -1,0 +1,3 @@
+[{"id":"D1","claim":"E1: find structured baby/giant-step sets covering all Lehman windows with |B|,|G| = o(r), or another combination of Lehman/Hittmeir/Harvey identities, giving deterministic exponent < 1/5. Full proof required."},
+ {"id":"D2","claim":"E2: define the BSGS-over-Lehman-windows model precisely and prove exponent >= 2/11 (or >= 1/5) in it via the Sidon / Kovari-Sos-Turan argument."},
+ {"id":"D3","claim":"Use additional algebraic structure (e.g. several bases alpha, Lucas sequences, or class-group elements of known structure) to obtain a deterministic exponent strictly below 1/5, or prove such extensions stay at 1/5 in the model."}]

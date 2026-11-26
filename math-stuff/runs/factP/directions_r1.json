@@ -1,0 +1,4 @@
+[{"id":"D1","claim":"Wall I: construct (or prove impossible within an explicit class broader than algebraic-group torsion) a uniformly constructible integer with SLP length polylog(X) whose prime divisors are dense near sqrt(X)."},
+ {"id":"D2","claim":"Wall II: find a Z-algebra presentation with a homomorphism to Z/NZ in which >= L[1/3] small elements have norms smooth by algebraic identity, giving a heuristic sieve with alpha < 1/3; or prove no such presentation exists for an explicit class of rings."},
+ {"id":"D3","claim":"Find a reduction of factoring to a new, plausibly easier problem that passes filters F1-F3, with full proof of the reduction."},
+ {"id":"D4","claim":"Prove a new barrier theorem: an explicitly defined class of algorithms, strictly broader than generic-ring and two-ring sieves, cannot factor in polynomial time (unconditionally or under a standard named conjecture)."}]
