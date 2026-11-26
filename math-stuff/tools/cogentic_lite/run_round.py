@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Cogentic-style prove/verify round driven by Gemini via `agy -p` (text only).
+
+Usage: run_round.py RUN_DIR ROUND directions.json [--provers-model M] [--verifier-model M] [--jobs J]
+directions.json: [{"id": "D1", "claim": "..."}, ...]   (written by the orchestrator)
+
+Pipeline per round (all outputs under RUN_DIR/round_K/, short summary printed):
+  briefing (summarizer) -> draft (prover) -> per-draft verdict (verifier) -> cross verdict ->
+  lemma audit (auditor) -> isolated re-verification -> ledger/record append -> advisor -> standing.md
+agy guardrails: runs from a fresh job dir under ~/claude-scratch/gemini-work, --sandbox, no tools wanted.
+"""
+import argparse, json, os, re, subprocess, sys, tempfile, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+AGY = os.path.expanduser("~/.local/bin/agy")
+WORK = Path(os.path.expanduser("~/claude-scratch/gemini-work"))
+MAXARG = 120_000
+NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any tools, do not read or "
+           "write files, do not create plans or artifacts.\n\n")
+
+
+def agy(prompt, model, log, timeout=2400, tries=3):
+    prompt = NOTOOLS + prompt
+    if len(prompt) > MAXARG:
+        prompt = prompt[:MAXARG] + "\n\n[TRUNCATED]"
+    job = tempfile.mkdtemp(prefix="agyjob_", dir=WORK)
+    for t in range(tries):
+        try:
+            r = subprocess.run([AGY, "-p", prompt, "--model", model, "--sandbox"], cwd=job,
+                               capture_output=True, text=True, timeout=timeout)
+            out = r.stdout.strip()
+            if r.returncode == 0 and len(out) > 0:
+                Path(log).write_text(out)
+                return out
+            Path(str(log) + f".err{t}").write_text(r.stdout + "\n---\n" + r.stderr)
+        except subprocess.TimeoutExpired:
+            Path(str(log) + f".err{t}").write_text("timeout")
+        time.sleep(30 * (t + 1))
+    Path(log).write_text("AGY_FAILED")
+    return "AGY_FAILED"
+
+
+def rd(p):
+    p = Path(p)
+    return p.read_text() if p.exists() else ""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run"); ap.add_argument("round", type=int); ap.add_argument("directions")
+    ap.add_argument("--prover-model", default="gemini-4-carbon-high")
+    ap.add_argument("--verifier-model", default="gemini-4-carbon-high")
+    ap.add_argument("--light-model", default="gemini-4-neon-medium")
+    ap.add_argument("--jobs", type=int, default=4)
+    a = ap.parse_args()
+    run = Path(a.run); out = run / f"round_{a.round}"; out.mkdir(exist_ok=True)
+    dirs = json.loads(Path(a.directions).read_text())
+    problem, ledger, record, standing = (rd(run / f) for f in
+                                         ("problem.md", "ledger.md", "record.md", "standing.md"))
+    common = f"# PROBLEM\n{problem}\n\n# STANDING INSTRUCTIONS\n{standing}\n\n# VERIFIED LEDGER\n{ledger}\n"
+    pool = ThreadPoolExecutor(a.jobs)
+
+    # 1. briefings (skip summarizer when there is no history)
+    def brief(d):
+        if "(empty)" in record[:200]:
+            b = f"Your direction: {d['claim']}"
+        else:
+            b = agy(f"{common}\n# RECORD OF ATTEMPTS\n{record}\n\nYou are a summarizer. Write a briefing "
+                    f"(<= 900 words) for a prover assigned this direction: {d['claim']}\nSelect the most "
+                    "informative prior attempts and verifier objections, list what is excluded, and suggest "
+                    "possible next steps. Do not give your own opinion on the final answer.",
+                    a.light_model, out / f"{d['id']}.briefing.md")
+        (out / f"{d['id']}.briefing.md").write_text(b)
+        return b
+    briefs = dict(zip([d["id"] for d in dirs], pool.map(brief, dirs)))
+
+    # 2. provers
+    def prove(d):
+        return agy(f"{common}\n# BRIEFING\n{briefs[d['id']]}\n\nYou are a research mathematician (prover). "
+                   "Produce a complete, rigorous proof (or disproof/counterexample) of the claim in your "
+                   "direction, or the strongest partial result you can prove. State every lemma precisely. "
+                   "Mark any unproved step 'GAP:'. End with a section 'CLAIMED RESULTS' listing exactly what "
+                   "you claim to have proved.", a.prover_model, out / f"{d['id']}.draft.md")
+    drafts = dict(zip([d["id"] for d in dirs], pool.map(prove, dirs)))
+
+    # 3. per-draft adversarial verification
+    VPROMPT = ("You are an adversarial verifier. Assume every step is wrong until justified and every "
+               "citation is wrong until checked. Check the draft line by line against the problem. Output:\n"
+               "VERDICT: ACCEPT | REJECT\nFATAL: ...\nSERIOUS: ...\nMINOR: ...\n"
+               "CONFIRMED LEMMAS: (lemmas inside the draft that are correct even if the draft fails, stated "
+               "self-contained)\n")
+    def verify(i):
+        return agy(f"{common}\n# DRAFT {i}\n{drafts[i]}\n\n{VPROMPT}", a.verifier_model,
+                   out / f"{i}.verdict.md")
+    verdicts = dict(zip(drafts, pool.map(verify, drafts)))
+
+    # 4. cross-draft verification
+    alld = "\n\n".join(f"# DRAFT {i}\n{t[:25000]}" for i, t in drafts.items())
+    cross = agy(f"{common}\n{alld}\n\nYou are a cross-draft verifier. Read all drafts side by side. Find "
+                "shared blind spots, contradictions between drafts, and compare their strength. For each "
+                "draft output 'DRAFT <id>: ACCEPT|REJECT — reason'.", a.verifier_model, out / "cross.md")
+
+    # 5. auditor: extract confirmed lemmas, re-verify each in isolation
+    aud = agy(f"{common}\n" + "\n\n".join(f"# DRAFT {i}\n{drafts[i][:20000]}\n# VERDICT {i}\n{verdicts[i]}"
+                                         for i in drafts) +
+              "\n\nYou are an auditor. Extract lemmas that verifiers confirmed (even inside rejected drafts). "
+              "Rewrite each as a fully self-contained statement with its proof. Separate lemmas with a line "
+              "'=== LEMMA ==='. Also list EXCLUDED: claims shown false or approaches shown dead, one per line.",
+              a.verifier_model, out / "audit.md")
+    lemmas = [s.strip() for s in aud.split("=== LEMMA ===")[1:] if len(s.strip()) > 50]
+    def reverify(k):
+        return agy(f"# LEMMA\n{lemmas[k]}\n\nYou are an adversarial verifier checking this lemma in isolation. "
+                   "Assume it is wrong until justified. First line: VERDICT: ACCEPT or REJECT, then reasons.",
+                   a.verifier_model, out / f"lemma{k}.verdict.md")
+    lv = list(pool.map(reverify, range(len(lemmas))))
+    accepted = [lemmas[k] for k in range(len(lemmas)) if re.search(r"VERDICT:\s*\**ACCEPT", lv[k])]
+    excluded = re.findall(r"EXCLUDED:\s*(.*)", aud)
+
+    # 6. record + ledger
+    acc_drafts = [i for i in drafts if re.search(r"VERDICT:\s*\**ACCEPT", verdicts[i])
+                  and re.search(rf"DRAFT {i}:\s*\**ACCEPT", cross)]
+    with open(run / "ledger.md", "a") as f:
+        for L in accepted:
+            f.write(f"\n## [round {a.round}] lemma\n{L}\n")
+        for e in excluded:
+            f.write(f"\n- [round {a.round}] EXCLUDED: {e}\n")
+    with open(run / "record.md", "a") as f:
+        for d in dirs:
+            v = verdicts[d["id"]]
+            m = re.search(r"VERDICT:\s*\**(\w+)", v)
+            obj = re.search(r"FATAL:(.*?)(SERIOUS:|$)", v, re.S)
+            f.write(f"\n## [round {a.round}] {d['id']}: {d['claim'][:200]}\nverdict: "
+                    f"{m.group(1) if m else '?'}; cross: {'ACCEPT' if d['id'] in acc_drafts else 'REJECT'}\n"
+                    f"fatal objection: {(obj.group(1).strip()[:600] if obj else 'n/a')}\n"
+                    f"draft: round_{a.round}/{d['id']}.draft.md\n")
+
+    # 7. advisor
+    adv = agy(f"# STANDING INSTRUCTIONS\n{standing}\n\n# RECORD\n{rd(run / 'record.md')}\n\n# CROSS VERDICT\n"
+              f"{cross}\n\nYou are a process advisor. Review the verification logs for recurring mistakes, "
+              "gaps and verifier blind spots. Output an updated full 'Standing instructions' list (<= 25 "
+              "bullets) for provers and verifiers, then a section 'ALLOCATION ADVICE' for the orchestrator. "
+              "Do not give mathematical opinions on what the answer is or which direction is promising.",
+              a.light_model, out / "advisor.md")
+    if adv != "AGY_FAILED":
+        (run / "standing.md").write_text("# Standing instructions\n\n" + adv.split("ALLOCATION ADVICE")[0])
+
+    fails = sum(1 for p in out.glob("*.md") if p.read_text().strip() == "AGY_FAILED")
+    print(json.dumps({"round": a.round, "drafts": len(drafts), "accepted_drafts": acc_drafts,
+                      "verdicts": {i: (re.search(r"VERDICT:\s*\**(\w+)", v) or [None, "?"])[1]
+                                   for i, v in verdicts.items()},
+                      "lemmas_extracted": len(lemmas), "lemmas_accepted": len(accepted),
+                      "excluded": len(excluded), "agy_failures": fails}))
+
+
+if __name__ == "__main__":
+    main()

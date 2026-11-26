@@ -1,0 +1,6 @@
+[
+ {"id": "D1", "claim": "Make model M_r precise (relation rule, unknown count, cost accounting, (N1)/(N2) per side) so that it covers Coppersmith's MNFS and excludes the known L[1/4]-shaped artefacts, then prove Theorem C for bounded r (r = O(1)), with an explicit constant."},
+ {"id": "D2", "claim": "Prove the r-ring generalisation of Lemmas 1-2: a lattice-point / height lower bound for r distinct irreducible polynomials of degrees d_i sharing a root m mod N (polynomials of degree <= d with root m mod N form a lattice of determinant N), giving a lower bound on the heights h_i usable in (N1)."},
+ {"id": "D3", "claim": "Prove Theorem C for arbitrary r = r(N) (r may grow), charging sum of pi(B_i) unknowns and k tests for an element tested on k sides, with an explicit c > 0."},
+ {"id": "D4", "claim": "Search for a counterexample: a parameter regime genuinely allowed by an honest M_r (respecting the lattice/height constraints on r polynomials sharing a root mod N) that reaches ln cost = o(n^{1/3}(ln n)^{2/3}). If none, prove why the natural candidate regimes (huge r, few elements) fail."}
+]
