@@ -1,0 +1,18 @@
+**(iii) Murphy $\alpha$ asymptotics are triply flawed.**
+1. *Type/scale error:* $\alpha(F)$ is an additive shift in $\log(\text{norm})$, not a probability multiplier $e^{O(n)}$; comparing a multiplier $e^{O(n)}$ against the exponent $u\log u$ mixes scales. Properly, $\Delta u = \alpha/\log B$, shifting $\log P(\text{smooth})$ by $\approx \frac{-\alpha}{\log B}\log u$.
+2. *False $O(n)$ bound:* $|\alpha(F)|$ is not $O(n)$. Fixed prime divisors already give $-\alpha = \Omega(n\log n)$, and forcing $n$ roots mod $p \le P \approx h \sim \frac{\log N}{n}$ via CRT yields $-\alpha \sim \frac{2}{3}n\log\log N$.
+3. *Missed critical threshold:* The trivial bound $\nu_p(F)\le n$ for $p\le B$ permits $-\alpha$ up to $n\log B = \Theta(u\log B) = \Theta(\log\text{norm})$, shifting $u$ by $\Theta(u)$—which *would* change the $L[1/3]$ constant. Unconditional $\zeta_K'/\zeta_K$ bounds only give $-\alpha \lesssim \log|\Delta_K| \sim \log N \gg n\log B$; ruling out $-\alpha=\Omega(n\log B)$ for arbitrary fields requires **GRH** (Weil's explicit formula bounds $\sum \frac{\nu_p\log p}{n\sqrt{p}} \lesssim h$, maximized on $p\le h^2$, giving $-\alpha \lesssim 2n\log h$ and $\Delta u = O(1)$).
+
+**(ii) Concrete errors on MNFS and thin-set splitting.**
+1. *MNFS is backwards:* Multiple-field NFS does *not* require all $f_i$ smooth simultaneously (multiplying probabilities). It requires *any* one (with $g$), *adding* probabilities and strictly lowering the GNFS constant ($1.923 \to 1.902$).
+2. *Thin-set splitting $\neq$ independent relations:* Coprime splitting of $N_{K/\mathbb{Q}}(\phi_1-\phi_2\theta)$ in $\mathbb{Q}[s,t]$ implies $\phi_1-\phi_2\theta = u(s,t)v(s,t)$ in $K[s,t]$, but for $n\ge 3$, $u,v$ have degree up to $n-1$ in $\theta$ and are *not* linear sieve elements. Their rational images $u(m),v(m)$ have size $\sim N^{(n-1)/n}$ (not $N^{1/n}$), so they do not yield independent relations. Worse, when $u=v$ (e.g., $u^2=\phi_1-\phi_2\theta$ via a conic for $n=3$), the norm is $N(u)^2$—probabilities aren't multiplied at all, and algebraic parity vanishes. What actually blocks GNFS here is that reducing $uv\pmod f$ injects $\|f\|$ into $\phi_1,\phi_2$, blowing up the rational norm.
+3. *Resultant lemma caveat:* $d_2h_1+d_1h_2\ge\log N$ still holds in SNFS ($h_1=O(1)$), yet unbalanced heights still lower the $L[1/3]$ constant.
+
+**(i) Overstated from a narrow, biased experiment.**
+At $60$–$112$ bits and $B=2^{16},2^{20}$, $u\in[3,7]$—far from asymptotics, where Dickman's $O(1/\log B)$ error rivals the $-0.08$ bias. Testing cyclotomic $\Phi_m$ (positive $\alpha$, blocking $p<m$) and only linear forms $a-b\theta$ omits negative-$\alpha$ root-property families and higher-dimensional sieving. Piecewise independence also relies on $\Phi_d$ being nearly coprime, not arbitrary $V=\prod V_i$ sharing prime-splitting constraints.
+
+**(iv) Misstated characteristic-$p$ contrast.**
+Quasi-polynomial small-characteristic DLP (BGJT/GKZ) is not merely $X^q-X$ splitting into factor-base pieces; $L[0]$ comes from Frobenius additivity $(A+B)^q=A^q+B^q$ enabling *recursive degree-halving descent*. The real boundary is small characteristic vs. prime fields $\mathbb{F}_p$ and $\mathbb{Z}$, not char $p$ vs. char $0$.
+
+**Known constructions beating Dickman?**
+Per unit of relevant size: negative-$\alpha$ polynomials (Kleinjung), SIQS/MPQS forced smooth divisors, and MNFS union-of-fields all beat naive single-integer $\rho(u)$ (MNFS lowers the $L[1/3]$ constant). None is known to gain $\exp(\Omega(u\log u))$ to break the $1/3$ exponent for general $N$.
