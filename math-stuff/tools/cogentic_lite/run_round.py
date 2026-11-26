@@ -126,7 +126,7 @@ def main():
               "\n\nYou are an auditor. Extract lemmas that verifiers confirmed (even inside rejected drafts). "
               "Rewrite each as a fully self-contained statement with its proof. Separate lemmas with a line "
               "'=== LEMMA ==='. Also list EXCLUDED: claims shown false or approaches shown dead, one per line.",
-              a.verifier_model, out / "audit.md")
+              a.mid_model, out / "audit.md")
     lemmas = [s.strip() for s in aud.split("=== LEMMA ===")[1:] if len(s.strip()) > 50]
     def reverify(k):
         return agy(f"# LEMMA\n{lemmas[k]}\n\nYou are an adversarial verifier checking this lemma in isolation. "
