@@ -14,3 +14,7 @@ Leader protocol: docs/FAILOVER.md. Unchecked items = pending work (the watchdog 
 
 ## Budget notes
 - Gemini harness: carbon-high provers/verifiers, neon-medium summarizer/advisor.
+- Gemini quota is shared across all models and small (~4–5 long carbon-high calls per 5 h window).
+  Round 1 trimmed: conjC D1–D4 (D2 done), torsion D1–D2 (both drafts done), detexp D1–D2 (D2 done),
+  factP D3–D4. Provers/verifiers carbon-high, cross/audit carbon-medium, summarizer/advisor neon-low,
+  jobs=1, timeout 90 min. Expect ~1 run-round per day.

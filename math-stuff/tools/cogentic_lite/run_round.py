@@ -20,7 +20,7 @@ NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any 
            "write files, do not create plans or artifacts.\n\n")
 
 
-def agy(prompt, model, log, timeout=2400, tries=3, max_quota_wait_h=8):
+def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=8):
     """Cached (re-runs reuse finished calls) and quota-aware (sleeps until 'Resets in XhYm')."""
     if Path(log).exists():
         prev = Path(log).read_text()
@@ -67,7 +67,8 @@ def main():
     ap.add_argument("run"); ap.add_argument("round", type=int); ap.add_argument("directions")
     ap.add_argument("--prover-model", default="gemini-4-carbon-high")
     ap.add_argument("--verifier-model", default="gemini-4-carbon-high")
-    ap.add_argument("--light-model", default="gemini-4-neon-medium")
+    ap.add_argument("--light-model", default="gemini-4-neon-low")
+    ap.add_argument("--mid-model", default="gemini-4-carbon-medium")
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     run = Path(a.run); out = run / f"round_{a.round}"; out.mkdir(exist_ok=True)
@@ -117,7 +118,7 @@ def main():
     alld = "\n\n".join(f"# DRAFT {i}\n{t[:25000]}" for i, t in drafts.items())
     cross = agy(f"{common}\n{alld}\n\nYou are a cross-draft verifier. Read all drafts side by side. Find "
                 "shared blind spots, contradictions between drafts, and compare their strength. For each "
-                "draft output 'DRAFT <id>: ACCEPT|REJECT — reason'.", a.verifier_model, out / "cross.md")
+                "draft output 'DRAFT <id>: ACCEPT|REJECT — reason'.", a.mid_model, out / "cross.md")
 
     # 5. auditor: extract confirmed lemmas, re-verify each in isolation
     aud = agy(f"{common}\n" + "\n\n".join(f"# DRAFT {i}\n{drafts[i][:20000]}\n# VERDICT {i}\n{verdicts[i]}"
