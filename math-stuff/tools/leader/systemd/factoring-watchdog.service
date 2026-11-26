@@ -1,0 +1,8 @@
+[Unit]
+Description=factoring-in-p leader watchdog (Claude -> Gemini failover)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/claude-scratch/factoring-in-p
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -I %h/claude-scratch/factoring-in-p/tools/leader/watchdog.py

@@ -20,23 +20,39 @@ NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any 
            "write files, do not create plans or artifacts.\n\n")
 
 
-def agy(prompt, model, log, timeout=2400, tries=3):
+def agy(prompt, model, log, timeout=2400, tries=3, max_quota_wait_h=8):
+    """Cached (re-runs reuse finished calls) and quota-aware (sleeps until 'Resets in XhYm')."""
+    if Path(log).exists():
+        prev = Path(log).read_text()
+        if prev.strip() and prev.strip() != "AGY_FAILED":
+            return prev
     prompt = NOTOOLS + prompt
     if len(prompt) > MAXARG:
         prompt = prompt[:MAXARG] + "\n\n[TRUNCATED]"
     job = tempfile.mkdtemp(prefix="agyjob_", dir=WORK)
-    for t in range(tries):
+    t = waited = 0
+    while t < tries:
         try:
             r = subprocess.run([AGY, "-p", prompt, "--model", model, "--sandbox"], cwd=job,
                                capture_output=True, text=True, timeout=timeout)
             out = r.stdout.strip()
-            if r.returncode == 0 and len(out) > 0:
+            both = r.stdout + "\n" + r.stderr
+            if r.returncode == 0 and out and "RESOURCE_EXHAUSTED" not in both:
                 Path(log).write_text(out)
                 return out
-            Path(str(log) + f".err{t}").write_text(r.stdout + "\n---\n" + r.stderr)
+            Path(str(log) + f".err{t}").write_text(both)
+            m = re.search(r"Resets in (?:(\d+)h)?(?:(\d+)m)?", both)
+            if ("RESOURCE_EXHAUSTED" in both or "quota" in both.lower()) and m:
+                wait = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + 120
+                if waited + wait <= max_quota_wait_h * 3600:
+                    print(f"[agy] quota exhausted for {model}; sleeping {wait//60} min",
+                          file=sys.stderr, flush=True)
+                    time.sleep(wait); waited += wait
+                    continue  # quota waits don't consume a try
         except subprocess.TimeoutExpired:
             Path(str(log) + f".err{t}").write_text("timeout")
-        time.sleep(30 * (t + 1))
+        t += 1
+        time.sleep(30 * t)
     Path(log).write_text("AGY_FAILED")
     return "AGY_FAILED"
 
@@ -65,6 +81,8 @@ def main():
     def brief(d):
         if "(empty)" in record[:200]:
             b = f"Your direction: {d['claim']}"
+            (out / f"{d['id']}.briefing.md").write_text(b)
+            return b
         else:
             b = agy(f"{common}\n# RECORD OF ATTEMPTS\n{record}\n\nYou are a summarizer. Write a briefing "
                     f"(<= 900 words) for a prover assigned this direction: {d['claim']}\nSelect the most "
