@@ -80,7 +80,7 @@ def main():
 
     # 1. briefings (skip summarizer when there is no history)
     def brief(d):
-        if "(empty)" in record[:200]:
+        if "## [round" not in record:
             b = f"Your direction: {d['claim']}"
             (out / f"{d['id']}.briefing.md").write_text(b)
             return b
@@ -109,19 +109,26 @@ def main():
                "VERDICT: ACCEPT | REJECT\nFATAL: ...\nSERIOUS: ...\nMINOR: ...\n"
                "CONFIRMED LEMMAS: (lemmas inside the draft that are correct even if the draft fails, stated "
                "self-contained)\n")
+    claim = {d["id"]: d["claim"] for d in dirs}
     def verify(i):
-        return agy(f"{common}\n# DRAFT {i}\n{drafts[i]}\n\n{VPROMPT}", a.verifier_model,
+        return agy(f"{common}\n# THIS DRAFT'S ASSIGNED DIRECTION (judge scope against this, not the whole "
+                   f"problem)\n{claim[i]}\n\n# DRAFT {i}\n{drafts[i]}\n\n{VPROMPT}", a.verifier_model,
                    out / f"{i}.verdict.md")
     verdicts = dict(zip(drafts, pool.map(verify, drafts)))
 
     # 4. cross-draft verification
-    alld = "\n\n".join(f"# DRAFT {i}\n{t[:25000]}" for i, t in drafts.items())
+    per = max(8000, (MAXARG - len(common) - 4000) // max(1, len(drafts)))
+    def excerpt(t):
+        return t if len(t) <= per else (t[:per] + f"\n\n[EXCERPT ENDS: harness cut the draft at {per} of "
+                                        f"{len(t)} chars; the cut is NOT a defect of the draft]")
+    alld = "\n\n".join(f"# DRAFT {i} (assigned direction: {claim[i]})\n{excerpt(t)}" for i, t in drafts.items())
     cross = agy(f"{common}\n{alld}\n\nYou are a cross-draft verifier. Read all drafts side by side. Find "
-                "shared blind spots, contradictions between drafts, and compare their strength. For each "
+                "shared blind spots, contradictions between drafts, and compare their strength. Judge each draft against "
+                "its own assigned direction; per-draft verdicts are given separately. For each "
                 "draft output 'DRAFT <id>: ACCEPT|REJECT — reason'.", a.mid_model, out / "cross.md")
 
     # 5. auditor: extract confirmed lemmas, re-verify each in isolation
-    aud = agy(f"{common}\n" + "\n\n".join(f"# DRAFT {i}\n{drafts[i][:20000]}\n# VERDICT {i}\n{verdicts[i]}"
+    aud = agy(f"{common}\n" + "\n\n".join(f"# DRAFT {i}\n{excerpt(drafts[i])}\n# VERDICT {i}\n{verdicts[i]}"
                                          for i in drafts) +
               "\n\nYou are an auditor. Extract lemmas that verifiers confirmed (even inside rejected drafts). "
               "Rewrite each as a fully self-contained statement with its proof. Separate lemmas with a line "
@@ -139,6 +146,13 @@ def main():
     # 6. record + ledger
     acc_drafts = [i for i in drafts if re.search(r"VERDICT:\s*\**ACCEPT", verdicts[i])
                   and re.search(rf"DRAFT {i}:\s*\**ACCEPT", cross)]
+    def strip_round(path, k):
+        """Make re-runs idempotent: drop entries previously written for round k."""
+        txt = rd(path)
+        txt = re.sub(rf"\n## \[round {k}\][^\n]*\n.*?(?=\n## \[round |\n- \[round |\Z)", "", txt, flags=re.S)
+        txt = re.sub(rf"\n- \[round {k}\] EXCLUDED:[^\n]*", "", txt)
+        Path(path).write_text(txt)
+    strip_round(run / "ledger.md", a.round); strip_round(run / "record.md", a.round)
     with open(run / "ledger.md", "a") as f:
         for L in accepted:
             f.write(f"\n## [round {a.round}] lemma\n{L}\n")
