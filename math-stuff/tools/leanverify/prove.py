@@ -21,7 +21,21 @@ FIX = ("The proof above failed to compile. Lean reported:\n\n```\n{}\n```\n\n"
        "Revise the proof so that it compiles. Output the complete corrected Lean 4 code in one ```lean4 block.")
 
 
+def chat_agy(model, messages):
+    """Backend for frontier models via agy (text only, sandboxed job dir). model = 'agy:<id>'."""
+    import tempfile
+    job = tempfile.mkdtemp(prefix="agyjob_", dir=os.path.expanduser("~/claude-scratch/gemini-work"))
+    convo = "\n\n".join(f"[{m['role'].upper()}]\n{m['content']}" for m in messages)
+    prompt = ("Answer in plain text only; do not use tools or files. You are writing Lean 4 + Mathlib "
+              "(current version, Lean 4.37). Continue this conversation as the ASSISTANT.\n\n" + convo)
+    r = subprocess.run([os.path.expanduser("~/.local/bin/agy"), "-p", prompt, "--model", model[4:], "--sandbox"],
+                       cwd=job, capture_output=True, text=True, timeout=5400)
+    return r.stdout
+
+
 def chat(url, model, messages, max_tokens=20000, temperature=0.8):
+    if model.startswith("agy:"):
+        return chat_agy(model, messages)
     body = json.dumps({"model": model, "messages": messages, "max_tokens": max_tokens,
                        "temperature": temperature, "top_p": 0.95}).encode()
     req = urllib.request.Request(url + "/chat/completions", data=body,
