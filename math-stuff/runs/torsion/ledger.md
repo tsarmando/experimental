@@ -2,6 +2,7 @@
 
 (empty)
 
+
 ## [round 1] lemma
 ### Lemma D1.2 (Explicit Upper Bound on the Half-Hurwitz Kronecker Class Number $H_*(\Delta)$)
 

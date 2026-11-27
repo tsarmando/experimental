@@ -20,7 +20,7 @@ NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any 
            "write files, do not create plans or artifacts.\n\n")
 
 
-def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=8):
+def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
     """Cached (re-runs reuse finished calls) and quota-aware (sleeps until 'Resets in XhYm')."""
     if Path(log).exists():
         prev = Path(log).read_text()

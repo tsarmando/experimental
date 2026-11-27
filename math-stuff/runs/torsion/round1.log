@@ -1,1 +1,2 @@
 [agy] quota exhausted for gemini-4-carbon-high; sleeping 117 min
+{"round": 1, "drafts": 2, "accepted_drafts": [], "verdicts": {"D1": "REJECT", "D2": "ACCEPT"}, "lemmas_extracted": 14, "lemmas_accepted": 10, "excluded": 1, "agy_failures": 0}
