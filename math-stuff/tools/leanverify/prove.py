@@ -10,7 +10,8 @@ import argparse, json, os, re, subprocess, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-PROJ = Path(__file__).resolve().parents[2] / "lean" / "TorsionLean"
+PROJ = Path(os.environ.get("LEANVERIFY_PROJ", os.path.expanduser("~/claude-scratch/venvs/mathlib4-v49")))
+# Prover models are trained on Lean 4.9 + its Mathlib (DeepSeek-Prover-V1.5 pin 2f65ba7, official upstream).
 LAKE = os.path.expanduser("~/.elan/bin/lake")
 PROMPT = ("Complete the following Lean 4 code:\n\n```lean4\n{}```\n\n"
           "Before producing the Lean 4 code to formally prove the given theorem, provide a detailed proof plan "
@@ -20,7 +21,7 @@ FIX = ("The proof above failed to compile. Lean reported:\n\n```\n{}\n```\n\n"
        "Revise the proof so that it compiles. Output the complete corrected Lean 4 code in one ```lean4 block.")
 
 
-def chat(url, model, messages, max_tokens=24000, temperature=0.8):
+def chat(url, model, messages, max_tokens=20000, temperature=0.8):
     body = json.dumps({"model": model, "messages": messages, "max_tokens": max_tokens,
                        "temperature": temperature, "top_p": 0.95}).encode()
     req = urllib.request.Request(url + "/chat/completions", data=body,
@@ -29,9 +30,14 @@ def chat(url, model, messages, max_tokens=24000, temperature=0.8):
         return json.load(r)["choices"][0]["message"]["content"]
 
 
-def extract(text):
+def extract(text, preamble=""):
     blocks = re.findall(r"```lean4?\n(.*?)```", text, re.S)
-    return blocks[-1] if blocks else None
+    if not blocks:
+        return None
+    code = blocks[-1]
+    if "import " not in code:          # model often omits the header; reuse the statement's preamble
+        code = preamble + "\n" + code
+    return code
 
 
 def check(code, tag, workdir):
@@ -55,6 +61,8 @@ def main():
     a = ap.parse_args()
     stmt = Path(a.statement).read_text(); out = Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    m = re.search(r"^(theorem|lemma|example)\b", stmt, re.M)
+    preamble = stmt[:m.start()] if m else "import Mathlib\n"
     ok0, msg0 = check(stmt, "statement", out)
     if "error" in msg0:
         res = {"status": "bad_statement", "lean": msg0[:2000]}
@@ -64,7 +72,9 @@ def main():
     history = []
     for rnd in range(a.rounds + 1):
         replies = list(gen.map(lambda c: chat(a.url, a.model, c), convs))
-        codes = [extract(r) for r in replies]
+        for i, r in enumerate(replies):
+            (out / f"r{rnd}_s{i}.reply.txt").write_text(r)
+        codes = [extract(r, preamble) for r in replies]
         checks = list(lean.map(lambda ic: (check(ic[1], f"r{rnd}_s{ic[0]}", out) if ic[1] else (False, "no lean4 block")),
                                enumerate(codes)))
         for i, ((ok, msg), code) in enumerate(zip(checks, codes)):
