@@ -14,7 +14,7 @@ import lease as L
 from run_round import agy
 
 ROOT = L.ROOT
-MODEL = "gemini-4-carbon-high"
+MODEL = "gemini-4-carbon-high"  # falls back to claude-opus-5-5-high, then gpt-oss, via run_round.agy
 ROUNDS_PER_DAY, CALLS_PER_DAY, BACKOFF_H, MAX_FAILS = 4, 150, 3, 3
 ACTIONS = {"run_round", "spot_check", "review", "state", "close_run", "wait", "stop"}
 

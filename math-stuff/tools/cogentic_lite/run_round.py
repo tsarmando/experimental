@@ -16,6 +16,14 @@ from pathlib import Path
 AGY = os.path.expanduser("~/.local/bin/agy")
 WORK = Path(os.path.expanduser("~/claude-scratch/gemini-work"))
 MAXARG = 120_000
+# When a model's quota is out for more than FALLBACK_AFTER_S, switch to an equivalent model with its own quota.
+FALLBACK = {"gemini-4-carbon-high": "claude-opus-5-5-high", "gemini-4-carbon-medium": "claude-opus-5-5-medium",
+            "gemini-4-carbon-low": "claude-sonnet-5-5-medium", "gemini-4-neon-high": "claude-sonnet-5-5-high",
+            "gemini-4-neon-medium": "claude-sonnet-5-5-medium", "gemini-4-neon-low": "claude-sonnet-5-5-low",
+            "claude-opus-5-5-high": "gpt-oss-120b-medium", "claude-sonnet-5-5-high": "gpt-oss-120b-medium",
+            "claude-sonnet-5-5-medium": "gpt-oss-120b-medium", "claude-sonnet-5-5-low": "gpt-oss-120b-medium",
+            "claude-opus-5-5-medium": "gpt-oss-120b-medium"}
+FALLBACK_AFTER_S = 3600
 NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any tools, do not read or "
            "write files, do not create plans or artifacts.\n\n")
 
@@ -39,11 +47,17 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
             both = r.stdout + "\n" + r.stderr
             if r.returncode == 0 and out and "RESOURCE_EXHAUSTED" not in both:
                 Path(log).write_text(out)
+                Path(str(log) + ".model").write_text(model)
                 return out
             Path(str(log) + f".err{t}").write_text(both)
             m = re.search(r"Resets in (?:(\d+)h)?(?:(\d+)m)?", both)
             if ("RESOURCE_EXHAUSTED" in both or "quota" in both.lower()) and m:
                 wait = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + 120
+                if wait > FALLBACK_AFTER_S and model in FALLBACK:
+                    print(f"[agy] quota out for {model} ({wait//3600} h); falling back to {FALLBACK[model]}",
+                          file=sys.stderr, flush=True)
+                    model = FALLBACK[model]
+                    continue
                 if waited + wait <= max_quota_wait_h * 3600:
                     print(f"[agy] quota exhausted for {model}; sleeping {wait//60} min",
                           file=sys.stderr, flush=True)
