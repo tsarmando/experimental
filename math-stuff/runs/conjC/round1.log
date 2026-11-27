@@ -1,1 +1,4 @@
-[agy] quota exhausted for gemini-4-carbon-medium; sleeping 8873 min
+[agy] quota out for gemini-4-carbon-medium (146 h); falling back to claude-opus-5-5-medium
+[agy] quota out for gemini-4-carbon-medium (146 h); falling back to claude-opus-5-5-medium
+[agy] quota out for gemini-4-neon-low (146 h); falling back to claude-sonnet-5-5-low
+{"round": 1, "drafts": 4, "accepted_drafts": [], "verdicts": {"D1": "REJECT", "D2": "REJECT", "D3": "REJECT", "D4": "REJECT"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 0}
