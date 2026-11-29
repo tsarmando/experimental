@@ -28,12 +28,65 @@ NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any 
            "write files, do not create plans or artifacts.\n\n")
 
 
+_USAGE = {"t": 0, "data": {}}
+
+
+def pool_of(model):
+    return "Gemini Models" if model.startswith("gemini") else "Claude and GPT models"
+
+
+def agy_usage(max_age_s=600):
+    """Remaining quota per pool via `agy -p /usage` (0 tokens; see the agy-quota skill). Cached for max_age_s.
+    Returns {pool: (min remaining fraction over its live buckets, earliest reset epoch or None)}; {} on failure."""
+    if time.time() - _USAGE["t"] < max_age_s:
+        return _USAGE["data"]
+    from datetime import datetime
+    data = {}
+    try:
+        job = tempfile.mkdtemp(prefix="agyjob_", dir=WORK)
+        r = subprocess.run([AGY, "-p", "/usage", "--output-format", "json"], cwd=job, capture_output=True,
+                           text=True, timeout=120, env={**os.environ, "AGY_CLI_DISABLE_AUTO_UPDATE": "1"})
+        d = json.loads(r.stdout[r.stdout.index("{"):])
+        for g in d["command"]["data"]["groups"]:
+            fr, rs = [], []
+            for b in g["buckets"]:
+                if isinstance(b.get("remaining_fraction"), (int, float)):
+                    fr.append(b["remaining_fraction"])
+                    if b.get("reset_time"):
+                        rs.append(datetime.fromisoformat(b["reset_time"].replace("Z", "+00:00")).timestamp())
+            if fr:
+                data[g["name"]] = (min(fr), min(rs) if rs else None)
+    except Exception as e:
+        print(f"[agy] /usage check failed: {e}", file=sys.stderr, flush=True)
+    _USAGE.update(t=time.time(), data=data)
+    return data
+
+
+def pick_model(model, min_fraction=0.02):
+    """Walk the FALLBACK chain past models whose pool is (nearly) empty and won't reset within FALLBACK_AFTER_S."""
+    seen = set()
+    while model not in seen:
+        seen.add(model)
+        u = agy_usage().get(pool_of(model))
+        if u is None or u[0] > min_fraction:
+            return model
+        if u[1] is not None and u[1] - time.time() < FALLBACK_AFTER_S:
+            return model                      # resets soon: let agy()'s quota wait handle it
+        if model not in FALLBACK:
+            return model
+        print(f"[agy] {pool_of(model)} quota at {u[0]:.0%}; preflight switch {model} -> {FALLBACK[model]}",
+              file=sys.stderr, flush=True)
+        model = FALLBACK[model]
+    return model
+
+
 def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
     """Cached (re-runs reuse finished calls) and quota-aware (sleeps until 'Resets in XhYm')."""
     if Path(log).exists():
         prev = Path(log).read_text()
         if prev.strip() and prev.strip() != "AGY_FAILED":
             return prev
+    model = pick_model(model)
     prompt = NOTOOLS + prompt
     if len(prompt) > MAXARG:
         prompt = prompt[:MAXARG] + "\n\n[TRUNCATED]"
@@ -50,6 +103,7 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
                 Path(str(log) + ".model").write_text(model)
                 return out
             Path(str(log) + f".err{t}").write_text(both)
+            _USAGE["t"] = 0
             m = re.search(r"Resets in (?:(\d+)h)?(?:(\d+)m)?", both)
             if ("RESOURCE_EXHAUSTED" in both or "quota" in both.lower()) and m:
                 wait = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + 120
