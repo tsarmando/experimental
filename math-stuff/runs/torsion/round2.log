@@ -1,3 +1,0 @@
-[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
-[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
-[agy] quota exhausted for gpt-oss-120b-medium; sleeping 6474 min

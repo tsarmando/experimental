@@ -16,7 +16,8 @@ import lease as L
 ROOT = L.ROOT
 STATE = ROOT / "ORCHESTRATOR_STATE.md"
 MIN_RESET_H = float(os.environ.get("FAILOVER_MIN_RESET_H", "6"))
-UNPARSED_H = 12  # rate-limited but reset time unparseable: lead this long, then re-probe
+UNPARSED_H = 12
+PROBE_OK_TTL_H = float(os.environ.get("FAILOVER_PROBE_OK_TTL_H", "3"))  # rate-limited but reset time unparseable: lead this long, then re-probe
 
 
 def pending_work():
@@ -75,9 +76,13 @@ def main():
         return
     if not pending_work():
         return
+    pf = L.D / "last_probe_ok"
+    if pf.exists() and (now.timestamp() - pf.stat().st_mtime) < PROBE_OK_TTL_H * 3600:
+        return  # Claude answered recently; don't spend tokens re-probing every 30 min
     out = probe()
     if re.search(r"^\s*OK\s*$", out, re.M) and "limit" not in out.lower():
-        L.event("watchdog: lease expired but Claude probe OK (user idle) — no failover"); return
+        L.event("watchdog: lease expired but Claude probe OK (user idle) — no failover")
+        (L.D / "last_probe_ok").touch(); return
     if re.search(r"limit|rate.?limit|429", out, re.I):
         reset = parse_reset(out, now)
         if reset is not None and reset - now < timedelta(hours=MIN_RESET_H):

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Failover drill on a scratch lease dir. Never calls claude or gemini.
 set -u; cd "$(dirname "$0")/../../.."
-export LEADER_DIR=$(mktemp -d) FAILOVER_NO_START=1
+export LEADER_DIR=$(mktemp -d) FAILOVER_NO_START=1 FAILOVER_PROBE_OK_TTL_H=0
 L="python3 -I tools/leader/lease.py"; W="python3 -I tools/leader/watchdog.py"
 ok(){ echo "PASS $1"; }; bad(){ echo "FAIL $1"; FAILS=1; }; FAILS=0
 leader(){ $L status | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d["leader"],d["epoch"])'; }
