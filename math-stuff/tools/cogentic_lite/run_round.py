@@ -86,6 +86,7 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
         prev = Path(log).read_text()
         if prev.strip() and prev.strip() != "AGY_FAILED":
             return prev
+    orig_model = model
     model = pick_model(model)
     prompt = NOTOOLS + prompt
     if len(prompt) > MAXARG:
@@ -115,7 +116,12 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
                 if waited + wait <= max_quota_wait_h * 3600:
                     print(f"[agy] quota exhausted for {model}; sleeping {wait//60} min",
                           file=sys.stderr, flush=True)
-                    time.sleep(wait); waited += wait
+                    # sleep in short steps and re-walk the chain from the original model, so a pool
+                    # higher in the chain that resets earlier is picked up (bug seen 2026-11-29..12-03)
+                    step = min(wait, 1800)
+                    time.sleep(step); waited += step
+                    _USAGE["t"] = 0
+                    model = pick_model(orig_model)
                     continue  # quota waits don't consume a try
         except subprocess.TimeoutExpired:
             Path(str(log) + f".err{t}").write_text("timeout")
