@@ -25,16 +25,37 @@ fatal objection: 1. **Proposition 2 is false as stated, contains unedited scratc
 draft: round_1/D4.draft.md
 
 ## [round 2] D1: Repair round-1 draft D3 (runs/conjC/round_1/D3.draft.md, Theorems C1/C2): delete the unused hypothesis c0(2A)^t <= E, prove or remove Remark 4.2, and improve the all-N constant beyond (8/9)^{1/3} by u
-verdict: ?; cross: REJECT
-fatal objection: n/a
+verdict: REJECT; cross: REJECT
+fatal objection: **
+
+In the proof of Lemma 3(a), the draft says: "if $\tilde\ell_E=t\tilde A\ge n^{1/2}$, then $\ell_E\ge\tfrac12\tilde\ell_E$". Lemma 3(b) likewise asserts "Note $\tilde\ell_E<4L$" and uses it in its fourth bullet. Both statements are false in the model as now defined. They held only under the hypothesis $c_0(2A)^t\le E$, which this draft was told to delete.
+
+- **Counterexample:** take $t=2$, $A=e^{n}$, $s=1$, and let $\mathcal S$ be a single element of the box. Then $E=1$ is allowed, (N1$_r$) holds trivially, $\ell_E=0$, and $\tilde\ell_E\approx2n$.
+- **Consequence:** Lemma 3(a) and 3(b), as 
 draft: round_2/D1.draft.md
 
 ## [round 2] D2: Close the gap between the lower bound and Coppersmith's MNFS constant 1.9019 inside M_r: either prove a lower bound c >= 1.9019 - eps for non-exceptional N, or exhibit an explicit algorithm in M_r (pa
-verdict: ?; cross: REJECT
-fatal objection: n/a
+verdict: ACCEPT; cross: ACCEPT
+fatal objection: ** none. I looked specifically for a false step on the path to Theorem 1 and found none:
+
+- **Optimisation.** I recomputed it.
+  - The binding constraint is $\tfrac92 z^2(c-z)^3\ge c^2$, maximised at $z=\tfrac25c$, which gives $c^3\ge 3125/486$ and $c_*\approx1.85954$.
+  - The parameter values check numerically: $\delta_*=(12/5)^{1/3}=\tfrac{18}{25}c_*\approx1.3389$, $\beta_0=\tfrac35c_*\approx1.1157$, $\tfrac1{3\delta_*\beta_0}=\tfrac3{25}c_*\approx0.2231$, $\mu_1\approx1.9917$, $\beta_1=\mu_1/(3z)=\tfrac{12}{25}c_*\approx0.8926$.
+  - Under the $\lambda$-scaling, $1/(3\delta\beta_0)=\lambda^{
 draft: round_2/D2.draft.md
 
 ## [round 2] D3: Robustness: extend Theorem C1 to sieved sets that are not boxes (arbitrary sets of small-height polynomials), replacing the box assumption in (N1_r) by a lattice-point / Mahler-measure counting argume
-verdict: ?; cross: REJECT
-fatal objection: n/a
+verdict: ACCEPT; cross: ACCEPT
+fatal objection: none
+
+I checked these steps line by line and found no false statement in the chain to Theorem C1-set:
+
+- Lemma 1 → Lemmas 2–5 → Lemma 6 → small/large split → (ND) → optimisation.
+
+## SERIOUS
+
+**1. The comparison with Theorem A is explained wrongly.** The draft says its constant is below (32/9)^{1/3} "since an arbitrary 𝒮 may consist only of the smallest-norm elements of a box". This is unsubstantiated, and the draft's own lemmas suggest it is false.
+
+- Corollary 5′ gives, for all but E/ω + 2Π elements, ln|N_iN_j| ≥ (D/2)(ln E − ln(768ωΠ)) + n/(D−1).
+- That is the same shape as box-(N1) at t = 
 draft: round_2/D3.draft.md

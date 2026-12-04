@@ -13,3 +13,24 @@ GPU KV cache ≈ 35k tokens ⇒ ~1 long sequence at a time.
 Lessons: wrapper must re-add the statement preamble (model omits imports); version pin matters (model writes
 Lean 4.9 syntax, e.g. `∑ i in s`). Competition-trained 8B provers need a proof plan or smaller lemmas for
 research-style statements.
+
+## Result (2026-12-04): Claude Opus 5.5 via agy proved `torsion_core`
+
+| prover | budget | result |
+|---|---|---|
+| Goedel-Prover-V2-8B (local GPU, Lean 4.9) | 4×2, then 8×3 with an informal proof plan | failed (32 attempts, 39 min) |
+| **claude-opus-5-5-high via `agy` (Lean 4.37)** | 2 samples × 3 fixes | **proved, 146 s, first attempt** |
+
+Verified by me, not just by the loop:
+- compiles under `lake env lean` with only two unreachable-tactic linter warnings;
+- no `sorry`, `admit` or `native_decide`;
+- `#print axioms torsion_core` → `[propext, Classical.choice, Quot.sound]` (the three standard axioms only);
+- **statement audit:** the theorem header in the proof is byte-identical (modulo whitespace) to the posed
+  statement, so it proved the intended claim and did not weaken it. This is the same check that matters for
+  any machine-checked claim — compiling is necessary but not sufficient.
+Its proof is 84 lines vs my 100, same structure (split at Y, bound large-torsion terms by 1, fibre-count the
+attainable group orders). Saved as `lean/TorsionLean/TorsionLean/CoreOpus.lean`.
+
+**Division of labour that follows:** frontier model (Opus/Gemini via agy) writes Lean for research-style
+lemmas; the local 8B model is useful only for small routine sub-steps; Lean decides. Statement formalization
+stays with me or a frontier model — it is the step where an error would silently invalidate everything.

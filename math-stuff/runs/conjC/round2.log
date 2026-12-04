@@ -1,0 +1,11 @@
+[agy] quota out for gemini-4-carbon-high (3 h); falling back to claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] quota exhausted for gemini-4-neon-low; sleeping 165 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 135 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 105 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 75 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 45 min
