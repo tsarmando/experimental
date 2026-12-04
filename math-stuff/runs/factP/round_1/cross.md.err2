@@ -1,3 +1,23 @@
 
-error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 149h59m2s.
-AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 149h59m2s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"ea1ef11d-3e3b-4849-aaa7-9c0ae0e32977-1"}
+error: invalid model selection (--model "gpt-oss-120b-medium" --effort ""): model gpt-oss-120b-medium is not recognized as a known model or custom model in settings
+Available models:
+  Gemini 4 Neon (High)
+  Gemini 4 Neon (XHigh)
+  Gemini 4 Neon (Medium)
+  Gemini 4 Neon (Low)
+  Gemini 4 Carbon (Medium)
+  Gemini 4 Carbon (High)
+  Gemini 4 Carbon (Low)
+  Gemini 4 Hydrogen (High)
+  Gemini 4 Hydrogen (XHigh)
+  Gemini 4 Hydrogen (Medium)
+  Gemini 4 Hydrogen (Low)
+  Orchestrator (Neon)
+  Orchestrator (Carbon)
+  Orchestrator (Argon)
+  Claude Opus 5.5 (Low)
+  Claude Opus 5.5 (Medium)
+  Claude Opus 5.5 (High)
+  Claude Sonnet 5.5 (Low)
+  Claude Sonnet 5.5 (Medium)
+  Claude Sonnet 5.5 (High)

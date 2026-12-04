@@ -1,0 +1,5 @@
+[agy] quota out for gemini-4-carbon-high (3 h); falling back to claude-opus-5-5-high
+[agy] quota out for claude-opus-5-5-high (6 h); falling back to gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-low -> claude-sonnet-5-5-low
+[agy] Claude and GPT models quota at 0%; preflight switch claude-sonnet-5-5-low -> gpt-oss-120b-medium
+{"round": 2, "drafts": 3, "accepted_drafts": ["D2"], "verdicts": {"D1": "REJECT", "D2": "ACCEPT", "D3": "?"}, "lemmas_extracted": 21, "lemmas_accepted": 9, "excluded": 2, "agy_failures": 2}

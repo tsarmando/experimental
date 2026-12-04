@@ -1,0 +1,29 @@
+VERDICT: REJECT
+
+### Reasons
+
+1. **The "Sharper constants" clause is unproved, contains undefined/unquantified objects, is grammatically ambiguous, and is mathematically false if $\mathcal E_\beta$ is an $X$-independent constant (Statement & Step 4).**
+   - **Undefined and unquantified symbols:** $\Lambda$, $A$, and $\mathcal E_\beta$ are never defined or quantified in either the statement or the proof (for example, if $\Lambda \le 0$, then $s \le \Lambda(\log X)^A$ contradicts $s > 0$).
+   - **Missing derivation in Step 4:** Step 4 consists solely of "$3\cdot 150\cdot 3 = 1350$, and for M1 and ECM′ the weight ratio of L2(iii) is $< 1.013$." It never mentions $\beta \in (0,1)$, never sets $B = 1/\beta$, never uses the hypothesis $s \le \Lambda(\log X)^A$, and never derives $\mathcal E_\beta X^{-\beta}$ from $X^{-1/B}\exp(B B_{1-1/B} y^{1/B})$. Even if $\mathcal E_\beta$ were an unstated shorthand for $\exp\!\big(\beta^{-1} B_{1-\beta} \max(2\cdot 10^5, 7\Lambda(\log X)^A)^\beta\big)$, replacing $y = \max(2\cdot 10^5, 7s)$ by that upper bound requires $B_{1-\beta} \ge 0$, which is neither stated nor cited.
+   - **Falsehood if $\mathcal E_\beta$ is a constant independent of $X$:** Calling this section "Sharper constants" and indexing $\mathcal E_\beta$ only by $\beta$ implies $\mathcal E_\beta$ does not grow with $X$ (depending at most on $\beta, \Lambda, A$). That claim is false:
+     - Within the proof's own Rankin bound at $B = 1/\beta$ (forced by Step 4's unshifted constant $3\cdot 150\cdot 3 = 1350$ via $(3X)^{1-\beta}/X = 3^{1-\beta}X^{-\beta} < 3X^{-\beta}$), the remaining factor $\exp(\beta^{-1} B_{1-\beta} y^\beta)$ diverges as $\exp(c(\log X)^{\beta A}) \to \infty$ as $X \to \infty$ when $s = \Lambda(\log X)^A$ with $\Lambda, A > 0$ (note $B_{1-\beta} > 0$ is forced by D1.5 at $3X = y$, since $\Psi(y,y) = \lfloor y \rfloor$).
+     - Independently of the proof method, for $A > 1$ and $\beta \in (1/A, 1)$ (e.g., $A = 2$, $\Lambda = 1$, $\beta = 3/4$), taking $K = \operatorname{lcm}(1,\dots,B_1) \le 2^s$ with $B_1 \asymp s = (\log X)^2$ in M2 yields a true average success probability over $p \in (X, 2X]$ of at least $\Psi(X, B_1)/X \cdot X^{o(1)} = X^{-1/2 + o(1)}$, which asymptotically exceeds $1350\log(2X)(\log 8X + 2)^3 \mathcal E_{3/4} X^{-3/4}$ for any $X$-independent $\mathcal E_{3/4}$.
+   - **Ambiguous target quantity:** "Sharper constants, with $\beta\in(0,1)$..." is a sentence fragment placed immediately after the *flat averaging* sentence ($9F_B$ and $6F_B$). It does not specify whether the $1350$ and $1368$ bounds apply to the per-prime average over $[X,2X]$ / $(X,2X]$ or to flat averaging (for flat averaging, omitting the factor $9$ loses the $|\Omega_p|$ variation across $[X, 2X]$, up to $\approx 4$ in M2/M2\* and $\approx 8$ in M1).
+
+2. **Model M2\* is completely unproved in the $1350$ bound (Statement vs. Steps 1 & 4).**
+   - The statement claims the sharper constant $1350$ for both **M2 and M2\***.
+   - However, Step 1 establishes the factor $3$ **only for M2** ("L6 gives a factor $10$ (and $3$ for M2: $\Pr_{M2}\le \dots = 3\mu_p$)"), and Step 4 mentions only $3\cdot 150\cdot 3 = 1350$, M1, and ECM′.
+   - **M2\* never appears anywhere in the proof.** Nothing justifies $\Pr_{M2^*} \le 3\mu_p$ or $\Pr_{M2^*} \le \Pr_{M2}$; L6's general factor $10$ yields $4500$, not $1350$, and passing from a model to its `*` variant is clearly not automatic since M1\* is excluded from the $1368$ bound.
+
+3. **Unjustified deduction of $1368$ for M1 and ECM′ (Step 4).**
+   - Step 4 asserts only that "for M1 and ECM′ the weight ratio of L2(iii) is $< 1.013$" (presumably using $1350 \times 1.013 = 1367.55 \le 1368$, which is not written out).
+   - It never states *what* L2(iii)'s weight ratio multiplies or why $\Pr_{M1} \le 1.013 \cdot 3\mu_p$ and $\Pr_{\text{ECM}'} \le 1.013 \cdot 3\mu_p$ hold for all primes $p \in [X,2X]$. Step 1 only states $3\mu_p$ as an *upper bound* on $\Pr_{M2}$ (not an equality, and for a different curve model than ECM′), without citing a refined version of L6 that bounds M1 and ECM′ by $(\text{weight ratio})\times 3\mu_p$. Nor does Step 4 check why L2(iii)'s ratio is $< 1.013$ for all $p \ge X \ge 10^5$.
+
+4. **Reliance on unexported internals of another proof (Step 2).**
+   - When $X$ is prime, restricting from $[X, 2X]$ to $(X, 2X]$ decreases $|\mathcal P|$ by $1$, so D1.4's normalised bound $\frac{1}{|\mathcal P|}\sum_p \mu_p \le 150\dots$ cannot directly preserve the constant $150$.
+   - To bypass this, Step 2 reaches inside **"the proof of D1.4"** for an unstated pre-normalisation bound $\sum_p \mu_p \le 20(\log 8X + 2)^3\Psi$ and $\mu_p \ge 0$ (which gives $20 \cdot 5 = 100 \le 150$ via D1.3(3)). Depending on unexported internal steps of D1.4's proof rather than its statement cannot be verified modularly.
+
+5. **Undefined / malformed notation and unchecked external hypotheses (Steps 1, 3, 5).**
+   - **Step 1 & Statement:** The expression $\frac{1}{p(p-1)}\sum_t 3(p-1)H_*\gcd/n = 3\mu_p$ leaves $H_*$, $n$, $\mu_p$, the summation domain of $t$, and the bare operator `\gcd` **with no arguments** undefined; the statement also omits whether $K$ (and $s$) must be integers in $1 \le K \le 2^s$.
+   - **Step 3 & Statement:** Step 3 writes $B_\alpha$ without defining $\alpha = 1 - 1/B$, and $B_{1-1/B}$ in $F_B$ is undefined in L9 (while overloading the symbol $B$).
+   - **Step 5:** "Apply L7" does not verify that L7 applies to *both* $[X, 2X]$ and $(X, 2X]$, nor that "each model of L6" matches the seven models (M1, M1\*, M2, M2\*, M3, ECM′ at $9F_B$, and M4 at $6F_B$) under $X \ge 10^5$.

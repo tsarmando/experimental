@@ -1,0 +1,25 @@
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-low -> claude-sonnet-5-5-low
+[agy] Claude and GPT models quota at 0%; preflight switch claude-sonnet-5-5-low -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-low -> claude-sonnet-5-5-low
+[agy] Claude and GPT models quota at 0%; preflight switch claude-sonnet-5-5-low -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-low -> claude-sonnet-5-5-low
+[agy] Claude and GPT models quota at 0%; preflight switch claude-sonnet-5-5-low -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gpt-oss-120b-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-low -> claude-sonnet-5-5-low
+[agy] Claude and GPT models quota at 0%; preflight switch claude-sonnet-5-5-low -> gpt-oss-120b-medium
+{"round": 2, "drafts": 3, "accepted_drafts": [], "verdicts": {"D1": "?", "D2": "?", "D3": "?"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 12}

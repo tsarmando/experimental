@@ -23,3 +23,18 @@ fatal objection: 1. **Proposition 2 is false as stated, contains unedited scratc
    - *Counterexamples to the stated Proposition 2:* Proposition 2 assumes only that $\mathcal{B}$ is a non-degenerate box as in §1 ($\min(X_0, X_{t-1}) \ge 1$, where $X_j = A s^{j-(t-1)/2}$) with $A/d \to \infty$ and $\omega_N \to \infty$, $\omega_N = o(\ln A)$, and claims all but $O(E/\omega_N) = o(E)$ elements satisfy $N(a) \ne 0$ and $\ln|N(a)| \ge d\ln A + (t-1)h - \omega_N d$.
      - For $d = 1$, $f(x) = x$, $t = 2$, $A = M \
 draft: round_1/D4.draft.md
+
+## [round 2] D1: Repair round-1 draft D3 (runs/conjC/round_1/D3.draft.md, Theorems C1/C2): delete the unused hypothesis c0(2A)^t <= E, prove or remove Remark 4.2, and improve the all-N constant beyond (8/9)^{1/3} by u
+verdict: ?; cross: REJECT
+fatal objection: n/a
+draft: round_2/D1.draft.md
+
+## [round 2] D2: Close the gap between the lower bound and Coppersmith's MNFS constant 1.9019 inside M_r: either prove a lower bound c >= 1.9019 - eps for non-exceptional N, or exhibit an explicit algorithm in M_r (pa
+verdict: ?; cross: REJECT
+fatal objection: n/a
+draft: round_2/D2.draft.md
+
+## [round 2] D3: Robustness: extend Theorem C1 to sieved sets that are not boxes (arbitrary sets of small-height polynomials), replacing the box assumption in (N1_r) by a lattice-point / Mahler-measure counting argume
+verdict: ?; cross: REJECT
+fatal objection: n/a
+draft: round_2/D3.draft.md

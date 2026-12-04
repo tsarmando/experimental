@@ -16,13 +16,44 @@ from pathlib import Path
 AGY = os.path.expanduser("~/.local/bin/agy")
 WORK = Path(os.path.expanduser("~/claude-scratch/gemini-work"))
 MAXARG = 120_000
-# When a model's quota is out for more than FALLBACK_AFTER_S, switch to an equivalent model with its own quota.
-FALLBACK = {"gemini-4-carbon-high": "claude-opus-5-5-high", "gemini-4-carbon-medium": "claude-opus-5-5-medium",
-            "gemini-4-carbon-low": "claude-sonnet-5-5-medium", "gemini-4-neon-high": "claude-sonnet-5-5-high",
-            "gemini-4-neon-medium": "claude-sonnet-5-5-medium", "gemini-4-neon-low": "claude-sonnet-5-5-low",
-            "claude-opus-5-5-high": "gpt-oss-120b-medium", "claude-sonnet-5-5-high": "gpt-oss-120b-medium",
-            "claude-sonnet-5-5-medium": "gpt-oss-120b-medium", "claude-sonnet-5-5-low": "gpt-oss-120b-medium",
-            "claude-opus-5-5-medium": "gpt-oss-120b-medium"}
+# When a model's quota pool is out for more than FALLBACK_AFTER_S, switch to the next model in this chain.
+# The chain alternates pools (Gemini <-> Claude) and steps down in cost, so work continues on whichever
+# pool has quota. Unknown names are skipped automatically (agy's model list changes: GPT-OSS was dropped
+# 2026-12-04). Keep each entry's effort comparable to its predecessor's.
+FALLBACK = {"gemini-4-carbon-high": "claude-opus-5-5-high", "claude-opus-5-5-high": "gemini-4-neon-high",
+            "gemini-4-neon-high": "claude-sonnet-5-5-high", "claude-sonnet-5-5-high": "gemini-3.8-flash-high",
+            "gemini-4-carbon-medium": "claude-opus-5-5-medium", "claude-opus-5-5-medium": "gemini-4-neon-medium",
+            "gemini-4-neon-medium": "claude-sonnet-5-5-medium",
+            "claude-sonnet-5-5-medium": "gemini-3.8-flash-medium",
+            "gemini-4-carbon-low": "claude-sonnet-5-5-low", "claude-sonnet-5-5-low": "gemini-4-neon-low",
+            "gemini-4-neon-low": "gemini-3.8-flash-low"}
+_MODELS = None
+
+
+def known_models():
+    """Model ids agy currently offers; empty set if the listing fails (then no name is filtered)."""
+    global _MODELS
+    if _MODELS is None:
+        try:
+            r = subprocess.run([AGY, "models"], capture_output=True, text=True, timeout=120)
+            _MODELS = {ln.split("\t")[0].strip() for ln in r.stdout.splitlines() if "\t" in ln}
+        except Exception:
+            _MODELS = set()
+    return _MODELS
+
+
+def next_model(model):
+    """Next model in the chain that agy actually offers."""
+    seen = set()
+    nxt = FALLBACK.get(model)
+    while nxt and nxt not in seen:
+        seen.add(nxt)
+        if not known_models() or nxt in known_models():
+            return nxt
+        nxt = FALLBACK.get(nxt)
+    return None
+
+
 FALLBACK_AFTER_S = 3600
 NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any tools, do not read or "
            "write files, do not create plans or artifacts.\n\n")
@@ -72,11 +103,12 @@ def pick_model(model, min_fraction=0.02):
             return model
         if u[1] is not None and u[1] - time.time() < FALLBACK_AFTER_S:
             return model                      # resets soon: let agy()'s quota wait handle it
-        if model not in FALLBACK:
+        nxt = next_model(model)
+        if nxt is None:
             return model
-        print(f"[agy] {pool_of(model)} quota at {u[0]:.0%}; preflight switch {model} -> {FALLBACK[model]}",
+        print(f"[agy] {pool_of(model)} quota at {u[0]:.0%}; preflight switch {model} -> {nxt}",
               file=sys.stderr, flush=True)
-        model = FALLBACK[model]
+        model = nxt
     return model
 
 
@@ -108,10 +140,11 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
             m = re.search(r"Resets in (?:(\d+)h)?(?:(\d+)m)?", both)
             if ("RESOURCE_EXHAUSTED" in both or "quota" in both.lower()) and m:
                 wait = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + 120
-                if wait > FALLBACK_AFTER_S and model in FALLBACK:
-                    print(f"[agy] quota out for {model} ({wait//3600} h); falling back to {FALLBACK[model]}",
+                nxt = next_model(model) if wait > FALLBACK_AFTER_S else None
+                if nxt is not None:
+                    print(f"[agy] quota out for {model} ({wait//3600} h); falling back to {nxt}",
                           file=sys.stderr, flush=True)
-                    model = FALLBACK[model]
+                    model = nxt
                     continue
                 if waited + wait <= max_quota_wait_h * 3600:
                     print(f"[agy] quota exhausted for {model}; sleeping {wait//60} min",
