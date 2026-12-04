@@ -133,7 +133,10 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
             out, usage = r.stdout.strip(), None
             try:  # json mode: pull the real token counts, then unwrap the text
                 j = json.loads(out[out.index("{"):])
-                usage, out = j.get("usage"), (j.get("response") or "").strip()
+                usage = j.get("usage")
+                txt = (j.get("response") or j.get("result") or j.get("text") or "").strip()
+                if txt:            # only unwrap when we actually found the text field
+                    out = txt
             except Exception:
                 pass
             both = r.stdout + "\n" + r.stderr
