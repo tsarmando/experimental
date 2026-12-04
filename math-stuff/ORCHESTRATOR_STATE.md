@@ -3,10 +3,10 @@
 Leader protocol: docs/FAILOVER.md. Unchecked items = pending work (the watchdog uses this).
 
 ## Queue
-- [ ] conjC: r1 done (Thm C1 spot-checked, c=(8/9)^{1/3}); r2 re-queued after quota failure
+- [ ] conjC: r1 Thm C1 (c=(8/9)^{1/3}) + r2 D2 (in-model upper bound 1.85954) both spot-checked; r3 queued — add linear-algebra cost to M_r, raise the lower constant, check r2 Thm 2
 - [ ] torsion: r2 done — T1 ACCEPTED and Claude-spot-checked (unconditional ECM torsion barrier, all A); r3 queued (T2 without GRH, genus 2, sharpness)
-- [ ] detexp: r1 mostly failed on Gemini weekly quota; re-queued
-- [ ] factP: r1 failed on Gemini weekly quota; re-queued
+- [ ] detexp: r1 still incomplete (quota); re-queued
+- [ ] factP: r1 still incomplete (quota); re-queued
 - [x] R3-forced-splitting: merged; confirms Wall II (notes/review-R3-forced-splitting.md)
 
 - [ ] grh: NEW — what Dirichlet GRH buys for factoring (G1 constant, G2 deterministic exponent, G3 α<1/3?, G4 Cogentic dependency audit); r1 directions written, queue after r4
@@ -26,3 +26,6 @@ Leader protocol: docs/FAILOVER.md. Unchecked items = pending work (the watchdog 
 
 - 2026-12-04: Gemini pool reset; queue factoring-queue-r4 running on carbon-high. GPT-OSS removed from agy's
   model list; fallback chain now validated against `agy models` and alternates pools.
+
+- 2026-12-04: Lean pilot done — Opus (via agy) proved torsion_core, statement-audited, 3 standard axioms
+  (notes/leanverify-pilot.md). Local 8B prover insufficient for research lemmas.
