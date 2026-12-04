@@ -8,3 +8,4 @@ torsion r2: {"round": 2, "drafts": 3, "accepted_drafts": ["D2"], "verdicts": {"D
 conjC r2: {"round": 2, "drafts": 3, "accepted_drafts": [], "verdicts": {"D1": "?", "D2": "?", "D3": "?"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 12}
 detexp r1: {"round": 1, "drafts": 2, "accepted_drafts": [], "verdicts": {"D1": "?", "D2": "?"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 6}
 factP r1: {"round": 1, "drafts": 2, "accepted_drafts": [], "verdicts": {"D3": "?", "D4": "?"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 7}
+torsion r3: {"round": 3, "drafts": 3, "accepted_drafts": ["D3"], "verdicts": {"D1": "REJECT", "D2": "REJECT", "D3": "ACCEPT"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 0}

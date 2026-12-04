@@ -1,0 +1,24 @@
+[agy] quota out for gemini-4-carbon-high (3 h); falling back to claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] quota out for claude-opus-5-5-high (4 h); falling back to gemini-4-neon-high
+[agy] quota out for gemini-4-neon-high (3 h); falling back to claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 284 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 254 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 224 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 194 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 164 min
+[agy] quota exhausted for gemini-4-carbon-high; sleeping 44 min
+[agy] quota exhausted for gemini-4-carbon-high; sleeping 14 min

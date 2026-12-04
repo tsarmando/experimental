@@ -32,3 +32,25 @@ draft: round_2/D2.draft.md
 verdict: ?; cross: REJECT
 fatal objection: n/a
 draft: round_2/D3.draft.md
+
+## [round 3] D1: Prove T2 unconditionally for a fixed non-CM elliptic curve E/Q and every A > 0 (round-2 draft D1 proves it only under GRH, and ledger Theorem D2.1 only for A < 2). Either remove GRH from D1's argument
+verdict: REJECT; cross: REJECT
+fatal objection: **
+
+1. **The assigned target is not proved.** The task was to prove T2 without GRH for a fixed non-CM curve $E/\mathbb{Q}$ and **every** $A>0$. The alternative was to push the unconditional range above $A<2$ using an averaged or large-sieve bound over attainable group orders. The draft does neither:
+   - Theorem 1 stays inside $0<A<2$. It improves the exponent there but does not enlarge the range.
+   - For $A\ge2$ the draft explicitly leaves general $K$ open (§1 item 4, Remark 1).
+   - The $A\ge2$ results in Theorem 2(2) only cover restricted classes of $K$. In (i) every prime factor exceeds $
+draft: round_3/D1.draft.md
+
+## [round 3] D2: Extend round-2 Theorem T1 to genus-2 Jacobians and to higher-dimensional tori T_k (k >= 3), averaged over curves/parameters, unconditionally for every A > 0: identify the Deuring-type class-number cou
+verdict: REJECT; cross: REJECT
+fatal objection: n/a
+draft: round_3/D2.draft.md
+
+## [round 3] D3: Close the sharpness question left as GAP in round-2 draft D2: for A > 1 and K = lcm(1..y) with y of order (log X)^A, prove the lower bound X^{-1/A+o(1)} on the averaged ECM success probability (this n
+verdict: ACCEPT; cross: ACCEPT
+fatal objection: ** None.
+
+**
+draft: round_3/D3.draft.md

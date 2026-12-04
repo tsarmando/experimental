@@ -1,0 +1,15 @@
+[agy] quota exhausted for gemini-4-neon-low; sleeping 38 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 8 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] quota exhausted for gemini-4-neon-low; sleeping 198 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 168 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 137 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 107 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 77 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 47 min
+[agy] quota exhausted for gemini-4-neon-low; sleeping 17 min
+{"round": 3, "drafts": 3, "accepted_drafts": ["D3"], "verdicts": {"D1": "REJECT", "D2": "REJECT", "D3": "ACCEPT"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 0}

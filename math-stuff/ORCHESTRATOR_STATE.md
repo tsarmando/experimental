@@ -4,7 +4,7 @@ Leader protocol: docs/FAILOVER.md. Unchecked items = pending work (the watchdog 
 
 ## Queue
 - [ ] conjC: r1 Thm C1 (c=(8/9)^{1/3}) + r2 D2 (in-model upper bound 1.85954) both spot-checked; r3 queued — add linear-algebra cost to M_r, raise the lower constant, check r2 Thm 2
-- [ ] torsion: r2 done — T1 ACCEPTED and Claude-spot-checked (unconditional ECM torsion barrier, all A); r3 queued (T2 without GRH, genus 2, sharpness)
+- [x] torsion: T1 CLOSED AND SHARP (r3 Thm 4.1/4.2 spot-checked; exponent 1/max(A,1), sharp for A<=1). Remaining open targets T2 (fixed curve, unconditional) and genus 2 moved to a new run if pursued
 - [ ] detexp: r1 still incomplete (quota); re-queued
 - [ ] factP: r1 still incomplete (quota); re-queued
 - [x] R3-forced-splitting: merged; confirms Wall II (notes/review-R3-forced-splitting.md)

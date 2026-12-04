@@ -6,9 +6,9 @@ No route to FACTORING ∈ P found (expected: open problem). Every path terminate
 a uniformly constructible integer M with SLP length polylog(X) whose prime divisors are dense near √X
 (P3, R2-B). Polylog τ(m!) suffices; all known constructions are algebraic-group torsion ([E]P = 0).
 **Those are now provably weak, unconditionally, for G_m, the p+1 torus AND elliptic curves averaged over
-curves** (torsion run r2 Thm T1, Claude-spot-checked: average success ≤ X^{-c}, any c < 1/max(A,1), for every
-SLP of length ≤ (log X)^A, in 7 sampling models incl. ECM-style, plus a union bound over polylog many SLPs of
-mixed type). A *fixed* non-CM curve is proved only under GRH (r2 D1, unchecked); genus 2 open. Related to τ-conjecture / VP vs VNP; no known barrier says it's
+curves, with a SHARP exponent** (torsion r2 Thm T1 + r3 Thm 4.1/4.2, both Claude-spot-checked: averaged success ≤ X^{-1/max(A,1)+ε} for every
+SLP of length ≤ (log X)^A, in 12 ECM sampling models, both averaging modes, plus polylog-size unions of mixed
+type; and ≥ 1/(10X) always, so the exponent is EXACTLY 1 for A ≤ 1 and no c > 1 is possible for any A). A *fixed* non-CM curve is proved only under GRH (r2 D1, unchecked); genus 2 open. Related to τ-conjecture / VP vs VNP; no known barrier says it's
 impossible, but no construction beats L[1/2]-type.
 
 **Wall II — smoothness by construction (index calculus).** In two-ring NFS-type sieves, α < 1/3 requires
