@@ -6,7 +6,7 @@ Requires a running vLLM OpenAI-compatible server (tools/leanverify/serve.sh).
 Writes OUTDIR/result.json and, on success, OUTDIR/proof.lean. Prints one JSON summary line.
 A proof counts only if `lake env lean` exits 0 with no errors and no `sorry` in the file.
 """
-import argparse, json, os, re, subprocess, time, urllib.request
+import argparse, json, os, re, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -22,8 +22,22 @@ FIX = ("The proof above failed to compile. Lean reported:\n\n```\n{}\n```\n\n"
 
 
 def chat_agy(model, messages):
-    """Backend for frontier models via agy (text only, sandboxed job dir). model = 'agy:<id>'."""
+    """Backend for frontier models via agy (text only, sandboxed job dir). model = 'agy:<id>'.
+    Waits out an empty quota pool instead of returning empty replies (see the agy-quota skill)."""
     import tempfile
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cogentic_lite"))
+    try:
+        from run_round import agy_usage, pool_of
+        for _ in range(48):
+            u = agy_usage(max_age_s=300).get(pool_of(model[4:]))
+            if u is None or u[0] > 0.02:
+                break
+            wait = min(max((u[1] or 0) - time.time() + 120, 60), 1800)
+            print(f"[leanverify] {pool_of(model[4:])} empty; sleeping {int(wait)//60} min",
+                  file=sys.stderr, flush=True)
+            time.sleep(wait)
+    except Exception as e:
+        print(f"[leanverify] quota preflight unavailable: {e}", file=sys.stderr, flush=True)
     job = tempfile.mkdtemp(prefix="agyjob_", dir=os.path.expanduser("~/claude-scratch/gemini-work"))
     convo = "\n\n".join(f"[{m['role'].upper()}]\n{m['content']}" for m in messages)
     prompt = ("Answer in plain text only; do not use tools or files. You are writing Lean 4 + Mathlib "
