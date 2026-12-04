@@ -127,13 +127,23 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
     t = waited = 0
     while t < tries:
         try:
-            r = subprocess.run([AGY, "-p", prompt, "--model", model, "--sandbox"], cwd=job,
+            r = subprocess.run([AGY, "-p", prompt, "--model", model, "--sandbox",
+                                "--output-format", "json"], cwd=job,
                                capture_output=True, text=True, timeout=timeout)
-            out = r.stdout.strip()
+            out, usage = r.stdout.strip(), None
+            try:  # json mode: pull the real token counts, then unwrap the text
+                j = json.loads(out[out.index("{"):])
+                usage, out = j.get("usage"), (j.get("response") or "").strip()
+            except Exception:
+                pass
             both = r.stdout + "\n" + r.stderr
             if r.returncode == 0 and out and "RESOURCE_EXHAUSTED" not in both:
                 Path(log).write_text(out)
                 Path(str(log) + ".model").write_text(model)
+                if usage:  # append one JSON line per successful call: the real quota draw
+                    with open(WORK.parent / "factoring-in-p" / "runs" / "usage.jsonl", "a") as uf:
+                        uf.write(json.dumps({"t": int(time.time()), "model": model,
+                                             "log": str(log), **usage}) + "\n")
                 return out
             Path(str(log) + f".err{t}").write_text(both)
             _USAGE["t"] = 0
