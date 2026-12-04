@@ -2,10 +2,13 @@
 
 No route to FACTORING ∈ P found (expected: open problem). Every path terminates at one of two walls:
 
-**Wall I — integer τ (algebraic complexity).** Factoring in P via "short programs" ⇔ (up to O(log X))
+**Wall I — integer τ (algebraic complexity).** *(Strengthened 2026-12-04: the torsion half is now rigorous.)* Factoring in P via "short programs" ⇔ (up to O(log X))
 a uniformly constructible integer M with SLP length polylog(X) whose prime divisors are dense near √X
-(P3, R2-B). Polylog τ(m!) suffices; all known constructions are algebraic-group torsion ([E]P = 0),
-provably weak for G_m and the p+1 torus. Related to τ-conjecture / VP vs VNP; no known barrier says it's
+(P3, R2-B). Polylog τ(m!) suffices; all known constructions are algebraic-group torsion ([E]P = 0).
+**Those are now provably weak, unconditionally, for G_m, the p+1 torus AND elliptic curves averaged over
+curves** (torsion run r2 Thm T1, Claude-spot-checked: average success ≤ X^{-c}, any c < 1/max(A,1), for every
+SLP of length ≤ (log X)^A, in 7 sampling models incl. ECM-style, plus a union bound over polylog many SLPs of
+mixed type). A *fixed* non-CM curve is proved only under GRH (r2 D1, unchecked); genus 2 open. Related to τ-conjecture / VP vs VNP; no known barrier says it's
 impossible, but no construction beats L[1/2]-type.
 
 **Wall II — smoothness by construction (index calculus).** In two-ring NFS-type sieves, α < 1/3 requires
