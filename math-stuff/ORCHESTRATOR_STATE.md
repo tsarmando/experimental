@@ -9,6 +9,8 @@ Leader protocol: docs/FAILOVER.md. Unchecked items = pending work (the watchdog 
 - [ ] factP: r1 failed on Gemini weekly quota; re-queued
 - [x] R3-forced-splitting: merged; confirms Wall II (notes/review-R3-forced-splitting.md)
 
+- [ ] grh: NEW — what Dirichlet GRH buys for factoring (G1 constant, G2 deterministic exponent, G3 α<1/3?, G4 Cogentic dependency audit); r1 directions written, queue after r4
+
 ## Closed
 - [x] Rounds 1–2 survey paths (P1–P5, R2-A/B/C): see SURVEY.md
 

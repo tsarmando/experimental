@@ -19,6 +19,13 @@ ingredient by theorem (P2).
 Filters for new ideas: must cheaply yield Ω(log N) bits of p (P5); a mod-p-only relation is already a gcd
 event (P2/P4); per-node smoothness, not tree depth, is the index-calculus bottleneck (P2).
 
+**GRH (Dirichlet L-functions) announced proved 2026-11-20 (Alpöge with Claude; Lean-formalized; NOT refereed).**
+Scope is Dirichlet L-functions, hence ζ_K for abelian K/Q only — NOT non-abelian Dedekind zetas (so not
+Q(E[d])). Consequences and the per-result table: notes/grh-impact.md. Key point: **Wall II's barrier (R2-A)
+assumes only Dickman-ρ smoothness and never uses GRH, so GRH cannot break it.** Open question now in run
+`runs/grh`: how far GRH lowers the L[1/3] constant and the deterministic exponent, and whether it permits
+α < 1/3 at all.
+
 Cogentic papers: L[1/3] Las Vegas and L[3/4] deterministic factoring + deterministic QNR — audited twice
 (P1, R2-C), no gaps found at audit depth; purely asymptotic (effective only for astronomically large N);
 Lean not yet released.
