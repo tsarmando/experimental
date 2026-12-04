@@ -34,3 +34,16 @@ attainable group orders). Saved as `lean/TorsionLean/TorsionLean/CoreOpus.lean`.
 **Division of labour that follows:** frontier model (Opus/Gemini via agy) writes Lean for research-style
 lemmas; the local 8B model is useful only for small routine sub-steps; Lean decides. Statement formalization
 stays with me or a frontier model — it is the step where an error would silently invalidate everything.
+
+## Second Lean result (2026-12-04): simplex smooth-number count
+
+`simplex_card_le` — the finite combinatorial core of torsion r3 Lemma 3.2, the bound that made the ECM
+barrier sharp: #{e ∈ ℕ^R : Σ e i ≤ M} ≤ C(M+R, R). Proved by claude-opus-5-5-high via agy, 74 lines, first
+attempt once quota was available (5404 s wall, almost all of it waiting out an empty pool).
+Verified by me: compiles (only simp-argument hints), no `sorry`/`admit`/`native_decide`, axioms
+`[propext, Classical.choice, Quot.sound]`, and **statement byte-identical to the posed one**.
+Saved as `lean/TorsionLean/TorsionLean/SimplexBound.lean`.
+
+Two for two on research-adjacent lemmas with a frontier model; the local 8B model remains 0 for 1.
+Infrastructure lesson: both the round harness and this loop now run the zero-token `/usage` preflight and
+sleep on an empty pool, instead of spending attempts on blank replies.
