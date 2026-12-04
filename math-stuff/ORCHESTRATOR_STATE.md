@@ -29,3 +29,10 @@ Leader protocol: docs/FAILOVER.md. Unchecked items = pending work (the watchdog 
 
 - 2026-12-04: Lean pilot done — Opus (via agy) proved torsion_core, statement-audited, 3 standard axioms
   (notes/leanverify-pilot.md). Local 8B prover insufficient for research lemmas.
+
+- 2026-12-04 (late): BOTH agy weekly pools exhausted — Gemini resets 2026-12-10 22:01 UTC, Claude/GPT
+  2026-12-11 06:32 UTC. The earlier 5h-bucket resets were consumed within hours. factoring-queue-r5 will
+  sleep through it (30-min re-checks) and resume automatically; grh r1 and conjC r3 are mid-round with
+  cached partial results, so no completed work is lost.
+- Lean: 2/2 research-adjacent lemmas machine-checked by Opus via agy (torsion_core, simplex_card_le), both
+  statement-audited by me. Local 8B prover: 0/1.
