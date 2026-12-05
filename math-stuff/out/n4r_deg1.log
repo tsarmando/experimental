@@ -1,0 +1,43 @@
+N = 999985999949 (40 bits)
+
+(1) exact sign in the congruence, f_1 = c_1 x - b_1, f_2 = c_2 x - b_2, root m mod N
+    f_1 = 1 x - 999992,  f_2 = -999994 x - -99,  Res = -999985999949, N | Res: True
+    t=2 : c_2^(t-1) N_1(a) = c_1^(t-1) N_2(a) mod N fails for 0/30 samples
+    t=3 : c_2^(t-1) N_1(a) = c_1^(t-1) N_2(a) mod N fails for 0/30 samples
+    t=4 : c_2^(t-1) N_1(a) = c_1^(t-1) N_2(a) mod N fails for 0/30 samples
+    t=5 : c_2^(t-1) N_1(a) = c_1^(t-1) N_2(a) mod N fails for 0/30 samples
+    t=6 : c_2^(t-1) N_1(a) = c_1^(t-1) N_2(a) mod N fails for 0/30 samples
+    t=7 : c_2^(t-1) N_1(a) = c_1^(t-1) N_2(a) mod N fails for 0/30 samples
+
+(2) Lambda = {(x,y): c_2^(t-1) Q_1 x = c_1^(t-1) Q_2 y mod N}; det = N (Q_i coprime to N).
+    generic construction (c_1,c_2 from LLL): lambda_1(Lambda), Q_1=Q_2=1
+      t= 2  kappa_0=797968616121   lambda_1 = 999992        (sqrt(N) = 999992)
+      t= 3  kappa_0=117129264967   lambda_1 = 502472        (sqrt(N) = 999992)
+      t= 4  kappa_0=757890819619   lambda_1 = 514558        (sqrt(N) = 999992)
+      t= 5  kappa_0=804361807073   lambda_1 = 584139        (sqrt(N) = 999992)
+      t= 6  kappa_0=862277297268   lambda_1 = 858418        (sqrt(N) = 999992)
+      t= 7  kappa_0=560890650494   lambda_1 = 822351        (sqrt(N) = 999992)
+      t= 9  kappa_0=386740542537   lambda_1 = 929075        (sqrt(N) = 999992)
+      t=12  kappa_0=157025360488   lambda_1 = 544785        (sqrt(N) = 999992)
+
+(3) ADVERSARIAL choice c_1 = c_2 = c (allowed in M_r: both linear, irreducible,
+    non-associate, same projective root; price is h_2 = O(n) instead of O(n/2)).
+    f_1 = 1 x - 999992, f_2 = 1 x - 999986999941, Res = -999985999949, N | Res: True
+      t= 3  kappa_0 = 1  =>  lambda_1(Lambda) = 1   (short vector [1, 1])
+      t= 5  kappa_0 = 1  =>  lambda_1(Lambda) = 1   (short vector [1, 1])
+      t= 7  kappa_0 = 1  =>  lambda_1(Lambda) = 1   (short vector [1, 1])
+      t=12  kappa_0 = 1  =>  lambda_1(Lambda) = 1   (short vector [1, 1])
+    => Prop. 6's count O(C^2/N + 1) is NOT valid here: Lambda contains (1,1),(2,2),...,
+       so there are ~C cofactor pairs in [-C,C]^2 with C = poly(n).
+
+(4) Dichotomy (elementary, replaces the Minkowski-II step): if two cofactor pairs
+    (g1,g2),(g1',g2') in Lambda are NOT proportional then N = det Lambda <= |g1 g2' - g2 g1'|
+    <= 2 C_1 C_2.  Numerical check on random pairs of Lambda-points:
+      366 independent pairs checked; |det| not a multiple of N in 0 cases
+
+(5) proportional family: cofactor pairs (j*u, j*v), j = 1..J.  Any even subset S with
+    prod_{j in S} j a square makes BOTH sides square simultaneously, and then
+    y/x = (Q_2 v / (Q_1 u))^{|S|/2} EXACTLY in Q, so the congruence X^2 = Y^2 mod N has
+    Y/X = omega^{|S|/2} with omega fixed by the construction: the candidate factor is
+    gcd(num(omega^k - 1), N), k = 1..E/2 -- a family computable without any sieving.
+      example Q_1=243 Q_2=128 u=v=1: gcd(Q_2^k - Q_1^k, N) for k=1..8 : [1, 1, 1, 1, 1, 1, 1, 1]
