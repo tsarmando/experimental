@@ -1,0 +1,45 @@
+=== calibration: paper's own parameters in this model ===
+  paper params (beta=18,rho0=1.5,delta=.5,g=3,mu=8,lam=3/4):
+    a_z=2.8333 D0=0.4012 Dmid=0.5926 Dbot=0.9434 kappa=0.0833
+    R1=101.79  R2=38.96  R3=54.00
+    => C=101.79   (paper proves 105)
+
+lam=0.750 w=2 (rigorous dyadic weight      ) slack=1.0 (clean            ): C= 12.728  beta=1.5962 rho0=0.5148 delta=0.3171 kappa=0.1540 Dmax=3.2799 R1=12.728 R2=12.728 R3=4.789
+lam=0.750 w=2 (rigorous dyadic weight      ) slack=1.6 (paper-level slack): C= 15.560  beta=2.0577 rho0=0.5762 delta=0.3156 kappa=0.1369 Dmax=4.3301 R1=15.560 R2=15.560 R3=6.173
+lam=0.750 w=1 (full Dickman (not provable) ) slack=1.0 (clean            ): C=  9.647  beta=1.1370 rho0=0.4266 delta=0.3016 kappa=0.1768 Dmax=2.2428 R1=9.647 R2=9.647 R3=3.411
+lam=0.750 w=1 (full Dickman (not provable) ) slack=1.6 (paper-level slack): C= 11.614  beta=1.4266 rho0=0.4847 delta=0.3153 kappa=0.1626 Dmax=2.8791 R1=11.614 R2=11.614 R3=4.280
+lam=0.900 w=2 (rigorous dyadic weight      ) slack=1.0 (clean            ): C= 12.728  beta=1.5962 rho0=0.5148 delta=0.3171 kappa=0.1540 Dmax=3.2799 R1=12.728 R2=12.728 R3=4.789
+lam=0.900 w=2 (rigorous dyadic weight      ) slack=1.6 (paper-level slack): C= 15.560  beta=2.0577 rho0=0.5762 delta=0.3156 kappa=0.1369 Dmax=4.3301 R1=15.560 R2=15.560 R3=6.173
+lam=0.900 w=1 (full Dickman (not provable) ) slack=1.0 (clean            ): C=  9.647  beta=1.1370 rho0=0.4266 delta=0.3016 kappa=0.1768 Dmax=2.2428 R1=9.647 R2=9.647 R3=3.411
+lam=0.900 w=1 (full Dickman (not provable) ) slack=1.6 (paper-level slack): C= 11.614  beta=1.4266 rho0=0.4847 delta=0.3153 kappa=0.1626 Dmax=2.8791 R1=11.614 R2=11.614 R3=4.280
+lam=0.970 w=2 (rigorous dyadic weight      ) slack=1.0 (clean            ): C= 12.728  beta=1.5962 rho0=0.5148 delta=0.3171 kappa=0.1540 Dmax=3.2799 R1=12.728 R2=12.728 R3=4.789
+lam=0.970 w=2 (rigorous dyadic weight      ) slack=1.6 (paper-level slack): C= 15.560  beta=2.0577 rho0=0.5762 delta=0.3156 kappa=0.1369 Dmax=4.3301 R1=15.560 R2=15.560 R3=6.173
+lam=0.970 w=1 (full Dickman (not provable) ) slack=1.0 (clean            ): C=  9.647  beta=1.1370 rho0=0.4266 delta=0.3016 kappa=0.1768 Dmax=2.2428 R1=9.647 R2=9.647 R3=3.411
+lam=0.970 w=1 (full Dickman (not provable) ) slack=1.6 (paper-level slack): C= 11.614  beta=1.4266 rho0=0.4847 delta=0.3153 kappa=0.1626 Dmax=2.8791 R1=11.614 R2=11.614 R3=4.280
+lam=0.995 w=2 (rigorous dyadic weight      ) slack=1.0 (clean            ): C= 12.728  beta=1.5962 rho0=0.5148 delta=0.3171 kappa=0.1540 Dmax=3.2799 R1=12.728 R2=12.728 R3=4.789
+lam=0.995 w=2 (rigorous dyadic weight      ) slack=1.6 (paper-level slack): C= 15.560  beta=2.0577 rho0=0.5762 delta=0.3156 kappa=0.1369 Dmax=4.3301 R1=15.560 R2=15.560 R3=6.173
+lam=0.995 w=1 (full Dickman (not provable) ) slack=1.0 (clean            ): C=  9.647  beta=1.1370 rho0=0.4266 delta=0.3016 kappa=0.1768 Dmax=2.2428 R1=9.647 R2=9.647 R3=3.411
+lam=0.995 w=1 (full Dickman (not provable) ) slack=1.6 (paper-level slack): C= 11.614  beta=1.4266 rho0=0.4847 delta=0.3153 kappa=0.1626 Dmax=2.8791 R1=11.614 R2=11.614 R3=4.280
+
+=== detail at lam->1, w=2, clean ===
+{
+  "A1": 2.625804396890717,
+  "A2": 5.90567049256232,
+  "C": 12.728141223326048,
+  "D0": 1.2209565610507385,
+  "Dbot": 3.2798660956716024,
+  "Dmax": 3.2798660956716024,
+  "Dmid": 0.21355253885881323,
+  "R1": 12.728119688217612,
+  "R2": 12.728141223326048,
+  "R3": 4.788516872427982,
+  "a_z": 2.667635562677739,
+  "beta": 1.5961722908093274,
+  "delta": 0.3171335284255449,
+  "eta": 1.6399330478358012,
+  "g": 3.153245905485441,
+  "kappa": 0.15400332145454496,
+  "lam": 0.995,
+  "mu": 3.153245905485441,
+  "rho0": 0.514816053040695
+}
