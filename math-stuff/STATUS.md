@@ -15,8 +15,9 @@ impossible, but no construction beats L[1/2]-type.
 Charging linear algebra at ω = 2 (sparse block Lanczos/Wiedemann) makes the in-model optimum
 ((92+26√13)/27)^{1/3} = 1.9018836 — **exactly Coppersmith's MNFS constant**, strong evidence the model is now
 faithful. Lower bounds unchanged (0.96150 all N, 1.21141 non-exceptional), so the truth is bracketed in
-[1.2114, 1.9019]. For algorithms required to be **rigorous** rather than heuristic, a factor-2 density
-rigidity lifts these to (32/9)^{1/3} = 1.5263 and (64/9)^{1/3} = 1.9230 (my inference, needs re-derivation).
+[1.2114, 1.9019]. A factor-2 density rigidity for rigorous weights
+(sa-grh-g1) does **NOT** transfer into the barrier — I inferred that it did and an adversarial verifier
+refuted it on three grounds (notes/refutation-factor2-transfer.md): claim withdrawn.
 GRH cannot weaken any of it (absorption lemma: gains of size o(u log u) are absorbed).
 **OPEN DEFECT:** the model excludes lattice/special-q sieving with unbounded index; for sieving degree
 t > Σ it degenerates and admits a poly(n) artefact, refuted so far only at t = 3 via Minkowski. A fourth
