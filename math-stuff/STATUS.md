@@ -11,7 +11,16 @@ SLP of length ≤ (log X)^A, in 12 ECM sampling models, both averaging modes, pl
 type; and ≥ 1/(10X) always, so the exponent is EXACTLY 1 for A ≤ 1 and no c > 1 is possible for any A). A *fixed* non-CM curve is proved only under GRH (r2 D1, unchecked); genus 2 open. Related to τ-conjecture / VP vs VNP; no known barrier says it's
 impossible, but no construction beats L[1/2]-type.
 
-**Wall II — smoothness by construction (index calculus).** In two-ring NFS-type sieves, α < 1/3 requires
+**Wall II — smoothness by construction (index calculus).** *(2026-12-05: model made faithful; one defect open.)*
+Charging linear algebra at ω = 2 (sparse block Lanczos/Wiedemann) makes the in-model optimum
+((92+26√13)/27)^{1/3} = 1.9018836 — **exactly Coppersmith's MNFS constant**, strong evidence the model is now
+faithful. Lower bounds unchanged (0.96150 all N, 1.21141 non-exceptional), so the truth is bracketed in
+[1.2114, 1.9019]. For algorithms required to be **rigorous** rather than heuristic, a factor-2 density
+rigidity lifts these to (32/9)^{1/3} = 1.5263 and (64/9)^{1/3} = 1.9230 (my inference, needs re-derivation).
+GRH cannot weaken any of it (absorption lemma: gains of size o(u log u) are absorbed).
+**OPEN DEFECT:** the model excludes lattice/special-q sieving with unbounded index; for sieving degree
+t > Σ it degenerates and admits a poly(n) artefact, refuted so far only at t = 3 via Minkowski. A fourth
+axiom (N4_r) is needed; until then the barrier is incomplete. In two-ring NFS-type sieves, α < 1/3 requires
 ≥ L[1/3] sieved elements with norms smooth *by algebraic identity*, not ρ(u) chance (R2-A; conditional on
 the ρ heuristic). Small-char DLP has this (additive Frobenius, x^q − x = ∏(x − a)); Z lacks every known
 ingredient by theorem (P2).
