@@ -1,0 +1,20 @@
+route A, w=2, slack=1.6, sW=4.9 (the claimed row):  box margin sensitivity
+  m0= 0.0: C= 20.962  beta=3.1430 rho0=0.5907 delta=0.1922 Dmax= 7.5549 eta= 3.7775 kappa=0.0813
+  m0= 0.2: C= 20.978  beta=3.1295 rho0=0.5991 delta=0.1926 Dmax= 7.5969 eta= 3.8985 kappa=0.0804
+  m0= 0.5: C= 21.001  beta=3.1408 rho0=0.5959 delta=0.1909 Dmax= 7.6157 eta= 4.0578 kappa=0.0801
+  m0= 1.0: C= 21.040  beta=3.1501 rho0=0.5952 delta=0.1890 Dmax= 7.6565 eta= 4.3282 kappa=0.0794
+  m0= 2.0: C= 21.117  beta=3.1770 rho0=0.5897 delta=0.1851 Dmax= 7.7195 eta= 4.8598 kappa=0.0785
+  m0= 4.0: C= 21.262  beta=3.1934 rho0=0.5965 delta=0.1795 Dmax= 7.9005 eta= 5.9502 kappa=0.0752
+  m0= 8.0: C= 21.530  beta=3.2734 rho0=0.5841 delta=0.1679 Dmax= 8.1374 eta= 8.0687 kappa=0.0719
+
+route A, w=2, slack=1.0, sW=0.0 (optimised-constants row):
+  m0= 0.0: C= 12.728  beta=1.5966 rho0=0.5146 delta=0.3185 Dmax= 3.2690
+  m0= 0.5: C= 12.832  beta=1.6298 rho0=0.5087 delta=0.3049 Dmax= 3.3689
+  m0= 1.0: C= 12.928  beta=1.6524 rho0=0.5073 delta=0.2951 Dmax= 3.4627
+  m0= 2.0: C= 13.103  beta=1.7027 rho0=0.5002 delta=0.2783 Dmax= 3.6104
+  m0= 4.0: C= 13.403  beta=1.7815 rho0=0.4918 delta=0.2527 Dmax= 3.8754
+
+absolute floor row, w=1, slack=1.0, sW=0.0:
+  m0= 0.0: C=  9.648  beta=1.1403 delta=0.2968
+  m0= 1.0: C=  9.784  beta=1.1722 delta=0.2821
+  m0= 4.0: C= 10.112  beta=1.2705 delta=0.2407
