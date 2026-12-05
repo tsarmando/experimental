@@ -1,0 +1,5 @@
+ w=1 hand beta=0.961500 numeric beta=0.961500 | delta*: hand 1.442250 numeric 1.442250 | bracket: hand 2.773445 numeric 2.773445
+      c=2beta: hand 1.92300 numeric 1.92300 ; (64w^2/9)^(1/3) = 1.92300
+ w=2 hand beta=1.526286 numeric beta=1.526286 | delta*: hand 1.144714 numeric 1.144714 | bracket: hand 3.494322 numeric 3.494322
+      c=2beta: hand 3.05257 numeric 3.05257 ; (64w^2/9)^(1/3) = 3.05257
+ barrier/achievable = (1/2)^(2/3) = 0.62996 at every w
