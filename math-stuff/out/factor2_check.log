@@ -1,0 +1,31 @@
+=== 1. exact arithmetic ===
+  (   8/9)^(1/3) = 0.961500
+  (  16/9)^(1/3) = 1.211414
+  (  32/9)^(1/3) = 1.526286
+  (  64/9)^(1/3) = 1.922999
+  ( 256/9)^(1/3) = 3.052571
+  8/9*4 == 32/9 : True  | 16/9*4 == 64/9 : True
+  2^(2/3) = 1.587401 ; 2^(2/3)*(64/9)^(1/3) = 3.052571 vs (256/9)^(1/3) = 3.052571
+
+=== 2. closed form c(w,alpha) = (16 w^2 alpha^2/9)^(1/3) ===
+  C1 w=1 a=1/sqrt2   c = 0.96150
+  C1 w=2 a=1/sqrt2   c = 1.52629
+  C2 w=1 a=1         c = 1.21141
+  C2 w=2 a=1         c = 1.92300
+  ctrl w=3 a=1       c = 2.51984
+  ratio w=2/w=1 = 1.587401 = 2^(2/3)
+
+=== 3. g1 GNFS-shape: beta^3 = 8w^2/9, c = 2beta = (64w^2/9)^(1/3) ===
+  w=1 beta=0.961500 (= c_barrier(w,1/sqrt2)=0.961500)  c=2beta=1.92300  (64w^2/9)^(1/3)=1.92300
+  w=2 beta=1.526286 (= c_barrier(w,1/sqrt2)=1.526286)  c=2beta=3.05257  (64w^2/9)^(1/3)=3.05257
+  barrier/achievable = (1/2)^(2/3) = 0.62996  at every w
+
+=== 4. alpha<->w non-identifiability: c depends only on the product alpha*w ===
+  alpha=1.0000 w=2.0000  alpha*w=2.0000  c=1.92300
+  alpha=2.0000 w=1.0000  alpha*w=2.0000  c=1.92300
+  alpha=1.4142 w=1.4142  alpha*w=2.0000  c=1.92300
+  alpha=0.5000 w=4.0000  alpha*w=2.0000  c=1.92300
+  alpha=0.7071 w=1.0000  alpha*w=0.7071  c=0.96150
+  alpha=1.4142 w=1.0000  alpha*w=1.4142  c=1.52629
+  Lemma 5(2) admits only alpha in (0,1]; R2-A Thm A/B sit at alpha=sqrt(2) (kappa~=1), w=1;
+  conjC C1/C2 sit at alpha=1/sqrt2 and 1 (kappa~=1/4), w=1. Factor 4 in c^3 either way.
