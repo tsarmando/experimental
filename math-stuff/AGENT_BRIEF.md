@@ -13,3 +13,9 @@ Rules
   `cd /tmp && timeout 900 agy -p "<self-contained>" --model gemini-4-neon-high --sandbox > <worktree>/gemini/<name>.txt 2>&1`
   then read only what you need. No project names or personal info in prompts. Gemini errs; weigh it.
 - Final reply to the director: ≤150 words — verdict, sharpest statement, file paths. Details go in REPORT.md.
+
+## When `agy` quota is exhausted (check with `agy -p "/usage" --output-format json`, 0 tokens)
+Both agy pools can be empty for days. Then there is NO Gemini/second-family critique available. In that case
+you must substitute for it yourself: after drafting, do a separate adversarial pass over your own draft,
+assuming every step is wrong until justified and every citation wrong until checked, and fix or GAP-mark what
+that pass finds. Say in your report that no independent-family check was possible.
