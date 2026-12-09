@@ -321,11 +321,11 @@ e ≥ ((16α²/9)^{1/3} − o(1))n^{1/3}(ln n)^{2/3} = ((8/9)^{1/3} − o(1))n^{
 replace D3 Lemma 2(2) by Lemma 3 (non-exceptional N) exactly as in D3 Lemma 4(2)/Theorem C2, giving
 α = √(1−ε/2) and the constant (16/9)^{1/3} − ε. ∎
 
-**GAP (error-term uniformity):** step (iii) I checked in the main range Σ ≤ n/(ln n)²; the extreme-Σ
+**GAP:** (error-term uniformity) step (iii) I checked in the main range Σ ≤ n/(ln n)²; the extreme-Σ
 sub-case I verified only up to the hypothesis (SQ-T) and did not push to full generality in Σ and t
 jointly. It is the same bookkeeping as D3 Lemma 4 Case 1b, with x_j in place of e.
 
-**GAP (g_j ≤ ℓ_j + ln G_j):** Lemma SQ-4 assumes this decomposition. It holds for every instance in
+**GAP:** (g_j ≤ ℓ_j + ln G_j) Lemma SQ-4 assumes this decomposition. It holds for every instance in
 §4 (root congruences, dilation, shared roots, and additive mixtures), but I have **not** proved it for
 an arbitrary sublattice-plus-divisor pair. Theorem SQ-1 itself does **not** use it — it uses only
 g_j ≤ κ_jx_j with (SQ-κ) — so the GAP is confined to §5's sharper t ≤ Σ statement.
@@ -424,7 +424,7 @@ This is exactly sa-n4r's Theorem 3 conclusion, now for arbitrary chains: **the k
 answered — there are k lines, but each line is a single pre-computed congruence, so k lines give k
 congruences, not k·E_j of them.** The d = 1 case is therefore closed in M_r^SQ for every t and every k.
 
-*GAP (inherited, unchanged):* as in sa-n4r, I prove redundancy, not failure — I do not prove those
+*GAP:* (inherited, unchanged) as in sa-n4r, I prove redundancy, not failure — I do not prove those
 O(E + k) gcds are trivial, since ω_j depends on the adversary's own Q_{j,i}, u_j, v_j. That is the
 honest stopping point and it is the same one sa-n4r reached.
 
@@ -594,7 +594,7 @@ project's standing gap, unchanged here).**
    (8/9)^{1/3} = 0.961500 for all N and (16/9)^{1/3} = 1.211414 off Lemma 3's exceptional set, for
    arbitrary k, arbitrary unbounded indices, per-lattice re-randomisation, adaptive testing, and
    ω = 2 linear algebra. **The side condition κ ≤ Σ/t is removed, and so is any condition relating
-   t to Σ.** One GAP (error-term uniformity in extreme Σ, step (iii)).
+   t to Σ.** One **GAP:** error-term uniformity in extreme Σ, step (iii).
 4. **Why (the mechanism), and Corollary SQ-1a.** Special-q trades a **linear** loss κ_jx_j against a
    **square-root** gain √2·√(x_jn), so it loses by a factor √(n/x_j) → ∞ whenever the region is
    smaller than the modulus, and the trade can be net-positive **only if x_j > 2n/κ_j²** —
@@ -605,13 +605,12 @@ project's standing gap, unchanged here).**
    classical geometry (t = 2, Σ = 3), exhibited exactly (CHECK 6); but the gain is bounded by the
    resultant slack GN | Res(f_1,f_2), and for t ≤ Σ the trade is still non-negative — exactly neutral
    at t = 2, d ≤ 2, strictly harmful for d ≥ 3, with coefficient (d−1)(d−2)/(2d). CHECK 2 (all
-   t,d ≤ 40), CHECK 3 (end-to-end optimisation: the optimiser sets θ = 0). One GAP (the
-   g_j ≤ ℓ_j + ln G_j decomposition; not used by Theorem SQ-1).
+   t,d ≤ 40), CHECK 3 (end-to-end optimisation: the optimiser sets θ = 0). One **GAP:** the
+   g_j ≤ ℓ_j + ln G_j decomposition (not used by Theorem SQ-1).
 6. **Theorem SQ-2 (closes sa-n4r §4's CAVEAT).** For d_{i_0} = d_{i*} = 1, any t and **any chain
    length k**, the forced-divisor artefact is degenerate: cofactor pairs are proportional within each
    block, each block yields a single congruence fixed by the construction, and the sieve plus linear
-   algebra are replaceable by O(E + k) gcds. sa-n4r's "k lines" objection is answered. One GAP
-   (redundancy, not failure — inherited).
+   algebra are replaceable by O(E + k) gcds. sa-n4r's "k lines" objection is answered. One **GAP:** redundancy, not failure (inherited).
 7. **Diagnosis (the publishable observation the task asked for).** The t > Σ / κ > Σ/t escape is **not
    a special-q phenomenon and is not widened by chaining.** It lives at x_j ≳ t(t−1)H/(t−Σ) = Θ(n) —
    the same pinned value sa-n4r derived with k = 1 — i.e. coefficients of height N^{Θ(1/t)} and a
@@ -654,5 +653,5 @@ unbounded-index lattice sieving" can be **replaced** by "sieving regions of log-
 covers unbounded-index special-q, unbounded chains, re-randomisation per lattice, and every degree
 geometry including t > Σ — and is satisfied by every NFS variant ever implemented by a factor
 n^{1−o(1)}. The barrier's constants are unchanged. The hole the task was aimed at is, in my judgement,
-**closed for the special-q mechanism**, and what is left (items 10–11) is a region-size degeneracy that
+**closed for the special-q mechanism**, and what is left (items 11–12) is a region-size degeneracy that
 is not about special-q at all.
