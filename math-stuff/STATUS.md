@@ -24,13 +24,20 @@ faithful. Lower bounds unchanged (0.96150 all N, 1.21141 non-exceptional), so th
 (sa-grh-g1) does **NOT** transfer into the barrier — I inferred that it did and an adversarial verifier
 refuted it on three grounds (notes/refutation-factor2-transfer.md): claim withdrawn.
 GRH cannot weaken any of it (absorption lemma: gains of size o(u log u) are absorbed).
-**SCOPE LIMIT (settled 2026-12-05, sa-n4r).** C1/C2 hold with the side condition **κ ≤ Σ/t**, i.e. for
-sieves *without* unbounded-index lattice sieving. Attempts to remove it failed for a structural reason:
-Res(a,f) is a form of degree deg(f) in a's coefficients, so the norm pair lies in a determinant-N lattice
-**iff both degrees are 1** (verified) — for degree ≥ 2 there is nothing for Minkowski to act on. Degree 1 is
-now closed for all t; and no "distinct-rows" axiom can ever restore C1/C2 (their Thm 4). **Still open:
-t > Σ with a degree ≥ 2 side, and the true special-q / multi-lattice model at every degree — the latter
-covers what real NFS implementations do.** So Wall II is a conditional barrier, not an unconditional one. In two-ring NFS-type sieves, α < 1/3 requires
+**SCOPE (revised 2026-12-08, sa-specialq — supersedes my 12-05 entry, which was WRONG).** I had written that
+C1/C2 hold "with the side condition κ ≤ Σ/t". That condition is violated by a legal special-q instance
+(κ = 2 > Σ/t = 3/2, exact-arithmetic counterexample), so stating it was an error on my part in the direction
+of flattering our own result; see notes/spotcheck-sa-specialq.md. Current status: the barrier **holds in the
+true special-q / multi-lattice model** (Theorem SQ-1) with the same constants 0.96150 / 1.21141, for
+**unbounded chain length and unbounded indices**, with no κ and no t-vs-Σ condition — because chaining is
+free (Lemma SQ-1: the chain collapses to one application with E the total count, no factor k; proof checked).
+It instead assumes **(SQ-R)**: each lattice's sieving region has log-area o(log N), plus chain uniformity and
+κ_j = O(1). (SQ-R) is met automatically by anything of L[1/3] cost (e/n = 0.044 at 1024 bits, 0.009 at 16384
+— computed), so this is a natural regime statement rather than an artificial coupling.
+**Still open:** fully non-uniform chains (as many lattices as sieved points); and sieving degree t > Σ with
+region log-area Θ(log N) and a side of degree ≥ 2 — which needs brute-force-scale boxes, outside the
+subexponential regime. Wall II is therefore a barrier for all subexponential-regime sieves, including
+lattice/special-q sieving. In two-ring NFS-type sieves, α < 1/3 requires
 ≥ L[1/3] sieved elements with norms smooth *by algebraic identity*, not ρ(u) chance (R2-A; conditional on
 the ρ heuristic). Small-char DLP has this (additive Frobenius, x^q − x = ∏(x − a)); Z lacks every known
 ingredient by theorem (P2).
