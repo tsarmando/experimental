@@ -1,0 +1,61 @@
+CHECK 0  Dickman rho vs 1/floor(u)!   (rho(u) <= 1/floor(u)! required)
+   u= 2.5  rho=1.2914e-01   1/floor(u)!=5.0000e-01  ok=True
+   u= 3.5  rho=1.6045e-02   1/floor(u)!=1.6667e-01  ok=True
+   u= 4.5  rho=1.3522e-03   1/floor(u)!=4.1667e-02  ok=True
+   u= 5.5  rho=8.4785e-05   1/floor(u)!=8.3333e-03  ok=True
+   u= 6.5  rho=4.1849e-06   1/floor(u)!=1.3889e-03  ok=True
+   u= 7.5  rho=1.6899e-07   1/floor(u)!=1.9841e-04  ok=True
+   u= 8.5  rho=5.7410e-09   1/floor(u)!=2.4802e-05  ok=True
+   u= 9.5  rho=1.6761e-10   1/floor(u)!=2.7557e-06  ok=True
+   u=10.5  rho=4.2761e-12   1/floor(u)!=2.7557e-07  ok=True
+   u=11.5  rho=9.6619e-14   1/floor(u)!=2.5052e-08  ok=True
+   u=12.5  rho=1.9549e-15   1/floor(u)!=2.0877e-09  ok=True
+   CHECK 0: PASS
+
+CHECK 1  Sigma*/t at the barrier's own optimum; t=2, e=(8/9)^(1/3)*n^(1/3)(ln n)^(2/3)
+     1024 bits  n=    709.8  e=  30.07  Sigma*=  6.871 (num   6.871)  Sigma*/t=  3.44
+     4096 bits  n=   2839.1  e=  54.24  Sigma*= 10.232 (num  10.232)  Sigma*/t=  5.12
+    16384 bits  n=  11356.5  e=  95.83  Sigma*= 15.395 (num  15.395)  Sigma*/t=  7.70
+    65536 bits  n=  45426.1  e= 166.83  Sigma*= 23.336 (num  23.336)  Sigma*/t= 11.67
+   g3 reported Sigma*/t = 3.4 / 5.1 / 7.7 / 11.7 -> compare last column
+
+CHECK 2  shared-root special-q, d1=1,d2=d: d/dtheta of pairwise cofactor threshold
+   coeff = (1+d)/t + (t-1)/d - 2    (>=0 means the special-q is neutral or harmful)
+   t<=Sigma rows (t,d<=40) with NEGATIVE coeff (an escape): NONE
+   t=2: d=1:+0.000  d=2:+0.000  d=3:+0.333  d=4:+0.750  d=5:+1.200  d=6:+1.667  d=7:+2.143
+   t=3: d=1:+0.667  d=2:+0.000  d=3:+0.000  d=4:+0.167  d=5:+0.400  d=6:+0.667  d=7:+0.952
+   t=4: d=1:+1.500  d=2:+0.250  d=3:+0.000  d=4:+0.000  d=5:+0.100  d=6:+0.250  d=7:+0.429
+   t=2 closed form (d-1)(d-2)/(2d) matches: True
+   t>Sigma rows: 741 total, 0 with NEGATIVE coeff (escape regime)
+
+CHECK 3  best in-model ln(Cost)/L13(n): plain box vs shared-root special-q, t=2
+    2048 bits   plain c=2.1700 (d=  7)    shared-q c=2.1700 (d=  7, theta/L=0.00)
+    8192 bits   plain c=2.1400 (d= 12)    shared-q c=2.1400 (d= 12, theta/L=0.00)
+   (shared-q must not be < plain; theta/L = 0 expected at its optimum)
+
+CHECK 4  AM-GM step:  Sigma*e/t + (t-1)n/dmax >= sqrt(2 e n)  whenever t <= Sigma
+   tested 1500240 parameter sets, violations: 0
+
+CHECK 5  weighted Dickman:  sum_j E_j*g(u_j)  <=  E*g(u_min)
+   max ratio over 20000 random chains = 1.000000  (must be <= 1); zero-denominator fails = 0
+
+CHECK 6  exact instance: f2(m)=N*q forces q | Res(a,x-m) AND q | Res(a,f2)
+   d=2 deg f2=2 q=1000033  f2(m)==N*q:True  share root mod q:True  q|both norms:True  gcd(q,N)=1  kappa=2 vs Sigma/t=1.50 -> VIOLATES kappa<=Sigma/t
+   d=3 deg f2=3 q=1000033  f2(m)==N*q:True  share root mod q:True  q|both norms:True  gcd(q,N)=1  kappa=2 vs Sigma/t=2.00 -> within kappa<=Sigma/t
+   d=4 deg f2=4 q=1000507  f2(m)==N*q:True  share root mod q:True  q|both norms:True  gcd(q,N)=1  kappa=2 vs Sigma/t=2.50 -> within kappa<=Sigma/t
+   d=5 deg f2=5 q=2000029  f2(m)==N*q:True  share root mod q:True  q|both norms:True  gcd(q,N)=1  kappa=2 vs Sigma/t=3.00 -> within kappa<=Sigma/t
+
+ALL CHECKS DONE
+
+CHECK 7  in-model optimisation: can chained special-q lower ln(Cost)/L13(n)?
+    2048 bits  t<=Sigma  plain (l=0)     c=0.8400  (t=2,Sigma=7)
+                       special-q k=1   c=0.8400  (t=2,Sigma=7, l/e=0.00, lnA/n=1.25e-02)
+                       special-q k=2   c=0.6000  (t=2,Sigma=2, l/e=100.50, lnA/n=2.59e-01)
+                       t>Sigma         c=0.6000  (t=3,Sigma=2, l/e=103.00, lnA/n=1.006) <- escape needs lnA/n=Theta(1)
+   65536 bits  t<=Sigma  plain (l=0)     c=0.9200  (t=2,Sigma=21)
+                       special-q k=1   c=0.9200  (t=2,Sigma=21, l/e=0.00, lnA/n=1.76e-03)
+                       special-q k=2   c=0.6000  (t=2,Sigma=2, l/e=100.50, lnA/n=2.51e-01)
+                       t>Sigma         c=0.6000  (t=3,Sigma=2, l/e=103.00, lnA/n=1.001) <- escape needs lnA/n=Theta(1)
+   kappa=1/2 columns must NOT be below the plain column; l/e=0 expected at their optimum.
+
+CHECK 7 DONE
