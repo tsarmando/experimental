@@ -1,0 +1,18 @@
+N = 16850989 = 4099*4111   n = 16.640  (25 bits)
+f1 = x - 4105;  f2 = x^2 + 1x + 16846848   disc = -67387391 < 0 (imaginary quadratic, units = +-1)
+f2(m) mod N = 0;  Res(f1,f2) mod N = 0
+h1 = 8.320  h2 = 16.640  H = 24.960;  D3 Lemma 1 check: d2*h1+d1*h2 = 33.280 >= n-2ln2 = 15.254  -> True
+t = 4 > Sigma = 3:  ell = 299.516 = 18.000 n;  q1 = 99.839, q2 = 199.677; q1+q2 = 299.516  (kappa = 1.000000)
+Q1 = 2^144: ln Q1 = 99.813 (target 99.839)
+Q2 = 3^182: ln Q2 = 199.947 (target 199.677);  rho2 ok = True
+ln D = 299.761;  ln A = ln D / t = 74.940  (A = e^74.9 ~ N^4.50)
+LLL sup-norms (ln, vs ln A = 74.94): 24.96, 91.05, 91.36, 91.52
+enumerated coefficient box [-5,5]^4: 14630 usable, divisibility failures 0
+cofactor gamma_1: max 128005025 (ln 18.67);  gamma_2: max 11882720349131000 (ln 37.01)
+   compare ln Q1 = 99.81, ln Q2 = 199.95, n = 16.64
+   => the artefact's claim (cofactors poly-size while ln Q_i = Theta(n)) is REFUTED
+fully-factored relations (both cofactors 2000-smooth): 0
+F2 matrix: 0 rows x 2 cols (unknowns)  -> relations exceed unknowns: False
+F2 kernel vectors found: 0
+kernel vectors with BOTH exact square roots: 0 of 0 tried
+NONTRIVIAL FACTORISATIONS: 0  -> artefact produced NO factor (degenerate)
