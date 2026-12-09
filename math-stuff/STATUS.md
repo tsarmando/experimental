@@ -34,9 +34,13 @@ free (Lemma SQ-1: the chain collapses to one application with E the total count,
 It instead assumes **(SQ-R)**: each lattice's sieving region has log-area o(log N), plus chain uniformity and
 κ_j = O(1). (SQ-R) is met automatically by anything of L[1/3] cost (e/n = 0.044 at 1024 bits, 0.009 at 16384
 — computed), so this is a natural regime statement rather than an artificial coupling.
-**Still open:** fully non-uniform chains (as many lattices as sieved points); and sieving degree t > Σ with
-region log-area Θ(log N) and a side of degree ≥ 2 — which needs brute-force-scale boxes, outside the
-subexponential regime. Wall II is therefore a barrier for all subexponential-regime sieves, including
+**t > Σ now closed too (sa-highdeg, verified):** t > Σ is exactly the condition that f_1·f_{i*} fits in the
+sieved degree window, so a = f_1 f_{i*} g is sieveable and **both norms vanish identically** on a short
+sublattice of rank t − Σ (I re-verified this with exact Sylvester determinants at degree vectors (1,2), (1,3),
+(2,2) for t = Σ…Σ+3 — 12/12 cases). Minkowski then pushes the useful minima to e^{Ω(n)}, cofactors blow up and
+(N3_r) fails; end-to-end run at (1,2), t = 4 yields 0 relations. So Σ/t is a *geometric* threshold, and the
+artefact is degenerate rather than real. **Still open:** fully non-uniform chains (as many lattices as sieved
+points). Wall II is therefore a barrier for all subexponential-regime sieves, including
 lattice/special-q sieving. In two-ring NFS-type sieves, α < 1/3 requires
 ≥ L[1/3] sieved elements with norms smooth *by algebraic identity*, not ρ(u) chance (R2-A; conditional on
 the ρ heuristic). Small-char DLP has this (additive Frobenius, x^q − x = ∏(x − a)); Z lacks every known
