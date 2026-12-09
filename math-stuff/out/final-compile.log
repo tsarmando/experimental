@@ -1,0 +1,17 @@
+=== BarrierPigeonhole.lean ===
+'relations_le_sum_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'barrier_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'barrier_pigeonhole_C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 sorry_count=0
+=== DickmanLogBound.lean ===
+'log_factorial_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dickman_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'smoothness_axiom_to_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rho_le_inv_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dickman_log_lower_of_integral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 sorry_count=0
+=== BarrierOptimisation.lean ===
+'barrier_cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'absorption_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'barrier_cube_bound_absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 sorry_count=0
