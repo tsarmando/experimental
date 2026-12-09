@@ -213,3 +213,78 @@
 [agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
 [agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
 [agy] quota exhausted for claude-sonnet-5-5-high; sleeping 8068 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 8038 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 8008 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7978 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7948 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7918 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7888 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7858 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7828 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7798 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7767 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-high -> claude-opus-5-5-high
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-high -> gemini-4-neon-high
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-high -> claude-sonnet-5-5-high
+[agy] quota exhausted for claude-sonnet-5-5-high; sleeping 7737 min
+[agy] quota out for gemini-4-carbon-medium (4 h); falling back to claude-opus-5-5-medium
+[agy] quota out for claude-opus-5-5-medium (127 h); falling back to gemini-4-neon-medium
+[agy] quota out for gemini-4-neon-medium (4 h); falling back to claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7648 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gemini-4-neon-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-medium -> claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7618 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gemini-4-neon-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-medium -> claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7588 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gemini-4-neon-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-medium -> claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7558 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gemini-4-neon-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-medium -> claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7528 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gemini-4-neon-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-medium -> claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7498 min
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-carbon-medium -> claude-opus-5-5-medium
+[agy] Claude and GPT models quota at 0%; preflight switch claude-opus-5-5-medium -> gemini-4-neon-medium
+[agy] Gemini Models quota at 0%; preflight switch gemini-4-neon-medium -> claude-sonnet-5-5-medium
+[agy] quota exhausted for claude-sonnet-5-5-medium; sleeping 7468 min
+[agy] quota exhausted for gemini-4-carbon-medium; sleeping 32 min
+[agy] quota exhausted for gemini-4-carbon-medium; sleeping 2 min
+{"round": 1, "drafts": 4, "accepted_drafts": [], "verdicts": {"D1": "REJECT", "D2": "REJECT", "D3": "REJECT", "D4": "REJECT"}, "lemmas_extracted": 0, "lemmas_accepted": 0, "excluded": 0, "agy_failures": 0}

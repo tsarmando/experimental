@@ -8,7 +8,12 @@ a uniformly constructible integer M with SLP length polylog(X) whose prime divis
 **Those are now provably weak, unconditionally, for G_m, the p+1 torus AND elliptic curves averaged over
 curves, with a SHARP exponent** (torsion r2 Thm T1 + r3 Thm 4.1/4.2, both Claude-spot-checked: averaged success ≤ X^{-1/max(A,1)+ε} for every
 SLP of length ≤ (log X)^A, in 12 ECM sampling models, both averaging modes, plus polylog-size unions of mixed
-type; and ≥ 1/(10X) always, so the exponent is EXACTLY 1 for A ≤ 1 and no c > 1 is possible for any A). A *fixed* non-CM curve is proved only under GRH (r2 D1, unchecked); genus 2 open. Related to τ-conjecture / VP vs VNP; no known barrier says it's
+type; and ≥ 1/(10X) always, so the exponent is EXACTLY 1 for A ≤ 1 and no c > 1 is possible for any A). A *fixed* non-CM curve: proved under GRH (r2 D1, unchecked), unconditional only for A < 2 — and
+**sa-t2 Thm 5 shows T2 for A > 2 is UNPROVABLE from the inputs all our unconditional arguments use** (a data
+set meeting Hasse + both Brun–Titchmarsh bounds + Weil has success probability exactly 1; A = 2 is the
+saturation point X^{1−1/A}·X^{1/2} = X, verified). It reduces to one smooth group-order count. Genus 2 open.
+Wall II's counting core is now machine-checked in Lean (9 theorems, 3 standard axioms, statement-audited,
+constant verified tight), modulo an explicit ρ ≤ 1 hypothesis. Related to τ-conjecture / VP vs VNP; no known barrier says it's
 impossible, but no construction beats L[1/2]-type.
 
 **Wall II — smoothness by construction (index calculus).** *(2026-12-05: model made faithful; one defect open.)*
