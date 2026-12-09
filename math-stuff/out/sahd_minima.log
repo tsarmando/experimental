@@ -1,0 +1,112 @@
+N = 16850989 = 4099*4111  (25 bits), n = 16.640
+
+--- deg(1,2) t=3: d=(1,2) Sigma=3 t=3  n=16.64 h1=8.32 h2=16.64 H=24.96
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 2.000
+    CONTROL t<=Sigma: Delta = f1*f2*Z[x]_(<0) is EMPTY (rank 0)
+    ln Q1=66.54 ln Q2=132.93 ln D=199.47 index-ok=True  ln A=66.49
+    ln rad(f1*f2) = 24.96   (bound H + Sigma ln2 = 27.04); ln A - ln rad(f1f2) = +41.53
+    LLL basis: -0.81, -0.23, +0.50   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 0 of 3  (predicted >= 0)
+    enumeration [-2,2]^3: 124 useful, 0 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 41.16  (ln g1=13.66, ln g2=27.50);  = 2.47 n
+    its ln rad - ln A = +0.75;  predicted useful excess (Sigma-1)H/Sigma = +0.00  -> cofactor prediction (Sigma-1)H = 0.00
+
+--- deg(1,2) t=4: d=(1,2) Sigma=3 t=4  n=16.64 h1=8.32 h2=16.64 H=24.96
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 2.000
+    ln Q1=99.81 ln Q2=199.95 ln D=299.76 index-ok=True  ln A=74.94
+    ln rad(f1*f2) = 24.96   (bound H + Sigma ln2 = 27.04); ln A - ln rad(f1f2) = +49.98
+    LLL basis: -49.98, +16.11, +16.42, +16.58   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 1 of 4  (predicted >= 1)
+    enumeration [-2,2]^4: 620 useful, 4 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 31.89  (ln g1=10.66, ln g2=21.23);  = 1.92 n
+    its ln rad - ln A = +16.76;  predicted useful excess (Sigma-1)H/Sigma = +16.64  -> cofactor prediction (Sigma-1)H = 49.92
+
+--- deg(1,2) t=5: d=(1,2) Sigma=3 t=5  n=16.64 h1=8.32 h2=16.64 H=24.96
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 2.000
+    ln Q1=83.18 ln Q2=165.89 ln D=249.07 index-ok=True  ln A=49.81
+    ln rad(f1*f2) = 24.96   (bound H + Sigma ln2 = 27.04); ln A - ln rad(f1f2) = +24.85
+    LLL basis: -24.85, -24.85, +15.99, +16.58, +17.04   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 2 of 5  (predicted >= 2)
+    enumeration [-2,2]^5: 3100 useful, 24 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 41.78  (ln g1=13.77, ln g2=28.01);  = 2.51 n
+    its ln rad - ln A = +15.99;  predicted useful excess (Sigma-1)H/Sigma = +16.64  -> cofactor prediction (Sigma-1)H = 49.92
+
+--- deg(1,2) t=6: d=(1,2) Sigma=3 t=6  n=16.64 h1=8.32 h2=16.64 H=24.96
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 2.000
+    ln Q1=83.18 ln Q2=165.89 ln D=249.07 index-ok=True  ln A=41.51
+    ln rad(f1*f2) = 24.96   (bound H + Sigma ln2 = 27.04); ln A - ln rad(f1f2) = +16.55
+    LLL basis: -16.55, -16.55, -16.55, +15.92, +16.53, +16.85   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 3 of 6  (predicted >= 3)
+    enumeration [-2,2]^6: 702 useful, 26 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 42.78  (ln g1=14.10, ln g2=28.68);  = 2.57 n
+    its ln rad - ln A = +16.73;  predicted useful excess (Sigma-1)H/Sigma = +16.64  -> cofactor prediction (Sigma-1)H = 49.92
+
+
+
+--- deg(1,3) t=4: d=(1,3) Sigma=4 t=4  n=16.64 h1=5.55 h2=3.81 H=9.35
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 1.229
+    CONTROL t<=Sigma: Delta = f1*f2*Z[x]_(<0) is EMPTY (rank 0)
+    ln Q1=44.36 ln Q2=95.58 ln D=139.94 index-ok=True  ln A=34.99
+    ln rad(f1*f2) = 9.35   (bound H + Sigma ln2 = 12.12); ln A - ln rad(f1f2) = +25.63
+    LLL basis: -0.61, -0.12, -0.05, +0.01   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 0 of 4  (predicted >= 0)
+    enumeration [-2,2]^4: 624 useful, 0 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 17.68  (ln g1=2.20, ln g2=15.49);  = 1.06 n
+    its ln rad - ln A = +0.80;  predicted useful excess (Sigma-1)H/Sigma = +0.00  -> cofactor prediction (Sigma-1)H = 0.00
+
+--- deg(1,3) t=5: d=(1,3) Sigma=4 t=5  n=16.64 h1=5.55 h2=3.81 H=9.35
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 1.229
+    ln Q1=59.61 ln Q2=127.44 ln D=187.05 index-ok=True  ln A=37.41
+    ln rad(f1*f2) = 9.35   (bound H + Sigma ln2 = 12.12); ln A - ln rad(f1f2) = +28.06
+    LLL basis: -28.06, +6.50, +6.61, +6.72, +6.91   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 1 of 5  (predicted >= 1)
+    enumeration [-2,2]^5: 3120 useful, 4 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 19.21  (ln g1=4.03, ln g2=15.18);  = 1.15 n
+    its ln rad - ln A = +7.32;  predicted useful excess (Sigma-1)H/Sigma = +7.01  -> cofactor prediction (Sigma-1)H = 28.06
+
+--- deg(1,3) t=6: d=(1,3) Sigma=4 t=6  n=16.64 h1=5.55 h2=3.81 H=9.35
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 1.229
+    ln Q1=51.29 ln Q2=88.99 ln D=140.28 index-ok=True  ln A=23.38
+    ln rad(f1*f2) = 9.35   (bound H + Sigma ln2 = 12.12); ln A - ln rad(f1f2) = +14.03
+    LLL basis: -14.03, -14.03, +6.55, +6.64, +6.76, +6.94   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 2 of 6  (predicted >= 2)
+    enumeration [-2,2]^6: 720 useful, 8 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 18.64  (ln g1=2.56, ln g2=16.08);  = 1.12 n
+    its ln rad - ln A = +7.67;  predicted useful excess (Sigma-1)H/Sigma = +7.01  -> cofactor prediction (Sigma-1)H = 28.06
+
+deg(2,2): could not find two irreducible quadratics
+
+
+deg(2,2) candidate quadratics found: 142; two shortest: [109, -1, 111], [73, -1, 112]
+--- deg(2,2) t=4: d=(2,2) Sigma=4 t=4  n=16.64 h1=4.71 h2=4.72 H=9.43
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 1.133
+    CONTROL t<=Sigma: Delta = f1*f2*Z[x]_(<0) is EMPTY (rank 0)
+    ln Q1=70.31 ln Q2=70.70 ln D=141.01 index-ok=True  ln A=35.25
+    ln rad(f1*f2) = 9.92   (bound H + Sigma ln2 = 12.20); ln A - ln rad(f1f2) = +25.33
+    LLL basis: -0.79, -0.40, -0.03, +0.24   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 0 of 4  (predicted >= 0)
+    enumeration [-2,2]^4: 624 useful, 0 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 20.26  (ln g1=9.02, ln g2=11.24);  = 1.22 n
+    its ln rad - ln A = -0.04;  predicted useful excess (Sigma-1)H/Sigma = +0.00  -> cofactor prediction (Sigma-1)H = 0.00
+
+--- deg(2,2) t=5: d=(2,2) Sigma=4 t=5  n=16.64 h1=4.71 h2=4.72 H=9.43
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 1.133
+    ln Q1=94.48 ln Q2=94.27 ln D=188.75 index-ok=True  ln A=37.75
+    ln rad(f1*f2) = 9.92   (bound H + Sigma ln2 = 12.20); ln A - ln rad(f1f2) = +27.83
+    LLL basis: -27.83, +6.07, +6.19, +6.86, +6.91   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 1 of 5  (predicted >= 1)
+    enumeration [-2,2]^5: 3120 useful, 4 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 21.33  (ln g1=9.41, ln g2=11.92);  = 1.28 n
+    its ln rad - ln A = +6.90;  predicted useful excess (Sigma-1)H/Sigma = +7.07  -> cofactor prediction (Sigma-1)H = 28.28
+
+--- deg(2,2) t=6: d=(2,2) Sigma=4 t=6  n=16.64 h1=4.71 h2=4.72 H=9.43
+    irred True/True  N|Res(f1,f2) True  D3 L1: (d2h1+d1h2)/n = 1.133
+    ln Q1=70.31 ln Q2=70.70 ln D=141.01 index-ok=True  ln A=23.50
+    ln rad(f1*f2) = 9.92   (bound H + Sigma ln2 = 12.20); ln A - ln rad(f1f2) = +13.58
+    LLL basis: -13.58, -13.58, +5.77, +6.04, +6.73, +6.91   (ln lambda_j - ln A)
+    reduced basis vectors divisible by f1 or f2: 2 of 6  (predicted >= 2)
+    enumeration [-2,2]^6: 720 useful, 8 degenerate (N_i = 0)
+    SMALLEST useful cofactor product: ln(g1*g2) = 22.65  (ln g1=12.47, ln g2=10.18);  = 1.36 n
+    its ln rad - ln A = +5.77;  predicted useful excess (Sigma-1)H/Sigma = +7.07  -> cofactor prediction (Sigma-1)H = 28.28
+
+
