@@ -19,3 +19,10 @@ Both agy pools can be empty for days. Then there is NO Gemini/second-family crit
 you must substitute for it yourself: after drafting, do a separate adversarial pass over your own draft,
 assuming every step is wrong until justified and every citation wrong until checked, and fix or GAP-mark what
 that pass finds. Say in your report that no independent-family check was possible.
+
+## Verification independence (added 2026-12-11)
+Record which model produced each draft and each verdict (.model files next to each output). A draft and its
+verdict from the same model family is NOT independent verification — say so in your report. On 2026-12-11 a
+Gemini verifier refuted three Claude-written GRH drafts with explicit counterexamples, including one claim the
+director had already committed; and a cheaper cross-verifier disagreed with the careful per-draft verifiers in
+both directions. Weight specific, counterexample-bearing verdicts above comparative summaries.
