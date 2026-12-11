@@ -1,3 +1,4 @@
 
-error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 48h34m55s.
-AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 48h34m55s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"8de57448-bb91-45f9-8a6d-48442e13671f-1"}
+error: agent executor error: generating and executing: A response attempt was blocked by content safety filters
+Output retries exhausted after 4 attempts
+AGY_ERROR: {"short_error":"agent executor error: generating and executing: A response attempt was blocked by content safety filters\nOutput retries exhausted after 4 attempts","status":"UNKNOWN","error_code":2,"code_kind":"grpc","retryable":false,"error_id":"4d3705af-ab84-47d0-9d55-1ac58d50d4d7-10"}
