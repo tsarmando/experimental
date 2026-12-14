@@ -1,0 +1,111 @@
+# Cross-Draft Verification Report (`D1`, `D2`, `D3`)
+
+## 0. Summary Verdicts and Visibility Declarations
+
+- `DRAFT D1: REJECT — Section 0 (Concrete fatal error 1) and Theorem 1(2i) make a false mathematical claim: per-lattice (N1) upper bounds |E_j| = o(E_j) do not imply |E_j| >= 1, B-smoothness, or cross-lattice row distinctness, and D1's altered (N2) (leaving E_j unconstrained by Dickman's rho) already breaks single-lattice (k = 1) Theorems A and B of Model M at quasi-polynomial cost E = L_N[0]; in addition, Proposition 4(2) uses h_1(s) >= 0 to justify an inequality requiring h_2(s) >= 0 with an inverted skew formula, and Proof of Proposition 3 retains raw scratch notes violating Standing Instruction 1.`
+- `DRAFT D2: REJECT — Theorem 2(2) is false under D2's own stated axioms (N1_r)-(N3_r): because D2's (N2_r) multiplies rho(u_{i,j}) by full set size E rather than tested-pair subset size, an explicit admissible family in Z[x] (N = u^2 + 2, Sigma_max = 3, t = 4, s = 1) with selective testing achieves ln Cost = (sqrt(3)/2 + eps) sqrt(n ln n) < (1 - o(1)) sqrt(n ln n) (and algebraically (1/sqrt(2) + eps) sqrt(n ln n)); moreover, the visible proof of Theorem 2(2) degenerates into ~4.5k characters of raw scratch notes ("Wait:", "TEST THAT!", "AHA!!", "BINGO!!"), violating Standing Instruction 1.`
+- `DRAFT D3: REJECT — Execution failed ("AGY_FAILED"); the draft contains zero mathematical definitions, claims, or proofs for its assigned k = Theta(E), E_j = O(1) non-uniform special-q direction.`
+
+### Visibility Declaration (Standing Instruction 4)
+1. **External reports audited by D1 and D2:** `paths/sa-specialq/REPORT.md`, `paths/sa-highdeg/REPORT.md`, and `paths/sa-n4r/REPORT.md` are not included in the prompt text and are **NOT VISIBLE**. Both D1 and D2 properly declared those files `NOT VISIBLE` and restricted their audits to the claims in their briefings.
+2. **Harness truncations (not penalized as cutoff defects):**
+   - **D1** is cut at **35,577 of 44,875 characters**, mid-word in Proposition 4(3) (`For **every** integer N >= 2, **every** degr`). The rest of Proposition 4(3), the entire Proof of Proposition 4, and any closing SI 24 list are **NOT VISIBLE** (marked neither correct nor erroneous).
+   - **D2** is cut at **35,577 of 58,405 characters**, mid-sentence in the Proof of Theorem 2(2) (`while **each (a, j) is count`). The completion of Proof of Theorem 2(2), the entire Proof of Theorem 2(3), and any closing SI 24 list are **NOT VISIBLE** (marked neither correct nor erroneous).
+   - **D3** is visible in full (`AGY_FAILED`, 10 characters).
+3. Every verdict above rests **exclusively on errors in visible text**.
+
+---
+
+## 1. Per-Draft Audit and Per-Lemma Verification (Standing Instructions 20–21)
+
+### 1.1 Audit of Draft D1 (Adversarial Audit of `sa-specialq`)
+
+| Item in D1 | Verification Status | Logical & Hypothesis Check |
+| :--- | :--- | :--- |
+| §2 Model $\mathcal{M}_r^{\mathrm{SQ}}$ & Axiom (NED) | **checked and correct** (with `(N2)` caveat below) | Properly separates sufficiency vs. necessity of $R > U$ via labeled Axiom (NED) (SI 8); omits mandatory `(N2)` specification on `(N1)` exception sets. |
+| Proposition 1(1) & 1(2a–c) (Attack 1: per-lattice $i_0(j)$) | **checked and correct** | Pointwise bound $\max(0,|I|-1) \le |I\setminus\{i_0\}|$, denominator drop $\pi(B_{i_0(j)}) \ge 1$, and max pullout are exact and uniform in $r, k$. All three counterexamples when $B_1=1$, $\mathcal{U}\subsetneq[r]$, or $\mathrm{Cost}=|\bigcup_j\mathcal{A}_j|$ are valid. |
+| Proposition 2(1) (`SQ-R` at $E_j=1$) | **checked and correct** | $E_j = 1 \implies x_j = 0 = o(n)$ satisfies `SQ-R`, `SQ-U`, and $\kappa_j=1$, yet $A_j = O(1) \not\to \infty$, violating `(N1)`'s hypothesis $\ln A_j \to \infty, A_j \gg \Sigma$. |
+| Section 0 Fatal Error 1, Theorem 1(2i), & Proposition 2(2) | **checked and wrong** (**FATAL**) | False existential claim in Section 0 and broken `(N2)` formalization that already falsifies $k=1$ in $\mathcal{M}$ (proof below). |
+| Proposition 2(3)–(5) (bimodal chain, union bound, sparse box) | **checked and correct** | Bimodal $(q_1=2, q_{j\ge 2}\sim Q)$ forces $\max_j \rho(u_{i,j}) = \rho(u_{i,1}) = \exp(-o(n^{1/3}(\ln n)^{2/3}))$; sparse $\mathcal{A}_1 \subset [-e^n, e^n]^2$ has $x_1 = 2n + 2\ln 2 \neq o(n)$ unless $E_j \ge c_0 e^{x_j}$ is assumed. |
+| Lemma 3.1 (Constant optimization) | **checked and correct** | AM-GM gives $b_* = \sqrt{\gamma\sqrt{c}/3}$ and $c_*(\gamma) = (16\gamma^2/9)^{1/3}$; values $(8/9)^{1/3} \approx 0.96150$, $(16/9)^{1/3} \approx 1.21141$, $(4/9)^{1/3} \approx 0.76314$ verified. |
+| Proposition 3 (Quadratic ideal-lattice multiplicity) | **checked and correct** (contains SI 1 scratch text) | Every polynomial property (monic, primitive, Eisenstein/negative-discriminant irreducible, distinct, root $m \bmod N$), residue count $\ge (\frac{3}{4}-o(1))q$, PNT sum $\sim \frac{9Q^2}{8\ln Q}$, Gauss reduction $A_j \le 10 L_0 \sqrt{2Q}$, and threshold $c > (4/9)^{1/3}$ are mathematically valid. Proof retains raw scratch notes (`Wait—to ensure...!!`). |
+| Proposition 4(1) ($\kappa = 2 > 3/2$ admissibility) | **checked and correct** | $f_1(x)=x-1$, $f_2(x)=(x-1)^2+Nq$ satisfy all $\mathcal{M}_2$ conditions; on $\Lambda_q = \{a_1(x-1)+uq\}$, $N_1(a)=uq$ and $N_2(a)=q(u^2q+Na_1^2)$ (including $a_1=0$), so $\kappa = 2 > 3/2$. |
+| Proposition 4(2) (Resultant-height absorption) | **checked and wrong** (justification & skew formula) | Conclusion holds, but D1 writes inverted skew $h_1(s) = \ln\max(s^{1/2}, m s^{-1/2})$ and invokes $h_1(s) \ge 0$ to deduce $h_1 + h_2 \ge \frac{1}{2}(2h_1+h_2)$, whereas $(h_1+h_2) - \frac{1}{2}(2h_1+h_2) = \frac{1}{2}h_2$ requires $h_2(s) \ge 0$. |
+| Theorem 1(3), Proposition 4(3), & Proof of Prop. 4 | **not checked** (**NOT VISIBLE**) | Cut off at char 35,577. Theorem 1(3) ($\kappa = d+1 \to \infty$) is unsubstantiated in visible text. |
+
+**Proof of Concrete Fatal Error in D1:**
+1. In **Section 0 (Concrete fatal error 1)**, D1 asserts unconditionally that when $E_j = \lceil(\ln n)^4\rceil \to \infty$, *"each lattice's `(N1)` exception set $\mathcal{E}_j$ of size $|\mathcal{E}_j| = o(E_j)$ sums across $k$ lattices to $\sum_{j=1}^k |\mathcal{E}_j| \ge k$, supplying $> \sum_i \pi(B_i)$ relations at quasi-polynomial total enumeration $E = \exp((\ln n)^2 + O(\ln\ln n)) = L_N[0]$."* This statement is **false**: `(N1)` asserts an *upper* bound $|\mathcal{E}_j| = o(E_j)$ (which permits $\mathcal{E}_j = \emptyset$), does not imply that elements of $\mathcal{E}_j$ have $B_i$-smooth norms on $\ge 2$ sides, and does not imply that $\mathcal{E}_1, \dots, \mathcal{E}_k$ are disjoint across lattices (repeating the same polynomial $a$, e.g. $a(x) = x - m$, $k$ times adds at most $1$ independent row to matrix rank $R$, not $k$).
+2. Furthermore, Proposition 2(2) obtains $R \le (r-1)\sum_{j=1}^k |\mathcal{E}_j| + \sum_{j=1}^k E_j \sum_{i \neq i_0(j)} \rho(u_{i,j})e^{Cu_{i,j}}$ only by restricting `(N2)` to $\mathcal{A}_j \setminus \mathcal{E}_j$. In Problem §1, `(N2)` bounds the smooth fraction of the **entire** sieved set by $\rho(u)e^{O(u)}$ (*"however the sieved set was chosen"*). Under D1's relaxed `(N2)`, **even a single lattice ($k = 1$) in the two-ring model $\mathcal{M}$** violates Theorem A and Theorem B at $L_N[0]$: set $k = 1$, $r = 2$, $\beta = (\ln n)^2$, $U = 2\pi(e^\beta) \le 2 e^{(\ln n)^2}$, $E = E_1 = \lceil (\ln n)^4 e^{(\ln n)^2} \rceil = L_N[0]$, and $|\mathcal{E}_1| = U + 1 = O(E_1 / (\ln n)^4) = o(E_1)$. Thus D1's claimed "$k$-blowup" is not a multi-lattice defect of `Lemma SQ-1`, but an artefact of misstating `(N2)`.
+
+---
+
+### 1.2 Audit of Draft D2 (Adversarial Audit of `sa-highdeg`)
+
+| Item in D2 | Verification Status | Logical & Hypothesis Check |
+| :--- | :--- | :--- |
+| §1 Model $\mathcal{M}_r$ | **checked and correct** (as a formal definition, but $(\text{N2}_r)$ omits subset restriction) | Explicitly labels $(\text{N3}_r)$ as a no-early-dependency heuristic (SI 8) and enforces $N_i(a) \neq 0$. However, $(\text{N2}_r)$ puts global $E = |\mathcal{S}|$ on the RHS even under selective testing $T(a) \subseteq V$. |
+| Theorem 1 (Counterexample to `sa-highdeg` Minkowski step) | **checked and correct** | Tested down to $N=9, 15$ ($m \ge 3$) and real $A_1 \ge 4$: $f_1(x)=x-m$, $f_2(x)=x^2+(q-1)x+(m+r_0)$ are monic, primitive, irreducible ($\mathrm{disc}(f_2) \le -11 < 0$), $\mathrm{Res}(f_1,f_2)=N$, $\lambda_1(\Delta) = e^H$, $\det(\Lambda(I_1,I_2)) = N_1(a_0)N_2(a_0) \in [\frac{8}{125}A_1^3 e^{3H}, \frac{56}{27}A_1^3 e^{3H}]$, yet $\mu(\Lambda\setminus\Delta) \le \|a_0\|_{1,\infty} \le A_1 \ll A_1 e^{2H/3}$. Completely refutes `sa-highdeg`. |
+| Lemma 1(1)–(3) (Rank and skew minima of $\Delta$) | **checked and correct** | Exact skew normalization $\hat{f}_i(z) = s^{d_i/2}f_i(z/s)$; product bound $\prod_{j=1}^{t-\Sigma}\lambda_j(\Delta) \le (2^\Sigma e^H)^{t-\Sigma}$ holds for all $s>0$, while $\lambda_{t-\Sigma}(\Delta) \ge \frac{1}{t}e^H \max(s,s^{-1})^{(t-1-\Sigma)/2}$ refutes `sa-highdeg`'s per-minimum bound for $t \ge \Sigma+2$ and large $\max(s,s^{-1})$. |
+| Proposition 1(1)–(2) (`sa-highdeg` vs `sa-n4r`, $\Delta$-avoidance) | **checked and correct** (minor SI 1 note `( wait: ...!)`) | Cleanly reconciles linear reduction $\Phi_{I_1,I_{i^*}}$ (coefficient lattice) with bidegree-$(d_1,d_{i^*})$ norm map $\mathcal{N}$ (union of $d_k$ hyperplanes mod split $p$), and proves $|\mathcal{B}_t(A,1)\setminus\Delta| \ge (1-2^{-\Sigma})|\mathcal{B}_t(A,1)|$ for $A \ge 2$. |
+| Lemma 2 (Skew height bound for $t > d_i+d_j$) | **checked and correct** | Rigorously proves $(t-1)(h_i+h_j) \ge n - d_i d_j \ln 2$ for all $s > 0$, including the edge case $f_j(x) = \pm x$ (SI 19). |
+| Theorem 2(1) (Single-pair quantifier failure) | **checked and correct** | Adjoining two passive linear polynomials to an $L_N[1/3]$ MNFS tuple with $t=3 > 1+1$ refutes $t > d_1 + d_{i^*}$ as a single-pair hypothesis. |
+| Theorem 2(2) (Low-degree $t > \Sigma_{\max}$ bound $\ln\mathrm{Cost} \ge (1-o(1))\sqrt{n\ln n}$) | **checked and wrong** (**FATAL**) | False for selective testing $T(a) \subseteq V$ under D2's stated axioms $(\text{N1}_r)$–$(\text{N3}_r)$ (explicit counterexample below); visible proof also contains ~4.5k chars of raw scratch notes violating SI 1 and cuts off unfinished. (The $T(a)=V$ subclaim $(\sqrt{2}-o(1))\sqrt{n\ln n}$ is valid.) |
+| Theorem 2(3) (Box-filling $(1/\sqrt{2}-o(1))\sqrt{n\ln n}$ bound) | **not checked** (proof **NOT VISIBLE**) | Proof fell completely past the 35,577-char cut. |
+
+**Explicit Counterexample Refuting D2's Theorem 2(2) (Standing Instructions 6, 16, 25):**
+Fix $b := \frac{\sqrt{3}}{2} + 0.01 \approx 0.8760$ and $e_0 := \frac{\sqrt{3}}{2} + 0.02 \approx 0.8860 < 1$. For large $X \to \infty$, let $P_0 := \prod_{5 \le p \le \frac{1}{8}\ln X} p$. By Erdős's elementary product bound $\prod_{p \le y} p \le 4^y$, $P_0 \le 4^{\frac{1}{8}\ln X} = X^{\frac{\ln 4}{8}} < X^{0.18} \ll X^{1/2}$. Since $\gcd(6, P_0) = 1$, choose $u = k_0 P_0 \in [X^{1/2}, 2X^{1/2}]$ with $u \equiv 1 \pmod 6$, and set $N := u^2 + 2$ ($n := \ln N = \ln X + O(1)$). Then $N \equiv 3 \pmod 6$ is odd composite ($3 \mid N, N > 3$), and no prime $5 \le p \le \frac{1}{8}\ln X$ divides $N$ (as $N \equiv 2 \pmod p$), so every prime factor $p \neq 3$ of $N$ satisfies $p > \frac{1}{9}n$, leaving at most $9$ prime factors $> 3$.
+
+Set $E := 2\lfloor \frac{1}{2}\exp(e_0\sqrt{n\ln n})\rfloor$, $r_V := \frac{E}{2} + 1$, $V := \{1,\dots,r_V\}$. Among $b = 3j$ ($1 \le j \le 2r_V$), $u + 3j \equiv 1 \pmod 3$ and at most $9(\frac{18r_V}{n}+1) = o(r_V)$ values share a prime factor $> 3$ with $N$; pick $0 < b_1 < \dots < b_{r_V-1} \le 6r_V$ with $\gcd(u+b_i, N) = 1$, and define
+$$f_i(x) := (u + b_i)x + (2 - b_i u) \quad (1 \le i \le r_V - 1), \qquad f_{r_V}(x) := x^2 + 2.$$
+- **Admissibility (SI 16):** $d_1 = \dots = d_{r_V-1} = 1$, $d_{r_V} = 2$, so $\Sigma_{\max} = 3 \le \sqrt{2n/\ln n}$; set $t := 4 > \Sigma_{\max}$ and $s := 1$. $f_{r_V}$ is monic quadratic of discriminant $-8 < 0$ (primitive, irreducible); each $f_i$ ($i < r_V$) has degree $1$ and $\gcd(u+b_i, 2-b_i u) = \gcd(u+b_i, u^2+2) = \gcd(u+b_i, N) = 1$ (primitive, irreducible). Positive leading coefficients $u+b_1 < \dots < u+b_{r_V-1}$ and $\deg f_{r_V} = 2 \neq 1$ ensure pairwise non-association. At $m := u$, $f_i(u) = f_{r_V}(u) = u^2 + 2 = N \equiv 0 \pmod N$.
+- **Heights & $(\text{N1}_r)$:** At $s=1$, $h_{r_V} = \ln 2$ and $h_i = \ln\max(u+b_i, |2-b_i u|) = \frac{1}{2}n + O(\sqrt{n\ln n})$ ($i < r_V$). Set $A := \lceil E^{1/4}\rceil = \exp(\frac{e_0}{4}\sqrt{n\ln n}+O(1))$, so $\ln A \to \infty$, $A \gg 3$, and choose $\mathcal{S} \subset \mathcal{B}_4(A,1)$ of size $E$ (satisfying box-filling $E \ge \frac{1}{32}(2A)^4$!) from the $(1-o(1))|\mathcal{B}_4(A,1)|$ elements satisfying $(\text{N1}_r)$ with zero exceptions. Then $S_{i, r_V} = 3\ln A + 3(h_i+h_{r_V}) - 3C_1 = (\frac{3}{2} + o(1))n$ for all $i < r_V$.
+- **Selective testing & satisfaction of $(\text{N2}_r)$–$(\text{N3}_r)$:** Set $B_1 = \dots = B_{r_V-1} := 2$ ($\pi(B_i)=1$) and $B_{r_V} := \exp(b\sqrt{n\ln n})$. Partition $\mathcal{S} = \bigsqcup_{i=1}^{r_V-1} \mathcal{S}_i$ into pairs $|\mathcal{S}_i| = 2$, testing $T(a) := \{i, r_V\}$ ($k(a)=2$) on $\mathcal{S}_i$. Assign smooth indicators so each $a \in \mathcal{S}_i$ is smooth on $\{i, r_V\}$ and non-smooth on all $i' \neq i$. Then:
+  - For $1 \le i < i' < r_V$, the smooth pair count is $0 \le E\rho(u_{i,i'})e^{C_2 u_{i,i'}}$.
+  - For $\{i, r_V\}$, $u_{i,r_V} = \frac{3}{2b}\sqrt{n/\ln n}(1+o(1))$, so $u_{i,r_V}\ln u_{i,r_V} = (\frac{3}{4b}+o(1))\sqrt{n\ln n}$. Since $e_0 - \frac{3}{4b} = 0.886 - \frac{0.75}{0.876} > 0.029 > 0$, D2's $(\text{N2}_r)$ RHS satisfies $E\rho(u_{i,r_V})e^{C_2 u_{i,r_V}} \ge \exp(0.028\sqrt{n\ln n}) > 2 = |\mathcal{S}_i|$ for every $i < r_V$.
+  - $\mathrm{Relations} = \sum_{a\in\mathcal{S}}(2-1) = E > \frac{E}{2} + \pi(e^{b\sqrt{n\ln n}}) = \mathrm{Unk}$ (as $b < e_0$), and $\mathrm{Cost} = E + 2E = 3E$, giving $\ln\mathrm{Cost} = (0.886 + o(1))\sqrt{n\ln n} < (1 - o(1))\sqrt{n\ln n}$, refuting Theorem 2(2). (Algebraically, if $S_{i,r_V} = (1+o(1))n$ were achievable, $\min_{b>0}\max(b, \frac{1}{2b}) = \frac{1}{\sqrt{2}} \approx 0.7071$.)
+
+---
+
+### 1.3 Audit of Draft D3 (Non-Uniform Special-$q$ Chains $k = \Theta(E), E_j = O(1)$)
+- **Status:** `AGY_FAILED` (no output generated). All assigned questions remain unaddressed.
+
+---
+
+## 2. Cross-Draft Comparison: Contradictions, Shared Blind Spots, and Relative Strength (SI 22–23)
+
+### 2.1 Direct Contradictions and Model Mismatches Between D1 and D2
+1. **Skew Mahler Measure Convention:** For the shared-skew box $|a_j| \le A s^{j-(t-1)/2}$ of Problem §1, **D2** derives the consistent normalization $\hat{f}_i(z) = s^{d_i/2}f_i(z/s)$, giving $h_1(s) = \ln\max(s^{-1/2}, |m|s^{1/2})$ for $f_1(x) = x - m$ and $h_j(s) = -\frac{1}{2}\ln s$ for $f_j(x) = \pm x$. **D1** (Proposition 4(2)) uses the reciprocal formula $\ln\max(s^{1/2}, m s^{-1/2})$ ($s \leftrightarrow s^{-1}$) and misidentifies which term of $2h_1 + h_2$ is dropped when bounding $h_1 + h_2$ from below.
+2. **Inconsistent Formalizations of `(N1)` + `(N2)`:**
+   - **D1** restricts `(N2)` to $\mathcal{A}_j \setminus \mathcal{E}_j$ and treats $\mathcal{E}_j$ ($|\mathcal{E}_j| = o(E_j)$) as unconstrained smooth relations, contradicting Problem §1's `(N2)` even at $k = 1$.
+   - **D2** applies $(\text{N2}_r)$ globally with factor $E = |\mathcal{S}|$ on every pair $\{i,j\}$, ignoring selective testing $T(a) \subseteq V$ where pair $\{i,j\}$ is tested only on $\mathcal{S}_{i,j} \subset \mathcal{S}$. This violates Problem §1's requirement that `(N2)` hold *"however the sieved set was chosen"*—yet naively replacing $E$ by $|\mathcal{S}_{i,j}|$ fails whenever $|\mathcal{S}_{i,j}| = O(1)$ because `(N1)` requires subset size $\to \infty$!
+3. **Cost Accounting Differences (SI 22):** D1 assumes full active-side testing on $k$ special-$q$ lattices ($\mathrm{Cost} \ge \sum_{j=1}^k E_j$, no per-element side selection), whereas D2 works on $k = 1$ lattice with selective per-element side testing ($\mathrm{Cost} \ge E + \sum_{a \in \mathcal{S}}|T(a)|$). Their numerical constants cannot be equated without unifying these two cost models.
+
+### 2.2 Shared Blind Spots Across the Drafts
+1. **The $O(1)$-Element Subset / Non-Uniform Chain Gap (Linking D1 Prop. 2(1), D2 Thm. 2(2), and D3's Failure):** All three drafts fail on the *same* underlying mechanism: partitioning total work $E$ into $k = \Theta(E)$ tiny slices of size $O(1)$—whether $k$ special-$q$ lattices $\mathcal{A}_j$ of size $E_j = O(1)$ (D1 Prop. 2(1) and D3's failed assignment) or $r_V - 1 = \Theta(E)$ selectively tested side-pairs $\mathcal{S}_{i, r_V}$ of size $2$ (our counterexample to D2 Thm. 2(2)). Per-slice `(N1)` breaks on $O(1)$-sized slices; restoring the barrier requires applying `(N1)`–`(N2)` **globally** to distinct elements $\bigcup \mathcal{A}_j \subset \mathbb{Z}[x]_{<t}$ and charging **special-$q$ large-prime columns $> B_i$** (plus $\Omega(k)$ lattice-setup cost).
+2. **Uncharged Special-$q$ Unknowns Above $B_i$ and Cross-Lattice Rank:** In D1's Proposition 3 ($r = 2Q+2, B_{i\ge 3} = 2 < Q \le q_j$), each prime ideal $\mathfrak{q}_j$ of norm $q_j > B_{i_*(j)}$ adds a distinct large-prime unknown to $U$ unless cancelled across $\ge 2$ smooth elements in $\Lambda_j$, and identical elements $a \in \mathcal{A}_{j_1} \cap \mathcal{A}_{j_2}$ contribute $0$ additional rank to $R$. Neither draft incorporates these two rank/column constraints into a positive multi-lattice lower bound.
+3. **Determinant-$N$ Polynomial-Lattice Height Growth:** Problem §"Target" notes that degree-$\le d$ polynomials with root $m \pmod N$ lie in a determinant-$N$ lattice, forcing height growth as $r \to \infty$. Neither D1 nor D2 proves an $r$-dependent height lower bound from this lattice.
+4. **Draft Hygiene & Length Discipline (SI 1 & SI 3):** Both D1 (44.9k chars) and D2 (58.4k chars) exceeded the 20k-character target by $>2\times$, left raw scratch self-corrections inside proofs, and lost final proofs to the 35.6k-character cut.
+
+### 2.3 Strength Comparison Against Assigned Directions (SI 23)
+- **D2 is strongest on its core adversarial target** (Points 1–2 of its briefing): Theorem 1, Lemma 1, Proposition 1, and Lemma 2 are 100% rigorous, completely elementary, and definitively refute `sa-highdeg`'s Minkowski argument while cleanly reconciling `sa-highdeg` with `sa-n4r`. D2 fails only because it overreached in Theorem 2(2) with a broken selective-testing bound and left 4.5k characters of raw scratch notes in the proof.
+- **D1 is strong on Attacks 1, 2(iii), and 4(1):** Proposition 1 (guarded soundness + 3 counterexamples for $i_0(j)$), Proposition 3 (quadratic ideal-lattice multiplicity $k \sim \frac{9Q^2}{8\ln Q}$ across $r = 2Q+2$ rings), and Proposition 4(1) ($\kappa = 2 > 3/2$ admissibility) are genuine, high-value audit results, marred by the false exception-set fatal objection in Section 0 / Theorem 1(2i) and the Proposition 4(2) slip.
+- **D3** produced nothing (`AGY_FAILED`).
+
+---
+
+## 3. Mandatory Closing Ledger (Standing Instruction 24)
+
+**(a) Proved results in this verification (with full hypotheses):**
+1. *Refutation of D1 Section 0 Fatal Error 1 / Proposition 2(2)'s $k$-interpretation:* Under D1's relaxed `(N2)` (leaving $|\mathcal{E}_j| = o(E_j)$ unconstrained by $\rho$), even $k = 1, r = 2, \beta = (\ln n)^2, E_1 = \lceil(\ln n)^4 e^{(\ln n)^2}\rceil$ admits $|\mathcal{E}_1| = 2\pi(e^\beta)+1 = o(E_1)$, violating $k=1$ Theorems A/B of $\mathcal{M}$ at $L_N[0]$; under Problem §1's actual `(N2)`, $|\mathcal{E}_j| = o(E_j)$ neither implies $|\mathcal{E}_j| \ge 1$ nor yields smooth/distinct rows.
+2. *Counterexample refuting D2 Theorem 2(2):* For infinitely many odd composite $N = u^2 + 2$, the explicit tuple $f_i(x) = (u+b_i)x + (2-b_i u)$ ($1 \le i < r_V$), $f_{r_V}(x) = x^2+2$ ($\Sigma_{\max} = 3 \le \sqrt{2n/\ln n}, t = 4, s = 1, A = \lceil E^{1/4}\rceil$) satisfies all hypotheses of D2 Theorem 2(2) and all stated axioms $(\text{N1}_r)$–$(\text{N3}_r)$ of D2 §1 with $\ln\mathrm{Cost} = (\frac{\sqrt{3}}{2} + 0.02 + o(1))\sqrt{n\ln n} < (1 - o(1))\sqrt{n\ln n}$.
+3. *Verified results from D1 & D2:* D1 Propositions 1, 2(1,3–5), Lemma 3.1, Proposition 3, Proposition 4(1); D2 Theorem 1, Lemma 1, Proposition 1, Lemma 2, Theorem 2(1), and the $T(a)=V$ subcase of Theorem 2(2) (under each statement's explicit hypotheses).
+
+**(b) Remaining GAPs across the corpus:**
+- **GAP 1:** Unsettled $k = \Theta(E), E_j = O(1)$ non-uniform special-$q$ regime (D3 `AGY_FAILED`; global `(N1)` + special-$q$ large-prime column accounting + $\Omega(k)$ lattice-setup cost not yet assembled).
+- **GAP 2:** Unseen proofs past the 35,577-char cut: D1 Theorem 1(3) / Proposition 4(3) ($\kappa = d+1 \to \infty$ construction) and D2 Theorem 2(3) (box-filling $L_N[1/2, 1/\sqrt{2}]$ proof) are **NOT VISIBLE**.
+- **GAP 3:** Subset-consistent formulation of $(\text{N1}_r)$–$(\text{N2}_r)$ under selective side testing $T(a) \subseteq V$ when $|\mathcal{S}_{i,j}| = O(1)$.
+
+**(c) Literature results used in this verification:**
+1. **P. Erdős (1932)**, *"Beweis eines Satzes von Tschebyschef"*, Acta Litt. Sci. Szeged **5**, 194–198: for all real $y \ge 1$, $\prod_{p \le y} p \le 4^y$ (used for $P_0 \le 4^{\frac{1}{8}\ln X}$ in the refutation of D2 Theorem 2(2); hypotheses $y = \frac{1}{8}\ln X \ge 1$ satisfied for $X \ge e^8$).
+2. **N. G. de Bruijn (1951)**, *"On the number of positive integers $\le x$ and free of prime factors $> y$"*, Indag. Math. **13**, 50–60: Dickman asymptotic $\ln\rho(u) = -(1 + o(1))u\ln u$ as $u \to \infty$ (used in verifying D1 Lemma 3.1/Prop. 3 and D2 Theorem 2(2) counterexample; hypothesis $u \to \infty$ satisfied).
+3. **J. Hadamard (1896)**, Bull. Soc. Math. France **24**, 199–220, and **Ch.-J. de la Vallée Poussin (1896)**, Ann. Soc. Sci. Bruxelles **20**, 183–256 (Prime Number Theorem $\pi(x) = (1+o(1))x/\ln x$ as $x \to \infty$; used in verifying D1 Proposition 3 and $\ln\pi(B) = (1+o(1))\beta$).

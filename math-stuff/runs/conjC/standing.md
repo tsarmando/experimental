@@ -2,30 +2,31 @@
 
 # Updated Standing Instructions
 
-1. Be fully rigorous. Mark every unproved, hand-waved or assumed step as **GAP** in the text where it occurs. Never leave scratch notes in a draft.
-2. Cite results precisely: author, year, venue, and the exact statement used. Check that the hypotheses of the cited result hold in your setting. Do not cite from memory without saying so. If a citation is unverified, mark it as such.
-3. **Length discipline.** All four round-1 drafts were truncated at about 28k characters, and the main theorems fell past the cut in several. Put the main theorem and its proof skeleton in the first 6k characters. Then give the lemmas, with the full proofs after them. Aim for under 20k characters in total.
-4. Verifiers must say explicitly when a draft is cut off. Mark whatever is not visible as NOT VISIBLE, not as correct and not as an error. A verdict must not rest on text the verifier did not see.
-5. **Verdict consistency.** A verdict must follow from the listed objections. Do not give REJECT with "fatal objection: none". Do not give ACCEPT while listing mandatory corrections that change a stated result. Use one of three labels: ACCEPT, ACCEPT-WITH-FIXES (list each fix), or REJECT (name one concrete fatal error). Do not mix these labels.
-6. The fatal objection must be a specific, checkable false statement, a counterexample, or a missing essential step. It must not be a general complaint.
-7. Every proposition must state all of its hypotheses. Check that the hypotheses are implied by the model, not just convenient. In particular, check which families of subsets, boxes and parameter regimes the model allows (skewed boxes, arbitrary sets of rows, large degree).
-8. **Distinguish sufficient from necessary conditions.** "Relations exceed unknowns" is sufficient for a dependency. It is not necessary. State any "generic rows" or no-early-dependency assumption as a labeled axiom or heuristic, never as a theorem.
-9. A model must define its relation rule, its unknown count, its cost accounting and its per-side axioms. Say which known algorithms it covers. Say which known artefacts it excludes, and why.
-10. Do not claim more than the assigned direction asks for. Remove or substantiate any wider claim, such as "no regime for any r".
-11. **Constants.** When a draft states a numerical constant, give the full derivation and the optimisation step. Check whether the constant can be reached in the model. In particular, check whether the cost accounting is the same as in the algorithm that originally produced the constant. Say so if it is not.
-12. Treat estimates with an $O(d^2)$ or similar loss as vacuous in regimes where that loss is as large as the main term. State the range of validity of each lemma. Check for sharper tools before accepting such a loss. Mark that check as unverified if it has not been done.
-13. **Combinatorial identities.** Verify every stated identity by recomputing it, for example $\prod\binom{D}{k}$ bounds, binomial products and sums over primes. Give the bound that actually follows.
-14. Reduction steps need an explicit proof. Examples are pigeonholing to one side or a pair of sides, dropping the minimum-norm side, and averaging over pairs. The step must be present in the visible text. It must keep the quantifiers uniform in $r$.
-15. When reducing from $r$ sides to a smaller number, state which quantity is averaged or pigeonholed. State how the loss depends on $r$. State the range of $r$ in which the loss stays lower order.
-16. A constructed family must have each claimed property proved. Irreducibility, primitivity, degree and height bounds are all separate claims. Do not claim a family is admissible in the model until all of them are shown.
-17. A lattice or spanning argument must state its spanning, rank and non-degeneracy assumptions. Show that they hold, or restrict the result to cases where they do.
-18. A per-side lower bound is needed wherever the model's axiom is per side. A bound on an average or an order statistic does not give it. Say which form each lemma delivers and which form the next step needs.
-19. Asymptotic claims must say what tends to infinity, what is held fixed and what is uniform. Examples are $o(\cdot)$ with $\omega_N\to\infty$ and exceptional sets uniform in $r$. Check the edge cases ($d=1$, $f=x$, $t=2$) before stating a general proposition.
-20. **Verifier duties.** For each lemma, say one of: checked and correct, checked and wrong, or not checked. For the main theorem, check hypothesis compatibility between the lemmas. Do not rely on "the idea is sound".
-21. Verifiers must check the logical chain from lemmas to the final statement, not only each lemma separately. Look for gaps in unstated side conditions, such as assumptions on $t$ that are used without being derived.
-22. Cross-checks between drafts must compare like with like: same model, same cost accounting, same range of parameters. Differences in constants between drafts must be explained by a named difference in lemma or model.
-23. Do not praise a draft for strength of constants unless the dependence on unverified steps has been stated.
-24. Every draft ends with a short list: (a) proved results with their hypotheses, (b) GAPs, (c) results used from the literature, with precise citations.
-25. If a draft finds a counterexample or a sharpness example, say which of the model's assumptions it respects. State which results it shows to be tight, and with what loss.
+1. **Rigour and zero scratch notes.** Mark every unproved, hand-waved, or assumed step as **GAP** where it occurs. Never leave stream-of-consciousness or self-correction text (`Wait:`, `AHA`, `BINGO`, `TEST THAT`) in a draft; if an argument breaks mid-proof, stop, state the obstruction cleanly, and mark **GAP**.
+2. **Precise citations.** Cite author, year, venue, and exact statement used. Verify that the cited hypotheses hold in your setting. Mark any citation from memory as unverified.
+3. **Length discipline.** Drafts are truncated around 35k characters, which repeatedly cuts off final proofs and closing ledgers. Put the main theorem and proof skeleton in the first 6k characters, then lemmas and full proofs. Target under 20k characters and never exceed 30k characters.
+4. **Visibility discipline.** Verifiers must explicitly report any truncation or missing external files (`NOT VISIBLE`). Never judge unseen text as correct or wrong, and never base a verdict on text you did not see.
+5. **Verdict consistency.** Use exactly one label: `ACCEPT`, `ACCEPT-WITH-FIXES` (list each fix; none may change a stated result), or `REJECT` (name a concrete fatal error). Never mix labels or give `REJECT` with "fatal objection: none".
+6. **Concrete fatal objections.** A fatal objection must be a specific, checkable false statement, an explicit counterexample, or a missing essential step—never a general complaint.
+7. **Complete hypotheses and edge cases.** State all hypotheses of every proposition and verify they follow from the model. Check edge cases ($d=1$, $f=x$, $t=2$, $s \to 0, 1, \infty$, sparse boxes, $O(1)$-sized subsets) before stating a general claim.
+8. **Sufficient vs. necessary conditions.** "Relations exceed unknowns" is sufficient for a dependency, not necessary. Label any "generic rows" or no-early-dependency assumption explicitly as an axiom or heuristic, never as a theorem.
+9. **Upper bounds vs. existence and rank.** An asymptotic upper bound (e.g., $|\mathcal{E}| = o(E)$) never implies existence ($|\mathcal{E}| \ge 1$), smoothness, or cross-set distinctness. Repeating the same element across sets adds zero new matrix rank.
+10. **Model specification and base-case sanity check.** Every model must specify its relation rule, unknown count, cost accounting, and per-side axioms, plus which known algorithms it covers and which artefacts it excludes. Whenever you formalize or modify an axiom (e.g., for multiple lattices or selective testing), test it immediately on the base case ($k=1$, full testing, and $O(1)$-sized slices) to verify it does not break known theorems.
+11. **Scope discipline.** Do not claim more than the assigned direction asks for. In adversarial audits, do not tack on an unverified positive theorem or overbroad refutation after completing the core audit; remove or fully prove any wider claim.
+12. **Constants and cost accounting.** Give the full derivation and optimization for every numerical constant. Verify that the constant is reachable under your model's exact cost accounting, and flag any difference from the literature's accounting.
+13. **Non-vacuous error terms.** Treat estimates with an $O(d^2)$ or similar loss as vacuous where the loss matches the main term. State each lemma's range of validity and note if a sharper tool check is unverified.
+14. **Verify combinatorial and algebraic identities.** Recompute every stated identity (binomial products, prime sums, skew normalizations, sign/reciprocal checks) and state the bound that actually follows.
+15. **Explicit reductions.** Prove every reduction step (pigeonholing, averaging, dropping a side) in the visible text. State which quantity is averaged/pigeonholed, how the loss depends on $r$ or $k$, and the range where the loss is lower order, keeping quantifiers uniform.
+16. **Constructed families.** Prove every required property separately: irreducibility, primitivity, degree, distinctness, root congruence, and height bounds. Do not call a family admissible until all are verified.
+17. **Lattice and spanning arguments.** Explicitly state spanning, rank, and non-degeneracy assumptions, and prove they hold or restrict the claim accordingly.
+18. **Per-side vs. aggregate bounds.** Where an axiom is per side (or per slice), prove a per-side bound—an average or order-statistic bound does not suffice. State what each lemma delivers and what the next step requires.
+19. **Asymptotic quantifiers.** State explicitly what tends to infinity, what is held fixed, and what is uniform (e.g., $o(\cdot)$ with $\omega_N \to \infty$, exceptional sets uniform in $r, k$).
+20. **Verifier lemma-by-lemma audit.** Mark every lemma `checked and correct`, `checked and wrong`, or `not checked`. Check hypothesis compatibility and unstated side conditions across the full logical chain to the main theorem—never rely on "the idea is sound".
+21. **Like-for-like cross-checks.** Compare drafts only under the same model, cost accounting, and parameter range. Explain any difference in constants by naming the exact difference in lemma, axiom, or accounting.
+22. **No praise without dependency tracking.** Do not praise a draft for strong constants without stating any dependence on unverified steps or weakened axioms.
+23. **Mandatory closing ledger.** Every draft and verification report must end with: (a) proved results with their hypotheses, (b) remaining **GAP**s, and (c) literature results used, with precise citations.
+24. **Sharpness and counterexample accounting.** Any counterexample or sharpness construction must list which model axioms it respects, which claim it refutes or shows tight, and with what loss.
+
+---
 
 # 

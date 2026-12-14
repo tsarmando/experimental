@@ -55,6 +55,8 @@ def next_model(model):
 
 
 FALLBACK_AFTER_S = 3600
+# NOTE: prompts are text-only with tools disabled, so agents CANNOT read repo files. Any direction that
+# asks an agent to audit or build on a document MUST inline that document's text (see notes/review-conjC-r4-audit.md).
 NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any tools, do not read or "
            "write files, do not create plans or artifacts.\n\n")
 

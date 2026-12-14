@@ -24,37 +24,15 @@ faithful. Lower bounds unchanged (0.96150 all N, 1.21141 non-exceptional), so th
 (sa-grh-g1) does **NOT** transfer into the barrier — I inferred that it did and an adversarial verifier
 refuted it on three grounds (notes/refutation-factor2-transfer.md): claim withdrawn.
 GRH cannot weaken any of it (absorption lemma: gains of size o(u log u) are absorbed).
-**SCOPE (revised 2026-12-08, sa-specialq — supersedes my 12-05 entry, which was WRONG).** I had written that
-C1/C2 hold "with the side condition κ ≤ Σ/t". That condition is violated by a legal special-q instance
-(κ = 2 > Σ/t = 3/2, exact-arithmetic counterexample), so stating it was an error on my part in the direction
-of flattering our own result; see notes/spotcheck-sa-specialq.md. Current status: the barrier **holds in the
-true special-q / multi-lattice model** (Theorem SQ-1) with the same constants 0.96150 / 1.21141, for
-**unbounded chain length and unbounded indices**, with no κ and no t-vs-Σ condition — because chaining is
-free (Lemma SQ-1: the chain collapses to one application with E the total count, no factor k; proof checked).
-It instead assumes **(SQ-R)**: each lattice's sieving region has log-area o(log N), plus chain uniformity and
-κ_j = O(1). (SQ-R) is met automatically by anything of L[1/3] cost (e/n = 0.044 at 1024 bits, 0.009 at 16384
-— computed), so this is a natural regime statement rather than an artificial coupling.
-**t > Σ now closed too (sa-highdeg, verified):** t > Σ is exactly the condition that f_1·f_{i*} fits in the
-sieved degree window, so a = f_1 f_{i*} g is sieveable and **both norms vanish identically** on a short
-sublattice of rank t − Σ (I re-verified this with exact Sylvester determinants at degree vectors (1,2), (1,3),
-(2,2) for t = Σ…Σ+3 — 12/12 cases). Minkowski then pushes the useful minima to e^{Ω(n)}, cofactors blow up and
-(N3_r) fails; end-to-end run at (1,2), t = 4 yields 0 relations. So Σ/t is a *geometric* threshold, and the
-artefact is degenerate rather than real. **Still open:** fully non-uniform chains (as many lattices as sieved
-points). Wall II is therefore a barrier for all subexponential-regime sieves, including
-lattice/special-q sieving. In two-ring NFS-type sieves, α < 1/3 requires
-≥ L[1/3] sieved elements with norms smooth *by algebraic identity*, not ρ(u) chance (R2-A; conditional on
-the ρ heuristic). Small-char DLP has this (additive Frobenius, x^q − x = ∏(x − a)); Z lacks every known
-ingredient by theorem (P2).
-
-Filters for new ideas: must cheaply yield Ω(log N) bits of p (P5); a mod-p-only relation is already a gcd
-event (P2/P4); per-node smoothness, not tree depth, is the index-calculus bottleneck (P2).
-
-**GRH (Dirichlet L-functions) announced proved 2026-11-20 (Alpöge with Claude; Lean-formalized; NOT refereed).**
-Scope is Dirichlet L-functions, hence ζ_K for abelian K/Q only — NOT non-abelian Dedekind zetas (so not
-Q(E[d])). Consequences and the per-result table: notes/grh-impact.md. Key point: **Wall II's barrier (R2-A)
-assumes only Dickman-ρ smoothness and never uses GRH, so GRH cannot break it.** Open question now in run
-`runs/grh`: how far GRH lowers the L[1/3] constant and the deterministic exponent, and whether it permits
-α < 1/3 at all.
+**SCOPE — CONTESTED (reverted 2026-12-13).** Proved for single-lattice sieves. The multi-lattice/special-q
+extension (sa-specialq) and the t > Σ degeneracy (sa-highdeg) were Claude-only; Gemini audits (conjC r4) raise
+specific counterexample families against both — exception sets accumulating a factor k across lattices and
+lowering the constant to (4/9)^{1/3} = 0.76314; and complement sieving, since Δ occupies a vanishing fraction
+of the box (computed: 1e-04 to 1e-10), so the double-vanishing lemma (confirmed) does not imply the artefact
+is degenerate. Those audits ran WITHOUT file access (my harness flaw) and were themselves rejected, so nothing
+is settled either way — but the support for my 12-08 removal of the κ ≤ Σ/t condition is withdrawn.
+See notes/review-conjC-r4-audit.md. Wall II's machine-checked counting core and the α = 1/3 exponent
+statement are unaffected; what is contested is the scope and the constant.
 
 Cogentic papers: L[1/3] Las Vegas and L[3/4] deterministic factoring + deterministic QNR — audited twice
 (P1, R2-C), no gaps found at audit depth; purely asymptotic (effective only for astronomically large N);

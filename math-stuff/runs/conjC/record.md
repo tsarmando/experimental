@@ -59,3 +59,20 @@ I checked these steps line by line and found no false statement in the chain to 
 - Corollary 5′ gives, for all but E/ω + 2Π elements, ln|N_iN_j| ≥ (D/2)(ln E − ln(768ωΠ)) + n/(D−1).
 - That is the same shape as box-(N1) at t = 
 draft: round_2/D3.draft.md
+
+## [round 4] D1: ADVERSARIAL AUDIT, not a new proof. Verify or refute paths/sa-specialq/REPORT.md Lemma SQ-1 (an unbounded chain of special-q lattices collapses to one application of Lemma 5(2) with E the total enumer
+verdict: REJECT; cross: REJECT
+fatal objection: 1. **False and unsubstantiated claim that `Theorem SQ-1` is false (Lines 11–21, 265, 267–270; violating Standing Instructions 5, 8, 10, 21).** D1 marks `Theorem SQ-1` "checked and wrong" and asserts: *"Both **Lemma SQ-1** and **Theorem SQ-1** (as stated in Briefing §1) are **false** under any consistent formalization of $\mathcal{M}_r$ special-$q$ chains"* (Line 11), claiming in Lines 13–14 and 269 that per-lattice `(N1)` exception sets $|\mathcal{E}_j| = o(E_j)$ accumulate across $k$ lattices, *"supplying $> \sum_i \pi(B_i)$ relations at quasi-polynomial total enumeration $E = \exp((\ln n)^2 
+draft: round_4/D1.draft.md
+
+## [round 4] D2: ADVERSARIAL AUDIT, not a new proof. Verify or refute paths/sa-highdeg/REPORT.md: the claim that sieving degree t > Sigma is degenerate because a = f_1*f_{i*}*g is sieveable with BOTH norms vanishing i
+verdict: REJECT; cross: REJECT
+fatal objection: 1. **False stated theorem in Theorem 2(2) (mandatory constant change from $1$ to $1/\sqrt{2}$ under D2's own axioms) paired with ~6.5k characters of raw scratch notes in Section 3 (Standing Instructions 1, 5, 6, 11).**
+   - In Section 1, Theorem 2(2) explicitly claims that for $t > \Sigma_{\max}$ and $\Sigma_{\max} \le \sqrt{2n/\ln n}$, as $N \to \infty$ *"uniformly in $r = r(N)$, $t$, $s > 0$, selective testing $T(a) \subseteq V$, and arbitrary $B_i \ge 2$, $\ln\mathrm{Cost} \ge (1 - o(1))\sqrt{n\ln n}$."*
+   - Under D2's own stated axioms $(\text{N1}_r)$–$(\text{N3}_r)$ in Section 1, this st
+draft: round_4/D2.draft.md
+
+## [round 4] D3: Settle the one remaining open case in the special-q analysis: fully non-uniform chains, where the number of lattices k is of the same order as the total enumerated count E (so each lattice contributes
+verdict: REJECT; cross: REJECT
+fatal objection: - **Missing essential steps (complete generation failure of Draft D3).** Line-by-line inspection of `# DRAFT D3` shows that its entire visible text consists of the single failure token `AGY_FAILED`. No mathematical content was produced—any intended model specification, main theorem, proof skeleton, lemmas, or parameter regime is completely absent (**NOT VISIBLE**). Consequently, the visible submission omits every essential step required by the assigned direction: it neither states nor proves preservation of the barrier constants in the fully non-uniform special-$q$ chain regime ($k = \Theta(E)
+draft: round_4/D3.draft.md

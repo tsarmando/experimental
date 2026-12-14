@@ -1,0 +1,5 @@
+{"conversation_id":"ae97974b-c789-4c40-9767-4bb597fd4dd2","status":"ERROR","response":"","error":"agent executor error: generating and executing: A response attempt was blocked by content safety filters\nOutput retries exhausted after 4 attempts","duration_seconds":9.464331524,"num_turns":1,"usage":{"input_tokens":238915,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":238915},"finished_reason":"error"}
+
+error: agent executor error: generating and executing: A response attempt was blocked by content safety filters
+Output retries exhausted after 4 attempts
+AGY_ERROR: {"short_error":"agent executor error: generating and executing: A response attempt was blocked by content safety filters\nOutput retries exhausted after 4 attempts","status":"UNKNOWN","error_code":2,"code_kind":"grpc","retryable":false,"error_id":"c04502d6-3b4c-4ec0-ab34-a3e7a1738e3f-10"}
