@@ -14,6 +14,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 AGY = os.path.expanduser("~/.local/bin/agy")
+CLAUDE = os.path.expanduser("~/.local/bin/claude")
+# Tool-enabled mode: stage a job folder with the documents the agent needs, let it read/write there, and
+# collect what it wrote. Cheaper than inlining (a 60 KB document is re-paid on every retry) and lets the agent
+# fetch only what it opens. Per the agy skill: a fresh job dir under gemini-work, --sandbox, never
+# --dangerously-skip-permissions, never pointed at the real repo.
+TOOL_ALLOW = "Read,Write,Edit,Grep,Glob"
 WORK = Path(os.path.expanduser("~/claude-scratch/gemini-work"))
 MAXARG = 120_000
 # When a model's quota pool is out for more than FALLBACK_AFTER_S, switch to the next model in this chain.
@@ -57,6 +63,9 @@ def next_model(model):
 FALLBACK_AFTER_S = 3600
 # NOTE: prompts are text-only with tools disabled, so agents CANNOT read repo files. Any direction that
 # asks an agent to audit or build on a document MUST inline that document's text (see notes/review-conjC-r4-audit.md).
+TOOLSOK = ("Answer with plain text (Markdown + LaTeX ok) as your FINAL message. You DO have file tools "
+           "(Read/Write/Edit/Grep/Glob) scoped to your job folder — use them to read the staged documents. "
+           "Do not create plans or artifacts; your answer must be the text you return, not a file.\n\n")
 NOTOOLS = ("Answer directly in plain text (Markdown + LaTeX ok). Do not use any tools, do not read or "
            "write files, do not create plans or artifacts.\n\n")
 
@@ -114,7 +123,7 @@ def pick_model(model, min_fraction=0.02):
     return model
 
 
-def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
+def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170, files=None, tools=False):
     """Cached (re-runs reuse finished calls) and quota-aware (sleeps until 'Resets in XhYm')."""
     if Path(log).exists():
         prev = Path(log).read_text()
@@ -122,21 +131,53 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170):
             return prev
     orig_model = model
     model = pick_model(model)
-    prompt = NOTOOLS + prompt
+    prompt = (TOOLSOK if (files or tools) else NOTOOLS) + prompt
     if len(prompt) > MAXARG:
         prompt = prompt[:MAXARG] + "\n\n[TRUNCATED]"
     job = tempfile.mkdtemp(prefix="agyjob_", dir=WORK)
+    staged = []
+    if files:
+        src_root = Path(__file__).resolve().parents[2]
+        ind = Path(job) / "inputs"; ind.mkdir(exist_ok=True)
+        for rel in files:
+            fp = src_root / rel
+            if fp.exists():
+                dst = ind / Path(rel).name
+                dst.write_text(fp.read_text(errors="ignore"))
+                staged.append(f"inputs/{dst.name}")
+            else:
+                staged.append(f"[MISSING: {rel}]")
+        (Path(job) / "out").mkdir(exist_ok=True)
+        prompt = (prompt + "\n\n# YOUR WORKSPACE\nYou have file tools scoped to this folder. The documents you "
+                  "need are staged here:\n" + "\n".join(f"- {x}" for x in staged) +
+                  "\nRead them with your file tools. Write any scratch work under out/. Your FINAL ANSWER must "
+                  "still be the text you return, not a file.")
     t = waited = 0
     while t < tries:
         try:
-            r = subprocess.run([AGY, "-p", prompt, "--model", model, "--sandbox",
-                                "--output-format", "json"], cwd=job,
-                               capture_output=True, text=True, timeout=timeout)
+            if model.startswith("local-claude:"):
+                cmd = [CLAUDE, "-p", prompt, "--model", model.split(":", 1)[1], "--add-dir", job,
+                       "--allowedTools", TOOL_ALLOW, "--output-format", "json"]
+            else:
+                cmd = [AGY, "-p", prompt, "--model", model, "--sandbox", "--output-format", "json"]
+                if tools or files:
+                    cmd += ["--mode", "auto", "--add-dir", job]
+            r = subprocess.run(cmd, cwd=job, capture_output=True, text=True, timeout=timeout)
             out, usage = r.stdout.strip(), None
             try:  # json mode: pull the real token counts, then unwrap the text
                 j = json.loads(out[out.index("{"):])
                 usage = j.get("usage")
+                if usage and "input_tokens" not in usage:   # claude CLI naming differs
+                    usage = {"input_tokens": usage.get("inputTokens", 0),
+                             "output_tokens": usage.get("outputTokens", 0), "thinking_tokens": 0,
+                             "cache_read_tokens": usage.get("cache_read_input_tokens", 0), "total_tokens": 0}
                 txt = (j.get("response") or j.get("result") or j.get("text") or "").strip()
+                if usage and "input_tokens" not in usage:   # claude CLI naming
+                    usage = {"input_tokens": usage.get("input_tokens", usage.get("inputTokens", 0)),
+                             "output_tokens": usage.get("output_tokens", usage.get("outputTokens", 0)),
+                             "thinking_tokens": 0,
+                             "cache_read_tokens": usage.get("cache_read_input_tokens", 0),
+                             "total_tokens": 0}
                 if txt:            # only unwrap when we actually found the text field
                     out = txt
             except Exception:
@@ -192,6 +233,8 @@ def main():
     ap.add_argument("--light-model", default="gemini-4-neon-low")
     ap.add_argument("--mid-model", default="gemini-4-carbon-medium")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--stage-files", action="store_true",
+                    help="give agents file tools over a staged job folder instead of inlining documents")
     a = ap.parse_args()
     run = Path(a.run); out = run / f"round_{a.round}"; out.mkdir(exist_ok=True)
     dirs = json.loads(Path(a.directions).read_text())
@@ -226,7 +269,7 @@ def main():
 
     def brief(d):
         if "## [round" not in record:
-            b = f"Your direction: {d['claim']}" + inline_for(d)
+            b = f"Your direction: {d['claim']}" + ("" if a.stage_files else inline_for(d))
             (out / f"{d['id']}.briefing.md").write_text(b)
             return b
         else:
@@ -245,7 +288,8 @@ def main():
                    "Produce a complete, rigorous proof (or disproof/counterexample) of the claim in your "
                    "direction, or the strongest partial result you can prove. State every lemma precisely. "
                    "Mark any unproved step 'GAP:'. End with a section 'CLAIMED RESULTS' listing exactly what "
-                   "you claim to have proved.", a.prover_model, out / f"{d['id']}.draft.md")
+                   "you claim to have proved.", a.prover_model, out / f"{d['id']}.draft.md",
+                   files=(d.get("inline") if a.stage_files else None))
     drafts = dict(zip([d["id"] for d in dirs], pool.map(prove, dirs)))
 
     # 3. per-draft adversarial verification
