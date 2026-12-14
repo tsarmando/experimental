@@ -1,1 +1,0 @@
-[{"id":"D1","claim":"Using your file tools, read the staged document and report: (a) the exact number of lines in it, (b) the text of its first heading, and (c) the single word that appears on the line containing the marker CANARY. Answer in three short lines. Do not reason about mathematics.","inline":["runs/harnesstest/canary.md"]}]

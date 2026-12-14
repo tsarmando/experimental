@@ -125,15 +125,23 @@ def pick_model(model, min_fraction=0.02):
 
 def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170, files=None, tools=False):
     """Cached (re-runs reuse finished calls) and quota-aware (sleeps until 'Resets in XhYm')."""
+    import hashlib
+    key = hashlib.sha256((prompt + "|" + model + "|" + repr(sorted(files or []))).encode()).hexdigest()[:16]
+    kf = Path(str(log) + ".key")
     if Path(log).exists():
         prev = Path(log).read_text()
-        if prev.strip() and prev.strip() != "AGY_FAILED":
+        if prev.strip() and prev.strip() != "AGY_FAILED" and kf.exists() and kf.read_text().strip() == key:
             return prev
     orig_model = model
     model = pick_model(model)
     prompt = (TOOLSOK if (files or tools) else NOTOOLS) + prompt
     if len(prompt) > MAXARG:
-        prompt = prompt[:MAXARG] + "\n\n[TRUNCATED]"
+        # Keep the head (problem/ledger) AND the tail (the actual instructions). Cutting the tail silently
+        # removed task instructions and broke lemma extraction in 10/13 rounds; see paths/harness-review.
+        tail = max(8000, MAXARG // 4)
+        head = MAXARG - tail - 200
+        prompt = (prompt[:head] + f"\n\n[HARNESS CUT {len(prompt) - MAXARG + 200} CHARS FROM THE MIDDLE — "
+                  "the task instructions below are intact]\n\n" + prompt[-tail:])
     job = tempfile.mkdtemp(prefix="agyjob_", dir=WORK)
     staged = []
     if files:
@@ -142,7 +150,7 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170, files=N
         for rel in files:
             fp = src_root / rel
             if fp.exists():
-                dst = ind / Path(rel).name
+                dst = ind / rel.replace("/", "__")   # keep the path: basenames collide (REPORT.md)
                 dst.write_text(fp.read_text(errors="ignore"))
                 staged.append(f"inputs/{dst.name}")
             else:
@@ -186,6 +194,7 @@ def agy(prompt, model, log, timeout=5400, tries=3, max_quota_wait_h=170, files=N
             if r.returncode == 0 and out and "RESOURCE_EXHAUSTED" not in both:
                 Path(log).write_text(out)
                 Path(str(log) + ".model").write_text(model)
+                kf.write_text(key)
                 if usage:  # append one JSON line per successful call: the real quota draw
                     with open(WORK.parent / "factoring-in-p" / "runs" / "usage.jsonl", "a") as uf:
                         uf.write(json.dumps({"t": int(time.time()), "model": model,
@@ -299,10 +308,11 @@ def main():
                "CONFIRMED LEMMAS: (lemmas inside the draft that are correct even if the draft fails, stated "
                "self-contained)\n")
     claim = {d["id"]: d["claim"] for d in dirs}
+    stage_all = sorted({f for d in dirs for f in d.get("inline", [])}) or None
     def verify(i):
         return agy(f"{common}\n# THIS DRAFT'S ASSIGNED DIRECTION (judge scope against this, not the whole "
                    f"problem)\n{claim[i]}\n\n# DRAFT {i}\n{drafts[i]}\n\n{VPROMPT}", a.verifier_model,
-                   out / f"{i}.verdict.md")
+                   out / f"{i}.verdict.md", files=(stage_all if a.stage_files else None))
     verdicts = dict(zip(drafts, pool.map(verify, drafts)))
 
     # 4. cross-draft verification
@@ -314,7 +324,8 @@ def main():
     cross = agy(f"{common}\n{alld}\n\nYou are a cross-draft verifier. Read all drafts side by side. Find "
                 "shared blind spots, contradictions between drafts, and compare their strength. Judge each draft against "
                 "its own assigned direction; per-draft verdicts are given separately. For each "
-                "draft output 'DRAFT <id>: ACCEPT|REJECT — reason'.", a.mid_model, out / "cross.md")
+                "draft output 'DRAFT <id>: ACCEPT|REJECT — reason'.", a.mid_model, out / "cross.md",
+                files=(stage_all if a.stage_files else None))
 
     # 5. auditor: extract confirmed lemmas, re-verify each in isolation
     aud = agy(f"{common}\n" + "\n\n".join(f"# DRAFT {i}\n{excerpt(drafts[i])}\n# VERDICT {i}\n{verdicts[i]}"
@@ -322,7 +333,7 @@ def main():
               "\n\nYou are an auditor. Extract lemmas that verifiers confirmed (even inside rejected drafts). "
               "Rewrite each as a fully self-contained statement with its proof. Separate lemmas with a line "
               "'=== LEMMA ==='. Also list EXCLUDED: claims shown false or approaches shown dead, one per line.",
-              a.mid_model, out / "audit.md")
+              a.mid_model, out / "audit.md", files=(stage_all if a.stage_files else None))
     lemmas = [s.strip() for s in aud.split("=== LEMMA ===")[1:] if len(s.strip()) > 50]
     def reverify_batch(batch):
         ks, body = batch, ""
