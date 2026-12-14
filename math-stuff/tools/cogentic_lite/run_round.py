@@ -188,7 +188,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run"); ap.add_argument("round", type=int); ap.add_argument("directions")
     ap.add_argument("--prover-model", default="gemini-4-carbon-high")
-    ap.add_argument("--verifier-model", default="gemini-4-carbon-high")
+    ap.add_argument("--verifier-model", default="gemini-4-carbon-medium")
     ap.add_argument("--light-model", default="gemini-4-neon-low")
     ap.add_argument("--mid-model", default="gemini-4-carbon-medium")
     ap.add_argument("--jobs", type=int, default=4)
@@ -197,13 +197,36 @@ def main():
     dirs = json.loads(Path(a.directions).read_text())
     problem, ledger, record, standing = (rd(run / f) for f in
                                          ("problem.md", "ledger.md", "record.md", "standing.md"))
-    common = f"# PROBLEM\n{problem}\n\n# STANDING INSTRUCTIONS\n{standing}\n\n# VERIFIED LEDGER\n{ledger}\n"
+    led_trim = ledger if len(ledger) <= 12000 else (
+        "\n".join(l for l in ledger.splitlines()
+                  if l.startswith(("#", "**Statement", "- [round")) or "EXCLUDED" in l)[:12000]
+        + "\n[LEDGER TRIMMED to statements; ask for a full proof by lemma name if you need it]")
+    common = f"# PROBLEM\n{problem}\n\n# STANDING INSTRUCTIONS\n{standing}\n\n# VERIFIED LEDGER\n{led_trim}\n"
     pool = ThreadPoolExecutor(a.jobs)
 
     # 1. briefings (skip summarizer when there is no history)
+    def inline_for(d):
+        """Inline referenced documents: prompts are text-only, so agents cannot open repo files."""
+        out_parts, budget = [], 60000
+        for rel in d.get("inline", []):
+            fp = run.parent.parent / rel if not Path(rel).is_absolute() else Path(rel)
+            if not fp.exists():
+                fp = Path(rel)
+            if not fp.exists():
+                out_parts.append(f"\n# [MISSING DOCUMENT: {rel} — not found; treat as NOT VISIBLE]\n")
+                continue
+            txt = fp.read_text(errors="ignore")
+            if len(txt) > budget:
+                txt = txt[:budget] + f"\n\n[EXCERPT ENDS: harness cut {rel} at {budget} of {len(txt)} chars]"
+            budget -= min(len(txt), budget)
+            out_parts.append(f"\n# INLINED DOCUMENT: {rel}\n{txt}\n")
+            if budget <= 0:
+                break
+        return "".join(out_parts)
+
     def brief(d):
         if "## [round" not in record:
-            b = f"Your direction: {d['claim']}"
+            b = f"Your direction: {d['claim']}" + inline_for(d)
             (out / f"{d['id']}.briefing.md").write_text(b)
             return b
         else:
@@ -211,7 +234,7 @@ def main():
                     f"(<= 900 words) for a prover assigned this direction: {d['claim']}\nSelect the most "
                     "informative prior attempts and verifier objections, list what is excluded, and suggest "
                     "possible next steps. Do not give your own opinion on the final answer.",
-                    a.light_model, out / f"{d['id']}.briefing.md")
+                    a.light_model, out / f"{d['id']}.briefing.md") + inline_for(d)
         (out / f"{d['id']}.briefing.md").write_text(b)
         return b
     briefs = dict(zip([d["id"] for d in dirs], pool.map(brief, dirs)))
@@ -257,12 +280,21 @@ def main():
               "'=== LEMMA ==='. Also list EXCLUDED: claims shown false or approaches shown dead, one per line.",
               a.mid_model, out / "audit.md")
     lemmas = [s.strip() for s in aud.split("=== LEMMA ===")[1:] if len(s.strip()) > 50]
-    def reverify(k):
-        return agy(f"# LEMMA\n{lemmas[k]}\n\nYou are an adversarial verifier checking this lemma in isolation. "
-                   "Assume it is wrong until justified. First line: VERDICT: ACCEPT or REJECT, then reasons.",
-                   a.verifier_model, out / f"lemma{k}.verdict.md")
-    lv = list(pool.map(reverify, range(len(lemmas))))
-    accepted = [lemmas[k] for k in range(len(lemmas)) if re.search(r"VERDICT:\s*\**ACCEPT", lv[k])]
+    def reverify_batch(batch):
+        ks, body = batch, ""
+        for k in batch:
+            body += f"\n=== LEMMA {k} ===\n{lemmas[k]}\n"
+        txt = agy("You are an adversarial verifier. Check each lemma below IN ISOLATION; assume each is wrong "
+                  "until justified. For each, output a line exactly 'LEMMA <k>: VERDICT: ACCEPT' or "
+                  "'LEMMA <k>: VERDICT: REJECT', then a short reason.\n" + body,
+                  a.mid_model, out / f"lemmabatch{ks[0]}.verdict.md")
+        return [(k, bool(re.search(rf"LEMMA {k}:\s*VERDICT:\s*\**ACCEPT", txt))) for k in ks]
+    BATCH = 7
+    batches = [list(range(i, min(i + BATCH, len(lemmas)))) for i in range(0, len(lemmas), BATCH)]
+    lv = {}
+    for res in pool.map(reverify_batch, batches):
+        lv.update(dict(res))
+    accepted = [lemmas[k] for k in range(len(lemmas)) if lv.get(k)]
     excluded = re.findall(r"EXCLUDED:\s*(.*)", aud)
 
     # 6. record + ledger
