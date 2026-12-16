@@ -1,0 +1,26 @@
+
+=== principal-aligned Lambda (D2 Theorem 1 shape), a_0 = C x^3 + b ===
+  a_0 = [110248884021242050083546200014848, 0, 0, 330746652063726150250638600044544]
+  ln|N_1|=99.839  ln|N_2|=199.677  gcd=NOT coprime
+  ell=299.516  ell/t=74.879  ln A_1=74.879
+  rank(Lambda)=4  ln det(Lambda)=298.822  (= ell? False)
+  a_0 in Lambda? True
+   LLL basis: ln(sup)-lnA_1 | in Delta | ln|gamma_1*gamma_2| (cofactor product)
+         -49.919    True      both norms 0
+          +0.000   False       +0.000
+         +24.266   False      +47.540
+         +24.267   False      +48.233
+   Theorem C(2) prediction for the useful minima: +16.640 (rel. ln A_1)
+
+=== principal-aligned, a_0 = C x^3 + 1 ===
+  a_0 = [1, 0, 0, 330746652063726150250638600044544]
+  ln|N_1|=99.839  ln|N_2|=199.677  gcd=coprime
+  ell=299.516  ell/t=74.879  ln A_1=74.879
+  rank(Lambda)=4  ln det(Lambda)=299.516  (= ell? True)
+  a_0 in Lambda? True
+   LLL basis: ln(sup)-lnA_1 | in Delta | ln|gamma_1*gamma_2| (cofactor product)
+         -49.919    True      both norms 0
+          +0.000   False       +0.000
+         +24.960   False      +49.919
+         +24.960   False      +17.333
+   Theorem C(2) prediction for the useful minima: +16.640 (rel. ln A_1)
