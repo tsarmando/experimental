@@ -1,0 +1,32 @@
+$REPO-sa/sa-scope/scripts/sascope_delta.py:8: SyntaxWarning: invalid escape sequence '\ '
+  L cap B(A) \ Delta is empty for box radii A = mu*A_1 with mu = poly(n).
+artefact: N=16850989 (n=16.640)  t=4 > Sigma=3  H=24.960
+  ell=299.52  ln A_1=74.88  Q1=2^144 (ln=99.81)  Q2=3^182 (ln=199.95)
+  Hensel roots verified: f1(rho1)=0 mod Q1, f2(rho2)=0 mod Q2
+  index [Z^t:L] = Q1*Q2 ? True   (ln det = 299.76 = ell = 299.52)
+  forced-divisor check on 200 random lattice points: 0 failures
+
+  LLL basis of L:   ln(sup-norm) - ln A_1   |  divisible by f1*f2 (i.e. in Delta)
+         -49.919                      True
+         +16.172                      False
+         +16.476                      False
+         +16.639                      False
+  ln rad(f1*f2) = 24.960   (= H = 24.960)
+
+  Gram-Schmidt ||b_i*||:  ln=24.96  ln=91.19  ln=91.78  ln=91.83
+  Delta-spanning basis indices: [0] (rank Delta = t-Sigma = 1)
+
+  Rigorous emptiness test.  Any v in L with ||v||_inf <= A has |c_i| <= A*sqrt(t)/||b_i*||;
+  so if A*sqrt(t) < ||b_i*|| for every i outside the Delta block, then L cap B(A) is inside Delta.
+        mu    ln A = ln(mu A_1)    |Delta cap B|    |L cap B| \ Delta    ratio
+     1e+00               74.879        9.565e+21                EMPTY    1.000
+     1e+01               77.181        9.565e+22                EMPTY    1.000
+     1e+02               79.484        9.565e+23                EMPTY    1.000
+     1e+03               81.787        9.565e+24                EMPTY    1.000
+     1e+06               88.694        9.565e+27                EMPTY    1.000
+     1e+12              102.510        9.565e+33             nonempty      nan
+
+  For comparison, the contested ratio with the AMBIENT denominator |Z^t cap B(A)|:
+      A=    10:  |Delta cap box|/|Z^4 cap box| = (2A+1)^1/(2A+1)^4 = 1.080e-04
+      A=   100:  |Delta cap box|/|Z^4 cap box| = (2A+1)^1/(2A+1)^4 = 1.231e-07
+      A=  1000:  |Delta cap box|/|Z^4 cap box| = (2A+1)^1/(2A+1)^4 = 1.248e-10

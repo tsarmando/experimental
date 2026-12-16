@@ -1,0 +1,39 @@
+CHECK A1 -- theta-law  c_*(theta) =? (8*theta/9)^(1/3)
+  theta  closed form      1024b      4096b     65536b   1048576b
+  1.000     0.961500     0.2078     0.3457     0.4988     0.5873
+  0.750     0.873580     0.1559     0.2860     0.4345     0.5193
+  0.500     0.763143     0.1039     0.2135     0.3560     0.4358
+  0.250     0.605707     0.0520     0.1152     0.2496     0.3212
+  0.125     0.480750     0.0260     0.0576     0.1707     0.2348
+  (finite-n values approach the closed form slowly from below/above as n -> inf;
+   the ORDERING and the ratio c(theta)/c(1) = theta^(1/3) are the checkable content.)
+
+  theta  theta^(1/3)   c(theta)/c(1) at 2^20 bits
+  0.750     0.908560                     0.884228
+  0.500     0.793701                     0.742105
+  0.250     0.629961                     0.546964
+  0.125     0.500000                     0.399783
+
+CHECK A2 -- D1 Prop 3's own parameters: what is theta there?
+    1024 bits: e/L=0.76314  x_j/L=0.79165  theta=x_j/e=1.03736   (8*theta/9)^(1/3)=0.97333
+    4096 bits: e/L=0.76314  x_j/L=0.62252  theta=x_j/e=0.81573   (8*theta/9)^(1/3)=0.89839
+   65536 bits: e/L=0.76314  x_j/L=0.46680  theta=x_j/e=0.61168   (8*theta/9)^(1/3)=0.81619
+  => D1's family sits at theta = 1/2 + o(1): it VIOLATES (SQ-U) [x_j >= (1-o(1))e] by exactly 2,
+     and (8*(1/2)/9)^(1/3) = (4/9)^(1/3) = 0.763143 is precisely its claimed constant.
+
+CHECK A3 -- D1 Prop 3 and model axiom (D) [disjointness: E counts DISTINCT elements]
+    1024 bits: ln E(multiset)=0.76314 L, ln|ambient box|=0.83598 L  -> duplication factor e^{-0.07284 L}
+    4096 bits: ln E(multiset)=0.76314 L, ln|ambient box|=0.64709 L  -> duplication factor e^{0.11605 L}
+   65536 bits: ln E(multiset)=0.76314 L, ln|ambient box|=0.47479 L  -> duplication factor e^{0.28835 L}
+  => after de-duplication E_distinct <= e^{(c/2+o(1))L} ~ 0.382 L, far below both
+     0.96150 L and its own pi(B) ~ e^{(c/2)L}: the de-duplicated family fails (N3^SQ).
+
+CHECK A4 -- sqrt(n ln n) vs L = n^(1/3)(ln n)^(2/3):  is the t>Sigma fallback WEAKER than C1?
+    bits            L  (1/sqrt2)sqrt(n ln n)   ratio to 0.96150 L
+    1024       31.275                 48.268                1.605
+    4096       56.409                106.242                1.959
+   16384       99.671                230.263                2.403
+   65536      173.514                493.529                2.958
+ 1048576      509.668               2214.660                4.519
+  => sqrt(n ln n)/L = n^(1/6)(ln n)^(-1/6) -> infinity: the t>Sigma fallback is STRONGER,
+     not 'far below', the L[1/3] barrier.  STATUS/review note has this backwards.

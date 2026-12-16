@@ -1,0 +1,26 @@
+CHECK D -- D1 Proposition 4(3): kappa = d+1 -> infinity inside M_2, and the height absorption.
+  f_1 = x-1,  f_2 = (x-1)^d + p q^{d-1}(x-1) + p N q^d,  Lambda_q = {a_1(x-1)+u q}
+  N = 999985999949  (n = 27.631)
+  d        q  kappa=g/l  Sigma/t  q^d | N_2 ?        h_2   n+d ln q  h2 >= n+d lnq ?   lambda=min(1,(t-1)/dmax)  SQ-4 bound ok
+  2     1009          3     1.50         True     40.771     41.464             True                     0.5000           True
+  3     1009          4     2.00         True     46.995     48.381             True                     0.3333           True
+  5     1009          6     3.00         True     59.442     62.215             True                     0.2000           True
+  8     1009          9     4.50         True     78.113     82.965             True                     0.1250           True
+ 13     1009         14     7.00         True    109.231    117.548             True                     0.0769           True
+
+  Reading: kappa = d+1 = Sigma is reachable and unbounded, so (SQ-kappa) [kappa=O(1)] is a
+  GENUINE extra hypothesis -- D1 Prop 4(3) is right about that.  BUT every instance of the
+  mechanism has t = 2 <= Sigma = d+1, so it is covered by sa-specialq's Lemma SQ-4 (t <= Sigma),
+  not by (SQ-kappa): the forced divisor q^{d+1} appears in Res(f_1,f_2) = f_2(1) = pNq^d, so the
+  height h_2 must absorb d ln q exactly -- the gain is paid back in the height, as Lemma SQ-3 says.
+
+CHECK D2 -- where Lemma SQ-2(B) alone goes vacuous: loss kappa*x_j vs gain Sigma x_j/t + (t-1)n/Sigma
+    bits  Sigma=d+1     x_j (=e)           gain   loss kappa x_j  SQ-2(B) bound
+    1024          3        30.07         281.70            90.21         191.49
+    1024         10        30.07         221.33           300.71         -79.38
+    1024         20        30.07         336.20           601.42        -265.22
+   16384          3        95.83        3929.26           287.50        3641.76
+   16384         22        95.83        1570.38          2108.35        -537.97
+   16384         43        95.83        2324.54          4120.86       -1796.33
+  => at Sigma ~ (n/ln n)^{1/3} (the NFS-optimal degree) Lemma SQ-2(B)'s bound is NEGATIVE,
+     i.e. (SQ-kappa) kappa_j = o(sqrt(n/x_j)) is exactly the needed hypothesis and is NOT free.
