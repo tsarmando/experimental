@@ -343,13 +343,18 @@ def main():
                   "until justified. For each, output a line exactly 'LEMMA <k>: VERDICT: ACCEPT' or "
                   "'LEMMA <k>: VERDICT: REJECT', then a short reason.\n" + body,
                   a.mid_model, out / f"lemmabatch{ks[0]}.verdict.md")
-        return [(k, bool(re.search(rf"LEMMA {k}:\s*VERDICT:\s*\**ACCEPT", txt))) for k in ks]
+        res = []
+        for k in ks:
+            m = re.search(rf"LEMMA {k}\s*:\s*VERDICT:\s*\**(ACCEPT|REJECT)", txt)
+            res.append((k, (m.group(1) == "ACCEPT") if m else None))   # None = unparsed, not accepted
+        return res
     BATCH = 7
     batches = [list(range(i, min(i + BATCH, len(lemmas)))) for i in range(0, len(lemmas), BATCH)]
     lv = {}
     for res in pool.map(reverify_batch, batches):
         lv.update(dict(res))
-    accepted = [lemmas[k] for k in range(len(lemmas)) if lv.get(k)]
+    accepted = [lemmas[k] for k in range(len(lemmas)) if lv.get(k) is True]
+    unparsed = sum(1 for k in range(len(lemmas)) if lv.get(k) is None)
     excluded = re.findall(r"EXCLUDED:\s*(.*)", aud)
 
     # 6. record + ledger
@@ -370,10 +375,11 @@ def main():
     with open(run / "record.md", "a") as f:
         for d in dirs:
             v = verdicts[d["id"]]
-            m = re.search(r"VERDICT:\s*\**(\w+)", v)
+            failed = v.strip() == "AGY_FAILED" or not v.strip()
+            m = None if failed else re.search(r"VERDICT:\s*\**(\w+)", v)
             obj = re.search(r"FATAL:(.*?)(SERIOUS:|$)", v, re.S)
             f.write(f"\n## [round {a.round}] {d['id']}: {d['claim'][:200]}\nverdict: "
-                    f"{m.group(1) if m else '?'}; cross: {'ACCEPT' if d['id'] in acc_drafts else 'REJECT'}\n"
+                    f"{'CALL_FAILED' if failed else (m.group(1) if m else 'UNPARSED')}; cross: {'ACCEPT' if d['id'] in acc_drafts else 'REJECT'}\n"
                     f"fatal objection: {(obj.group(1).strip()[:600] if obj else 'n/a')}\n"
                     f"draft: round_{a.round}/{d['id']}.draft.md\n")
 
@@ -389,9 +395,11 @@ def main():
 
     fails = sum(1 for p in out.glob("*.md") if p.read_text().strip() == "AGY_FAILED")
     print(json.dumps({"round": a.round, "drafts": len(drafts), "accepted_drafts": acc_drafts,
-                      "verdicts": {i: (re.search(r"VERDICT:\s*\**(\w+)", v) or [None, "?"])[1]
+                      "verdicts": {i: ("CALL_FAILED" if (v.strip() == "AGY_FAILED" or not v.strip())
+                                        else (re.search(r"VERDICT:\s*\**(\w+)", v) or [None, "UNPARSED"])[1])
                                    for i, v in verdicts.items()},
                       "lemmas_extracted": len(lemmas), "lemmas_accepted": len(accepted),
+                      "lemmas_unparsed": unparsed,
                       "excluded": len(excluded), "agy_failures": fails}))
 
 
