@@ -1,4 +1,4 @@
-{"conversation_id":"a2828a2a-822d-4ccf-8f43-40ee2dadbabe","status":"ERROR","response":"","error":"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 77h38m23s.","duration_seconds":0,"num_turns":1,"usage":{"input_tokens":0,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":0},"finished_reason":"error"}
+{"conversation_id":"da5a8d7f-f283-4cf6-8ec0-418a07f258e2","status":"ERROR","response":"","error":"Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 65h5m29s.","duration_seconds":0,"num_turns":1,"usage":{"input_tokens":0,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":0},"finished_reason":"error"}
 
-error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 77h38m23s.
-AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 77h38m23s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"d548ea50-631a-4f5b-897b-8467a71c0f2e-1"}
+error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 65h5m29s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 65h5m29s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"5f808d98-8e40-47c9-ad75-4dc5442436b7-1"}
