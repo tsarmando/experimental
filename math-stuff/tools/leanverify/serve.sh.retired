@@ -12,3 +12,8 @@ case "$1" in
   stop) systemctl --user stop lean-prover ;;
   status) systemctl --user is-active lean-prover; curl -s 127.0.0.1:8000/v1/models | head -c 300; echo ;;
 esac
+
+# RETIRED 2026-12-18: the local vLLM + Goedel-Prover-V2-8B stack was removed (9 GB venv, 16 GB weights,
+# 4 GB Lean 4.9 Mathlib). It proved an easy warm-up lemma in 37 s but failed torsion_core after 32 attempts,
+# including with an informal proof plan. Frontier models via agy proved both research lemmas first try.
+# To revive: recreate the venv, re-download weights, rebuild a Lean 4.9 Mathlib, and un-retire this file.

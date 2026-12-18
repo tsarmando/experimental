@@ -10,8 +10,11 @@ import argparse, json, os, re, subprocess, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-PROJ = Path(os.environ.get("LEANVERIFY_PROJ", os.path.expanduser("~/claude-scratch/venvs/mathlib4-v49")))
-# Prover models are trained on Lean 4.9 + its Mathlib (DeepSeek-Prover-V1.5 pin 2f65ba7, official upstream).
+PROJ = Path(os.environ.get("LEANVERIFY_PROJ",
+                           os.path.expanduser("~/claude-scratch/factoring-in-p/lean/TorsionLean")))
+# Default: our own Lean 4.37 project. The Lean 4.9 project existed only for local open-weight prover models
+# (trained on that version); that stack was removed 2026-12-18 after going 0/1 on research lemmas.
+# The working path is --model agy:claude-opus-5-5-high, which targets current Lean.
 LAKE = os.path.expanduser("~/.elan/bin/lake")
 PROMPT = ("Complete the following Lean 4 code:\n\n```lean4\n{}```\n\n"
           "Before producing the Lean 4 code to formally prove the given theorem, provide a detailed proof plan "

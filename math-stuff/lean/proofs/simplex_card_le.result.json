@@ -1,0 +1,15 @@
+{
+ "status": "proved",
+ "round": 0,
+ "sample": 0,
+ "seconds": 5404,
+ "attempts": 1,
+ "history": [
+  {
+   "round": 0,
+   "sample": 0,
+   "ok": true,
+   "lean": "$WORK/venvs/lv_simplex/r0_s0.lean:28:10: warning: This simp argument is unused:\n  Fintype.card_piFinset\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n$WORK/venvs/lv_simplex/r0_s0.lean:34:12: warning: This simp argument is unused:\n  Fintype.card_piFinset\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n$WORK/venvs/lv_simplex/r0_s0.lean:51:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n$WORK/venvs/lv_simplex/r0_s0.lean:57:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n$WORK/venvs/lv_simplex/r0_s0.lean:51:45: warning: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n$WORK/venvs/lv_simplex/r0_s0.lean:57:45: warning: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+  }
+ ]
+}

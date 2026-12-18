@@ -1,0 +1,15 @@
+{
+ "status": "proved",
+ "round": 0,
+ "sample": 0,
+ "seconds": 146,
+ "attempts": 1,
+ "history": [
+  {
+   "round": 0,
+   "sample": 0,
+   "ok": true,
+   "lean": "$WORK/venvs/lv_core_opus/r0_s0.lean:27:12: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n$WORK/venvs/lv_core_opus/r0_s0.lean:28:12: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n$WORK/venvs/lv_core_opus/r0_s0.lean:60:12: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n$WORK/venvs/lv_core_opus/r0_s0.lean:27:12: warning: Unused tactic linter: `exact (div_le_one hNposR).2 hMNR` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n$WORK/venvs/lv_core_opus/r0_s0.lean:28:12: warning: Unused tactic linter: `(rw [div_le_iff hNposR]; linarith)` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n$WORK/venvs/lv_core_opus/r0_s0.lean:60:12: warning: Unused tactic linter: `exact (Nat.le_div_iff_mul_le' hYpos).2 hle` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+  }
+ ]
+}

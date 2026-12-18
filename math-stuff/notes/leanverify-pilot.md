@@ -47,3 +47,19 @@ Saved as `lean/TorsionLean/TorsionLean/SimplexBound.lean`.
 Two for two on research-adjacent lemmas with a frontier model; the local 8B model remains 0 for 1.
 Infrastructure lesson: both the round harness and this loop now run the zero-token `/usage` preflight and
 sleep on an empty pool, instead of spending attempts on blank replies.
+
+## Local GPU prover stack removed (2026-12-18)
+Removed: vLLM venv (9 GB), Goedel-Prover-V2-8B weights (16 GB), and the Lean 4.9 Mathlib built from source
+(4 GB) that existed only because the open-weight provers are trained on that version. 29 GB reclaimed.
+
+Rationale, from the measured record above: the local 8B model proved the easy warm-up in 37 s but failed
+`torsion_core` across 32 attempts, including with my informal proof plan supplied. Frontier models via `agy`
+proved both research lemmas on the first attempt. The local path never contributed a result.
+
+Kept: `tools/leanverify/prove.py` (its `agy:` backend is the working path, now defaulting to our own Lean 4.37
+project); `serve.sh` retired in place with revival instructions. The two Opus-generated proof artefacts and
+their run records are preserved under `lean/proofs/`.
+
+To revive — e.g. with a larger card and a 32B prover (OProver-32B, Pythagoras-32B, Goedel-V2-32B): recreate
+the venv, re-download weights, rebuild a Lean 4.9 Mathlib (~1-2 h from source, no cache exists for that
+commit), and un-retire `serve.sh`.
