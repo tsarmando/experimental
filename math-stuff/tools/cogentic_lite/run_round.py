@@ -26,13 +26,17 @@ MAXARG = 120_000
 # The chain alternates pools (Gemini <-> Claude) and steps down in cost, so work continues on whichever
 # pool has quota. Unknown names are skipped automatically (agy's model list changes: GPT-OSS was dropped
 # 2026-12-04). Keep each entry's effort comparable to its predecessor's.
-FALLBACK = {"gemini-4-carbon-high": "claude-opus-5-5-high", "claude-opus-5-5-high": "gemini-4-neon-high",
+FALLBACK = {# every chain must CROSS pools, or it sleeps on an empty pool while the other is full (bug F14)
+            "gemini-4-carbon-high": "claude-opus-5-5-high", "claude-opus-5-5-high": "gemini-4-neon-high",
             "gemini-4-neon-high": "claude-sonnet-5-5-high", "claude-sonnet-5-5-high": "gemini-3.8-flash-high",
+            "gemini-3.8-flash-high": "claude-sonnet-5-5-medium",
             "gemini-4-carbon-medium": "claude-opus-5-5-medium", "claude-opus-5-5-medium": "gemini-4-neon-medium",
             "gemini-4-neon-medium": "claude-sonnet-5-5-medium",
             "claude-sonnet-5-5-medium": "gemini-3.8-flash-medium",
+            "gemini-3.8-flash-medium": "claude-sonnet-5-5-low",
             "gemini-4-carbon-low": "claude-sonnet-5-5-low", "claude-sonnet-5-5-low": "gemini-4-neon-low",
-            "gemini-4-neon-low": "gemini-3.8-flash-low"}
+            "gemini-4-neon-low": "gemini-3.8-flash-low", "gemini-3.8-flash-low": "claude-sonnet-5-5-low"}
+
 _MODELS = None
 
 
