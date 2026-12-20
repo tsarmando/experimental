@@ -1,5 +1,5 @@
 info: downloading https://releases.lean-lang.org/lean4/v4.37.0-rc1/lean-4.37.0-rc1-linux.tar.zst
-info: installing $HOME/.elan/toolchains/leanprover--lean4---v4.37.0-rc1
+info: installing /home/armando/.elan/toolchains/leanprover--lean4---v4.37.0-rc1
 info: TorsionLean: no previous manifest, creating one from scratch
 info: leanprover-community/mathlib: materializing new dependency
 info: leanprover-community/mathlib: fetching revision 'v4.37.0-rc1' from https://github.com/leanprover-community/mathlib4
