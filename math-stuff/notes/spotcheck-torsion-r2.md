@@ -7,6 +7,16 @@ Holds for 7 sampling models (M1–M4*, incl. the ECM-style "uniform (a,b,x,y)" m
 (for M1–M3) flat averaging. T3: same bound for a union of ≤ (log X)^D torsion SLPs of mixed type
 (elliptic / G_m / p+1 torus) with arbitrarily coupled randomness.
 
+**LITERATURE STATUS (added 2026-12-20, paths/lit-torsion/REPORT.md) — read this first.** Essentially all the
+machinery below is classical and we claim none of it. Lemma 1 is Lenstra 1987 (*Ann. of Math.* 126) §1.5
+p.655 (Deuring/Schoof); Lemma 2 is his Prop (1.8) p.656; Lemmas 1+2 combined are his Prop (1.9)(a) p.657 —
+and his class-number bound is *sharper* than the explicit one here. The "simplex" smooth-number bound is
+Ennola 1969 / Granville 1991, and Granville MSRI 44 (2008) eq. (1.24) is also sharper than ours; the exponent
+we land on is his eq. (1.14). What was not located is the *direction*: Lenstra's (2.7) bounds ECM success from
+below, not above, and Galbraith's textbook §15.3 p.331 asserts the non-polynomiality without proof. So the
+honest description of T1 is: **a textbook assertion made rigorous, assembled from published lemmas.**
+Not located ≠ new — a specialist could likely assemble it from Lenstra §1 + Granville (1.24).
+
 **Why it matters.** This closes the gap P3 left open: the ECM-averaged torsion barrier was previously only a
 Gemini sketch ("unverified by me"), rigorous only for G_m and 1-dim tori. Wall I is now rigorous for the
 ECM/elliptic case too, averaged over curves. A fixed non-CM curve unconditionally (T2) remains open; D1 of
