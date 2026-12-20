@@ -1,4 +1,4 @@
-# factoring-in-p — an exploration log
+# Factoring in polynomial time — an exploration log
 
 **What this is:** six weeks of agent-driven exploration of routes toward proving that integer factorization
 is in polynomial time. It is a knowledge dump, not a paper. **No novelty is claimed for anything here.**
