@@ -1,6 +1,7 @@
 .leader/
 __pycache__/
-.venv/
-__pycache__/
 *.pyc
+.venv/
 runs/**/*.err*
+lean/*/.lake/
+lean/*/lake-packages/
