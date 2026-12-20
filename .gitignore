@@ -1,0 +1,7 @@
+.leader/
+__pycache__/
+*.pyc
+.venv/
+math-stuff/runs/**/*.err*
+math-stuff/lean/*/.lake/
+math-stuff/lean/*/lake-packages/

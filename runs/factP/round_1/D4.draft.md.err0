@@ -1,0 +1,4 @@
+{"conversation_id":"d777e351-4aae-4128-8cf2-1d596cc66752","status":"ERROR","response":"","error":"Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 119h59m42s.","duration_seconds":0,"num_turns":1,"usage":{"input_tokens":0,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":0},"finished_reason":"error"}
+
+error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 119h59m42s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 119h59m42s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"c1274b60-1012-4389-a118-7534458133f5-1"}
