@@ -1,3 +1,0 @@
-
-error: Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 12m12s.
-AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 12m12s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"5080b6f5-80b1-4559-92cb-41434c44ef42-1"}
