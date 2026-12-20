@@ -9,7 +9,7 @@ L = {a : a(m) = 0 mod Q1, a(rho2) = 0 mod Q2}, rho2 = Hensel root of f2 mod p2^k
 Then: relations, F2 kernel, exact square roots in Z[alpha], gcd.
 """
 import sys, math
-sys.path.insert(0, "$REPO-sa/sa-highdeg/scripts")
+sys.path.insert(0, "/home/armando/claude-scratch/factoring-in-p-sa/sa-highdeg/scripts")
 from n4rlib import resultant, lll
 
 def isprime(x):
