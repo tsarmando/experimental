@@ -1,8 +1,8 @@
 Traceback (most recent call last):
-  File "/home/armando/claude-scratch/factoring-in-p/tools/cogentic_lite/run_round.py", line 310, in <module>
+  File "$REPO/tools/cogentic_lite/run_round.py", line 310, in <module>
     main()
     ~~~~^^
-  File "/home/armando/claude-scratch/factoring-in-p/tools/cogentic_lite/run_round.py", line 195, in main
+  File "$REPO/tools/cogentic_lite/run_round.py", line 195, in main
     dirs = json.loads(Path(a.directions).read_text())
                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
   File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text

@@ -8,7 +8,7 @@ We rebuild sa-highdeg's own artefact exactly and decide, rigorously, whether
 L cap B(A) \ Delta is empty for box radii A = mu*A_1 with mu = poly(n).
 """
 import math, sys
-sys.path.insert(0, "/home/armando/claude-scratch/factoring-in-p-sa/sa-scope/scripts")
+sys.path.insert(0, "$REPO-sa/sa-scope/scripts")
 from fractions import Fraction
 from n4rlib import hnf_rows, lll, resultant
 

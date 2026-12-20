@@ -25,26 +25,62 @@ to pick up.
   *unverified*, or *withdrawn*. Several results were withdrawn after adversarial review — those notes are
   kept, not deleted.
 
-## 1. The two walls
+## 1. The two walls, and where they sit in the literature
 
-Every approach explored terminated at one of two recognized open problems.
+Every approach explored terminated at one of two recognized open problems. **A literature orientation check
+was run late (2026-12-20) and deflated both results. Read these statuses before the claims.**
 
-**Wall I — integer τ.** Factoring in P via short straight-line programs is equivalent (up to O(log X)) to
-constructing, in polynomial time, an integer of polylog SLP length whose prime divisors are dense near √X.
-Every known construction is algebraic-group torsion — "multiply a point, test for the identity".
-*Result obtained:* those constructions are provably too weak, unconditionally, for the multiplicative group,
-the p+1 torus, and **elliptic curves averaged over curves**, with a sharp exponent. See
-`notes/spotcheck-torsion-r2.md`, `notes/spotcheck-torsion-r3.md`.
+### Wall I — integer τ
+Factoring in P via short straight-line programs is equivalent (up to O(log X)) to constructing, in polynomial
+time, an integer of polylog SLP length whose prime divisors are dense near √X. Every known construction is
+algebraic-group torsion — "multiply a point, test for the identity".
 
-**Wall II — smoothness by construction.** Beating exponent 1/3 in an NFS-type sieve requires ≈L[1/3] sieved
-values that are smooth *because of an algebraic identity*, not by chance. Small-characteristic discrete log
-has such identities; for each ingredient they use, a theorem says the integers lack it.
-*Result obtained:* a lower bound inside a formal model of smoothness sieves, **conditional on the Dickman-ρ
-heuristic**, with the scope carefully priced after being revised three times. See the scope statement in
-`STATUS.md` and `notes/spotcheck-sa-scope.md`.
+*What was obtained:* an unconditional bound showing those constructions are too weak for the multiplicative
+group, the p+1 torus, and elliptic curves averaged over curves, with a sharp exponent.
+
+**Literature status — mostly already published, and the published versions are sharper:**
+
+| Ingredient | Status |
+|---|---|
+| Curve count with given trace | **Known** — Deuring (1941) via Schoof (*JCTA* 46, 1987, Thm 4.6) and Lenstra (*Ann. of Math.* 126, 1987, §1.5 p.655) |
+| Class-number size bound | **Known** — Lenstra Prop (1.8) p.656; **his bound is sharper than ours** |
+| The two combined | **Known** — Lenstra Prop (1.9)(a) p.657 |
+| "Simplex" smooth-number bound | **Known** — Ennola (1969), Granville (*Aequationes Math.* 41, 1991); Granville MSRI 44 (2008) eq. (1.24) is **sharper**, with matching lower bound |
+| The exponent we land on | **Known** — Granville eq. (1.14), Ψ(x, log^A x) = x^{1−1/A+o(1)} |
+| The *direction* (an upper bound on success) | **Not located.** Lenstra (2.7) bounds it from *below*; Pomerance (1987) and Barbulescu–Jouve (*Acta Arith.* 213, 2024) bound *runtime* under hypotheses; Pomerance–Shparlinski (ANTS-V) excludes the polylog range. Galbraith, *Mathematics of Public Key Cryptography* §15.3 p.331, asserts the non-polynomiality **without proof** |
+
+So the honest description is: **a textbook assertion made rigorous, assembled from published lemmas.** Two
+steps could not be placed (a gcd-weighted class-number average, and the quantitative exponent in a factoring
+context); we read that as *not located*, not *new* — a specialist could likely assemble both from Lenstra §1
+and Granville (1.24).
+
+### Wall II — smoothness by construction
+Beating exponent 1/3 in an NFS-type sieve requires ≈L[1/3] sieved values that are smooth *because of an
+algebraic identity*, not by chance. Small-characteristic discrete log has such identities; for each
+ingredient they use, a theorem says the integers lack it.
+
+*What was obtained:* a lower bound inside a formal model of smoothness sieves, **conditional on the Dickman-ρ
+heuristic**, with scope priced after three revisions.
+
+**Literature status — there is published prior art with the same constant:**
+
+| Claim | Status |
+|---|---|
+| Lower bound for NFS and its variants | **PRIOR ART.** Zhu, Lv & Liu, "On the complexity formulae of the number field sieve and its variants", *Designs, Codes and Cryptography* **94**(3), 2026, DOI [10.1007/s10623-025-01788-5](https://doi.org/10.1007/s10623-025-01788-5) — L(1/3, (32/9)^{1/3}), **the same constant** as our Theorem A, via the same "sieving space ≥ relations needed" shape. Title/authors verified via Crossref; **abstract only (paywalled), models not compared.** Must be obtained before anyone calls our work more than an independent re-derivation |
+| Resultant/height obstruction | **Known** — Coxon, arXiv:1109.6398 §2.1.2; arXiv:1412.6011 Lemma 3.1 (not in Murphy, as we had guessed) |
+| Murphy's α accounting | **Known and rigorous** — Barbulescu–Lachand, *Math. Comp.* 86 (2017). This closes a GAP we had carried |
+| Special-q does not change the exponent | **Known** — Pollard's lattice sieve with Bernstein–Lenstra, LNM 1554 §6.5. Our independent finding agrees |
+| Coppersmith MNFS constant (1/3)(92+26√13)^{1/3} = 1.901884 | **Verified in print** — LNM 1554, Buhler–Lenstra–Pomerance p.52 and Lenstra–Lenstra–Manasse–Pollard p.41. Our model reproducing it exactly is a *calibration*, which is the useful reading |
+| "L[1/3] is optimal" as a general theorem | **Not found** |
 
 Three independent routes converged on the same condition for a breakthrough — the sieve side, the
-small-characteristic side, and the GRH side. That convergence is the single most robust finding here.
+small-characteristic side, and the GRH side. That convergence is the most robust thing here, and it is not
+a priority claim.
+
+**Caveat on all of the above:** these citations were gathered by an AI agent reading papers, with page and
+theorem numbers. They have *not* been checked by a human against the physical sources. Two or three spot
+checks by someone with library access would convert "agent reports" into "verified", and the Zhu–Lv–Liu paper
+needs to be read in full by someone, not skimmed from its abstract.
 
 ## 2. What you can check without trusting us
 

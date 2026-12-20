@@ -8,7 +8,7 @@ question that actually decides the artefact: how many DISTINCT relation rows doe
 this lattice deliver in a box of radius mu*A_1, against the unknown count?
 """
 import math, sys
-sys.path.insert(0, "/home/armando/claude-scratch/factoring-in-p-sa/sa-scope/scripts")
+sys.path.insert(0, "$REPO-sa/sa-scope/scripts")
 from fractions import Fraction
 from n4rlib import hnf_rows, lll, resultant
 

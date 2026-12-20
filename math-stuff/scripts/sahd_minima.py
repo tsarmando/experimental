@@ -11,7 +11,7 @@ Prediction (this report's Lemma B + Theorem C):
   * at t = Sigma, Delta = 0 and nothing is forced: the control.
 """
 import sys, math, itertools
-sys.path.insert(0, "/home/armando/claude-scratch/factoring-in-p-sa/sa-highdeg/scripts")
+sys.path.insert(0, "$REPO-sa/sa-highdeg/scripts")
 from n4rlib import resultant, lll, sublattice_det
 
 def isprime(x):

@@ -22,7 +22,7 @@ Global evidence (full log in `out/final-compile.log`):
 * every theorem's `#print axioms` is exactly `[propext, Classical.choice, Quot.sound]`.
 
 Build note: this worktree's `.lake/packages` is a symlink to the prebuilt Mathlib in the main
-checkout (`/home/armando/claude-scratch/factoring-in-p/lean/TorsionLean/.lake/packages`);
+checkout (`$REPO/lean/TorsionLean/.lake/packages`);
 `lake-manifest.json` is byte-identical between the two, so the same Mathlib revision
 (`31ce06ea`) is used. `.lake/` is gitignored.
 

@@ -165,7 +165,7 @@ These follow the `agy` skill and the project rules:
    `ORCHESTRATOR_STATE.md`. These are repo files only.
 2. A **Claude Code `Stop` hook** in this project's `.claude/settings.json` that runs
    `lease.py renew claude`.
-3. A **systemd user timer** (`factoring-watchdog.timer`, every 30 min) on discworld. This is a
+3. A **systemd user timer** (`factoring-watchdog.timer`, every 30 min) on the-workstation. This is a
    persistent system change.
 4. The watchdog calling the `claude` CLI headlessly for the probe (a few tokens, only after the lease
    expires).

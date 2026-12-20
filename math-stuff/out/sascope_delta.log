@@ -1,4 +1,4 @@
-/home/armando/claude-scratch/factoring-in-p-sa/sa-scope/scripts/sascope_delta.py:8: SyntaxWarning: invalid escape sequence '\ '
+$REPO-sa/sa-scope/scripts/sascope_delta.py:8: SyntaxWarning: invalid escape sequence '\ '
   L cap B(A) \ Delta is empty for box radii A = mu*A_1 with mu = poly(n).
 artefact: N=16850989 (n=16.640)  t=4 > Sigma=3  H=24.960
   ell=299.52  ln A_1=74.88  Q1=2^144 (ln=99.81)  Q2=3^182 (ln=199.95)
