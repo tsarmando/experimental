@@ -1,23 +1,4 @@
+{"conversation_id":"37542325-4cff-4bb9-b230-87ddcaccc99e","status":"ERROR","response":"","error":"Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 120h35m17s.","duration_seconds":0,"num_turns":1,"usage":{"input_tokens":0,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":0,"total_tokens":0},"finished_reason":"error"}
 
-error: invalid model selection (--model "gpt-oss-120b-medium" --effort ""): model gpt-oss-120b-medium is not recognized as a known model or custom model in settings
-Available models:
-  Gemini 4 Neon (High)
-  Gemini 4 Neon (XHigh)
-  Gemini 4 Neon (Medium)
-  Gemini 4 Neon (Low)
-  Gemini 4 Carbon (Medium)
-  Gemini 4 Carbon (High)
-  Gemini 4 Carbon (Low)
-  Gemini 4 Hydrogen (High)
-  Gemini 4 Hydrogen (XHigh)
-  Gemini 4 Hydrogen (Medium)
-  Gemini 4 Hydrogen (Low)
-  Orchestrator (Neon)
-  Orchestrator (Carbon)
-  Orchestrator (Argon)
-  Claude Opus 5.5 (Low)
-  Claude Opus 5.5 (Medium)
-  Claude Opus 5.5 (High)
-  Claude Sonnet 5.5 (Low)
-  Claude Sonnet 5.5 (Medium)
-  Claude Sonnet 5.5 (High)
+error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 120h35m17s.
+AGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in 120h35m17s.","status":"RESOURCE_EXHAUSTED","error_code":429,"code_kind":"http","retryable":true,"error_id":"01f859f9-3b0a-479f-8a0f-98c0591c936a-1"}
