@@ -26,6 +26,7 @@ exponent, not the constant.
 realistic case was wrong; the agent's is right, and the ω = 2 result is therefore the relevant one.
 
 **Not checked by me:** the derivation of the closed form's parameters (β₀ = c/2, β₁ = (√13−1)c/6,
-γ = (4−√13)c/6), Theorem LA-1's ω ≥ 2 branch, Lemma LA-0's monotonicity argument. Their own GAP list includes
-an unverified attribution of the closed form to Coppersmith 1993 — worth confirming against the paper before
-any write-up claims the match as a rediscovery.
+γ = (4−√13)c/6), Theorem LA-1's ω ≥ 2 branch, Lemma LA-0's monotonicity argument. **Attribution VERIFIED 2026-12-20** (paths/lit-sieve): the closed form (1/3)(92+26√13)^{1/3} = 1.901884 is in
+print in LNM 1554 — Buhler–Lenstra–Pomerance p.52 and Lenstra–Lenstra–Manasse–Pollard p.41. So this is a
+**calibration against a published constant, not a rediscovery**, which is the stronger reading for our purpose:
+it means the extended model reproduces a known value rather than inventing one.

@@ -13,6 +13,15 @@ our barrier look better-founded than it was. The correct reason classical GNFS i
 **t ≤ Σ** (and classical GNFS has t = 2 ≤ Σ = 1+d, so my framing of *that* was right while my reason was not).
 Caught by an agent I pointed at the problem, not by me.
 
+## LITERATURE STATUS (added 2026-12-20, paths/lit-sieve/REPORT.md) — read first
+**Our conclusion that special-q does not change the asymptotic exponent is already published:** Pollard's
+lattice sieve with Bernstein–Lenstra (LNM 1554 §6.5) establishes it costs a log factor, not an exponent.
+Separately, **a published lower bound for "NFS and all its variants" at L(1/3, (32/9)^{1/3}) exists** — Zhu,
+Lv & Liu, *Designs, Codes and Cryptography* 94(3) (2026), DOI 10.1007/s10623-025-01788-5 (title and authors
+verified via Crossref; abstract only, paywalled, models not compared). That is the same constant as R2-A
+Theorem A, reached via the same "sieving space ≥ relations needed" shape. **This is prior art and must be
+obtained before anyone characterises our Wall II work as anything but an independent re-derivation.**
+
 ## The result
 **Lemma SQ-1 (chaining is free) — I checked the proof line by line and it is correct.** For an unbounded chain
 of lattices, the pointwise bound max(0,|I(a)|−1) ≤ Σ_{i≠i₀} Y_i(a) holds for *any* excluded index i₀ (since
