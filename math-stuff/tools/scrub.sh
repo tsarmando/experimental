@@ -4,7 +4,8 @@
 # any publish. Run from the repo root; safe to run repeatedly.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-files=$(git grep -lE 'file:///home/|/home/[a-z]+/claude-scratch|@[a-z]+-?workstation|the-workstation' HEAD 2>/dev/null | sed 's|^HEAD:||' || true)
+HOST="${SCRUB_HOST:-$(hostname -s)}"   # machine name is read, never hardcoded
+files=$(git grep -lE "file:///home/|/home/[a-z]+/claude-scratch|$HOST" HEAD 2>/dev/null | sed 's|^HEAD:||' || true)
 [ -z "$files" ] && { echo "nothing to scrub"; exit 0; }
 for f in $files; do
   [ -f "$f" ] || continue
@@ -13,7 +14,7 @@ for f in $files; do
     -e 's|/home/[A-Za-z0-9_.-]+/claude-scratch/factoring-in-p|$REPO|g' \
     -e 's|/home/[A-Za-z0-9_.-]+/claude-scratch|$WORK|g' \
     -e 's|/home/[A-Za-z0-9_.-]+|$HOME|g' \
-    -e 's|the-workstation|the-workstation|g' "$f"
+    -e "s|$HOST|the-workstation|g" "$f"
   echo "  scrubbed $f"
 done
-echo "re-check: $(git grep -lE 'file:///home/|/home/[a-z]+/claude-scratch|the-workstation' 2>/dev/null | wc -l) files still match"
+echo "re-check: $(git grep -lE "file:///home/|/home/[a-z]+/claude-scratch|$HOST" 2>/dev/null | wc -l) files still match"
